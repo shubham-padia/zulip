@@ -4,6 +4,7 @@ import {localstorage} from "./localstorage.ts";
 import * as message_lists from "./message_lists.ts";
 import * as realm_logo from "./realm_logo.ts";
 import * as settings_config from "./settings_config.ts";
+import * as stream_list from "./stream_list.ts";
 import {user_settings} from "./user_settings.ts";
 
 const ls = localstorage();
@@ -38,6 +39,7 @@ export function set_theme_and_update(color_scheme: number): void {
     // `ui_init` module before message_lists and realm_logo are initialized
     // and the order cannot be changed.
     message_lists.update_recipient_bar_background_color();
+    stream_list.update_channel_icon_colors();
     realm_logo.render();
 }
 

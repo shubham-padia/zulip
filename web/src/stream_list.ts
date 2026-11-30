@@ -34,6 +34,7 @@ import {web_channel_default_view_values} from "./settings_config.ts";
 import * as settings_data from "./settings_data.ts";
 import * as sidebar_header_sticky_shadow from "./sidebar_header_sticky_shadow.ts";
 import {realm} from "./state_data.ts";
+import * as stream_color from "./stream_color.ts";
 import * as stream_data from "./stream_data.ts";
 import * as stream_list_sort from "./stream_list_sort.ts";
 import type {StreamListSection} from "./stream_list_sort.ts";
@@ -857,6 +858,7 @@ function build_stream_sidebar_li(sub: StreamSubscription, for_modal = false): JQ
         invite_only: sub.invite_only,
         is_web_public: sub.is_web_public,
         color: sub.color,
+        icon_color: stream_color.get_recipient_bar_swatch_color(sub.color),
         pin_to_top: sub.pin_to_top,
         can_post_messages,
         cannot_create_topics_in_channel: !stream_data.can_create_new_topics_in_stream(
@@ -880,6 +882,37 @@ export function create_sidebar_row(sub: StreamSubscription, force_rerender = fal
         return;
     }
     build_stream_sidebar_row(sub);
+}
+
+function update_channel_icon_color($list_item: JQuery, color: string): void {
+    $list_item
+        .find(".channel-header .stream-privacy")
+        .css("color", stream_color.get_recipient_bar_swatch_color(color));
+}
+
+export function update_channel_icon_colors(): void {
+    // The icon colors depend on the theme, so this runs when the
+    // theme changes. We update every row, including rows that are
+    // not in the DOM right now.
+    const rows = stream_sidebar.rows.values().toArray();
+    if (zoomed_in_row !== undefined) {
+        rows.push(zoomed_in_row);
+    }
+    for (const row of rows) {
+        update_channel_icon_color(row.$list_item, row.sub.color);
+    }
+}
+
+export function update_channel_icon_color_for_stream(stream_id: number): void {
+    const rows = [stream_sidebar.get_row(stream_id)];
+    if (zoomed_in_row?.sub.stream_id === stream_id) {
+        rows.push(zoomed_in_row);
+    }
+    for (const row of rows) {
+        if (row !== undefined) {
+            update_channel_icon_color(row.$list_item, row.sub.color);
+        }
+    }
 }
 
 export function redraw_stream_privacy(sub: StreamSubscription): void {
@@ -1333,6 +1366,9 @@ export function initialize({
     show_channel_feed_callback = show_channel_feed;
     restore_collapsed_sections_state();
     create_initial_sidebar_rows();
+    // For users with automatic color scheme, the theme can change
+    // without a settings event.
+    ui_util.listener_for_preferred_color_scheme_change(update_channel_icon_colors);
 
     // We build the stream_list now.  It may get re-built again very shortly
     // when new messages come in, but it's fairly quick.

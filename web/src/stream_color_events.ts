@@ -7,6 +7,7 @@ import * as message_view_header from "./message_view_header.ts";
 import * as overlays from "./overlays.ts";
 import * as stream_color from "./stream_color.ts";
 import * as stream_data from "./stream_data.ts";
+import * as stream_list from "./stream_list.ts";
 import type {StreamSubscription} from "./sub_store.ts";
 
 function update_table_message_recipient_stream_color(
@@ -79,6 +80,7 @@ export function update_stream_color(sub: StreamSubscription, color: string): voi
 
     update_message_recipient_color(sub.name, color);
     update_stream_privacy_color(stream_id, color);
+    stream_list.update_channel_icon_color_for_stream(sub.stream_id);
     message_view_header.colorize_message_view_header();
     compose_recipient.adjust_compose_channel_privacy_icon_color();
 }

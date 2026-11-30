@@ -42,6 +42,7 @@ mock_esm("../src/unread", {
 
 const {Filter} = zrequire("../src/filter");
 const left_sidebar_navigation_area = zrequire("left_sidebar_navigation_area");
+const stream_color = zrequire("stream_color");
 const stream_data = zrequire("stream_data");
 const stream_list = zrequire("stream_list");
 stream_list.set_update_inbox_channel_view_callback(noop);
@@ -49,7 +50,9 @@ const stream_list_sort = zrequire("stream_list_sort");
 const user_groups = zrequire("user_groups");
 const {initialize_user_settings} = zrequire("user_settings");
 const settings_config = zrequire("settings_config");
+let using_dark_theme = false;
 mock_esm("../src/settings_data", {
+    using_dark_theme: () => using_dark_theme,
     user_can_create_private_streams: () => true,
     user_has_permission_for_group_setting: () => true,
     should_mask_unread_count: () => false,
@@ -220,6 +223,24 @@ test_ui("create_sidebar_row", ({override, override_rewire, mock_template}) => {
     });
     stream_list.redraw_stream_privacy(social);
     assert.equal($privacy_elem.html(), "<div>privacy-html");
+
+    // The channel icon uses the same normalized color as the swatch
+    // in recipient bars, which depends on the theme.
+    const $icon_elem = $.create("icon-stub");
+    $social_li.set_find_results(".channel-header .stream-privacy", $icon_elem);
+    $("<devel-sidebar-row-stub>").set_find_results(
+        ".channel-header .stream-privacy",
+        $.create("devel-icon-stub"),
+    );
+    stream_list.update_channel_icon_color_for_stream(stream_id);
+    const light_icon_color = stream_color.get_recipient_bar_swatch_color("#222222");
+    assert.equal($icon_elem[0].style.getPropertyValue("color"), light_icon_color);
+    using_dark_theme = true;
+    stream_list.update_channel_icon_colors();
+    const dark_icon_color = stream_color.get_recipient_bar_swatch_color("#222222");
+    assert.notEqual(dark_icon_color, light_icon_color);
+    assert.equal($icon_elem[0].style.getPropertyValue("color"), dark_icon_color);
+    using_dark_theme = false;
 
     stream_list.set_in_home_view(stream_id, false);
     assert.ok($social_li.hasClass("out_of_home_view"));
@@ -578,6 +599,7 @@ test_ui("rename_stream", ({mock_template, override, override_rewire}) => {
             invite_only: false,
             is_web_public: false,
             color: payload.color,
+            icon_color: payload.icon_color,
             for_modal: false,
             pin_to_top: true,
             can_post_messages: true,
