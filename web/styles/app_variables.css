@@ -239,7 +239,9 @@
     Height of the search box, which appears in the header.
     */
     --search-box-height: 2em; /* 32px at 16px em */
-    --search-box-width: 9.375em; /* 150px at 16px em */
+    /* Wide enough to read as the main way to search, while leaving
+       most of the navbar to the view title on narrower windows. */
+    --search-box-width: min(20em, 28vw); /* 320px at 16px em */
 
     @media (width < $md_min) {
         --search-box-width: 2.5em; /* 40px at 16px em */
