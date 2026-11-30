@@ -467,9 +467,11 @@ export let insert_new_reaction = (
             },
         };
         const $msg_reaction_section = $(render_message_reactions(reaction_section_context));
+        $msg_reaction_section.addClass("message-reactions-new");
         $rows.find(".messagebox-content").append($msg_reaction_section);
     } else {
         const $new_reaction = $(render_message_reaction(context));
+        $new_reaction.addClass("message-reaction-new");
         const $reaction_button_element = get_add_reaction_button(message.id);
         $new_reaction.insertBefore($reaction_button_element);
     }

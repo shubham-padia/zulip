@@ -2199,36 +2199,33 @@
 
     /* Reaction container colors */
     --color-message-reaction-border: light-dark(
-        hsl(0deg 0% 0% / 10%),
-        hsl(0deg 0% 100% / 15%)
+        hsl(222deg 47% 11% / 12%),
+        hsl(0deg 0% 100% / 14%)
     );
     --color-message-reaction-border-reacted: light-dark(
-        hsl(0deg 0% 0% / 45%),
-        hsl(0deg 0% 100% / 70%)
+        hsl(223deg 100% 59% / 55%),
+        hsl(223deg 100% 72% / 60%)
     );
     --color-message-reaction-background: light-dark(
-        hsl(0deg 0% 100%),
-        hsl(0deg 0% 0% / 30%)
+        hsl(222deg 47% 11% / 2.5%),
+        hsl(0deg 0% 100% / 4%)
     );
     --color-message-reaction-background-reacted: light-dark(
-        hsl(0deg 0% 100%),
-        hsl(0deg 0% 0% / 80%)
+        hsl(223deg 100% 59% / 10%),
+        hsl(223deg 100% 72% / 16%)
     );
     --color-message-reaction-background-hover: light-dark(
         hsl(210deg 30% 96%),
         hsl(0deg 0% 100% / 10%)
     );
-    --color-message-reaction-shadow-inner: light-dark(
-        hsl(210deg 50% 50% / 8%),
-        transparent /* No shadow in dark mode. */
-    );
+    --color-message-reaction-shadow-inner: transparent;
     --color-message-reaction-text: light-dark(
         hsl(210deg 20% 25% / 100%),
         hsl(0deg 0% 100% / 75%)
     );
     --color-message-reaction-text-reacted: light-dark(
-        hsl(210deg 20% 20% / 100%),
-        hsl(0deg 0% 100% / 85%)
+        hsl(223deg 75% 45%),
+        hsl(223deg 100% 85%)
     );
     --color-message-reaction-button-text: light-dark(
         hsl(210deg 20% 20% / 60%),
