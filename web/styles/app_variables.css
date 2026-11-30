@@ -2504,6 +2504,10 @@
         hsl(228deg 14% 21%)
     );
     --color-background-input-pill-search: var(--color-background-input-pill);
+    --color-background-input-pill-search-highlighted: light-dark(
+        hsl(228deg 22% 89%),
+        hsl(228deg 14% 26%)
+    );
     --color-background-input-pill-hover: light-dark(
         hsl(228deg 24% 90%),
         hsl(228deg 14% 25%)

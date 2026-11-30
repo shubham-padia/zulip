@@ -195,6 +195,15 @@
             background-color: var(--color-background-search-option-hover);
             background-image: none;
             color: var(--color-text-search-hover);
+
+            /* On the tinted row, the default pill color would read
+               lighter than its background. */
+            .pill:not(.deactivated-pill),
+            .pill:not(.deactivated-pill):focus {
+                background-color: var(
+                    --color-background-input-pill-search-highlighted
+                );
+            }
         }
 
         li:not(.active) > a:hover {
