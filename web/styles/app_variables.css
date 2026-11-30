@@ -3727,6 +3727,34 @@
     --input-pill-side-padding: 0.5714em; /* 8px at 14px/em */
 }
 
+/* Outline pills: no fill, a firmer hairline, and a neutral fill on
+   hover. A focused pill takes a soft accent tint. */
+:root.rs-pills-outline {
+    --color-background-input-pill: transparent;
+    --color-background-input-pill-hover: light-dark(
+        hsl(228deg 25% 25% / 6%),
+        hsl(228deg 30% 92% / 7%)
+    );
+    --color-background-input-pill-focus: light-dark(
+        hsl(226deg 55% 52% / 10%),
+        hsl(226deg 70% 74% / 16%)
+    );
+    --color-background-input-pill-search-highlighted: light-dark(
+        hsl(0deg 0% 100% / 50%),
+        hsl(228deg 30% 92% / 6%)
+    );
+    --color-border-input-pill: light-dark(
+        hsl(228deg 25% 25% / 24%),
+        hsl(228deg 30% 92% / 22%)
+    );
+    --color-outline-low-attention-input-pill: var(--color-border-input-pill);
+    --color-focus-outline-input-pill: light-dark(
+        hsl(226deg 55% 52% / 70%),
+        hsl(226deg 70% 74% / 65%)
+    );
+    --color-background-user-pill: transparent;
+}
+
 %dark-theme {
     /* There is no lefthand border to cover in dark mode, so
        don't apply negative margin that would otherwise pull
