@@ -846,11 +846,11 @@
     );
     --color-background-private-message-header: light-dark(
         hsl(250deg 45% 94%),
-        hsl(250deg 16% 21%)
+        hsl(236deg 18% 21%)
     );
     --color-background-private-message-content: light-dark(
         hsl(250deg 50% 98.5%),
-        hsl(250deg 10% 15.5%)
+        hsl(236deg 13% 15.5%)
     );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
@@ -1506,11 +1506,13 @@
         hsl(0deg 0% 0% / 40%)
     );
     --color-compose-send-button-icon-color: hsl(0deg 0% 100%);
-    --color-compose-send-button-background: var(
-        --color-background-modal-confirm-button
+    --color-compose-send-button-background: light-dark(
+        hsl(223deg 85% 55%),
+        hsl(223deg 80% 58%)
     );
-    --color-compose-send-button-background-interactive: var(
-        --color-background-modal-confirm-button-hover
+    --color-compose-send-button-background-interactive: light-dark(
+        hsl(223deg 85% 49%),
+        hsl(223deg 85% 64%)
     );
     --color-compose-send-button-focus-border: hsl(232deg 20% 10%);
     --color-compose-send-button-focus-shadow: light-dark(
@@ -1518,8 +1520,8 @@
         hsl(0deg 0% 100% / 80%)
     );
     --color-compose-send-control-button: light-dark(
-        hsl(240deg 30% 50% / 95%),
-        hsl(240deg 30% 70%)
+        hsl(223deg 40% 42%),
+        hsl(223deg 60% 80%)
     );
     --color-compose-send-control-button-background: transparent;
     --color-compose-send-control-button-interactive: light-dark(
@@ -2116,8 +2118,8 @@
     --color-text-search-highlight: light-dark(currentcolor, hsl(0deg 0% 0%));
     --color-text-alert-word: light-dark(currentcolor, hsl(0deg 0% 0%));
     --color-markdown-link: light-dark(
-        hsl(200deg 100% 36%),
-        hsl(200deg 100% 50%)
+        hsl(223deg 80% 48%),
+        hsl(223deg 100% 76%)
     );
     --color-markdown-link-decoration: color-mix(
         in oklch,
@@ -2486,8 +2488,8 @@
     --width-inbox-search: calc(27.4375em); /* 439px / 16px em */
     --width-inbox-filters-dropdown: 10.7142em; /* 150px / 14px em */
     --color-background-inbox-no-unreads-illustration: light-dark(
-        hsl(147deg 57% 25%),
-        hsl(147deg 40% 55%)
+        hsl(223deg 45% 40%),
+        hsl(223deg 60% 75%)
     );
     --color-background-inbox: var(--color-background);
     --color-border-inbox-folder-component: hsl(0deg 0% 0% / 13%);

@@ -6,16 +6,16 @@
     --color-exit-button-background: hsl(226deg 1% 42% / 20%);
     --color-exit-button-background-interactive: hsl(226deg 1% 42% / 27%);
     --color-background-modal-confirm-button: light-dark(
-        hsl(240deg 80% 66%),
-        hsl(245deg 55% 50%)
+        hsl(223deg 85% 55%),
+        hsl(223deg 80% 58%)
     );
     --color-background-modal-confirm-button-hover: light-dark(
-        hsl(240deg 63% 59%),
-        hsl(245deg 60% 58%)
+        hsl(223deg 85% 49%),
+        hsl(223deg 85% 64%)
     );
     --color-background-modal-confirm-button-active: light-dark(
-        hsl(240deg 55% 51%),
-        hsl(245deg 65% 42%)
+        hsl(223deg 85% 43%),
+        hsl(223deg 80% 52%)
     );
     --color-text-modal-cancel-button: light-dark(
         hsl(229deg 9% 36%),
