@@ -4,13 +4,14 @@
 
     .navbar-search {
         margin: 0.2187em 0; /* 3.5px at 16px em */
-        border-radius: 5px;
+        border-radius: 8px;
         position: absolute;
         overflow: hidden;
         /* We bump the z-index to keep the search box
            clickable despite position-based layout
            adjustments. */
         z-index: 1;
+        transition: box-shadow 150ms ease-out;
     }
 
     .navbar-search:has(#searchbox-input-container:focus-visible) {
@@ -103,7 +104,7 @@
         }
 
         .search-input {
-            border-radius: 5px;
+            border-radius: 8px;
             color: var(--color-text-search);
             box-shadow: none;
         }
@@ -176,7 +177,7 @@
         border-width: 0;
         border-top-width: 1px;
         border-top-color: var(--color-search-dropdown-top-border);
-        border-radius: 0 0 4px 4px;
+        border-radius: 0 0 8px 8px;
 
         .active > a {
             background-color: var(--color-background-search-option-hover);
