@@ -896,7 +896,42 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-background: light-dark(hsl(228deg 33% 96%), hsl(230deg 14% 10%));
+    --color-background: light-dark(hsl(236deg 60% 97.5%), hsl(232deg 16% 9.5%));
+    /* The sidebars are full-height columns with their own tint, so
+       they read as distinct from both the message column and the
+       page wash around the app on wide screens. */
+    --color-background-sidebar: light-dark(
+        hsl(238deg 70% 95.5%),
+        hsl(236deg 18% 11.5%)
+    );
+    --color-border-sidebar-column: light-dark(
+        hsl(238deg 40% 86%),
+        hsl(236deg 30% 4%)
+    );
+    /* Soft color wash behind the app, visible in the margins
+       around it on wide screens and through the frosted navbar. */
+    --gradient-page-wash:
+        radial-gradient(
+            40vw 40vw at 12% 85%,
+            light-dark(hsl(222deg 100% 81% / 55%), hsl(222deg 70% 30% / 35%)),
+            transparent 70%
+        ),
+        radial-gradient(
+            36vw 36vw at 88% 12%,
+            light-dark(hsl(335deg 100% 89% / 55%), hsl(320deg 50% 28% / 30%)),
+            transparent 70%
+        ),
+        radial-gradient(
+            30vw 30vw at 60% 55%,
+            light-dark(hsl(265deg 100% 90% / 45%), hsl(265deg 50% 30% / 25%)),
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            light-dark(hsl(225deg 100% 94%), hsl(232deg 30% 9%)) 0%,
+            light-dark(hsl(272deg 100% 95%), hsl(262deg 25% 10%)) 55%,
+            light-dark(hsl(345deg 100% 96%), hsl(330deg 20% 10%)) 100%
+        );
     --color-background-widget-input: light-dark(
         hsl(0deg 0% 100%),
         hsl(225deg 6% 10%)
@@ -906,8 +941,14 @@
         hsl(0deg 0% 0% / 20%)
     );
     --color-background-navbar: light-dark(
-        hsl(228deg 40% 98%),
-        hsl(230deg 14% 12%)
+        hsl(238deg 60% 98%),
+        hsl(234deg 16% 12%)
+    );
+    /* Messages scroll under the navbar, and the page wash sits
+       behind it, so it is translucent and blurred. */
+    --color-background-navbar-frosted: light-dark(
+        hsl(0deg 0% 100% / 55%),
+        hsl(234deg 16% 12% / 72%)
     );
     --color-text-sidebar-row: light-dark(
         hsl(0deg 0% 20%),
@@ -1600,11 +1641,11 @@
     );
 
     /* Text colors */
-    --color-text-default: light-dark(hsl(0deg 0% 20%), hsl(0deg 0% 87%));
+    --color-text-default: light-dark(hsl(217deg 33% 17%), hsl(220deg 20% 88%));
     /* Unlike the light theme, the dark theme renders message
        text in the default color. */
     --color-text-message-default: light-dark(
-        hsl(0deg 0% 15%),
+        hsl(222deg 47% 11%),
         var(--color-text-default)
     );
     --color-text-message-blockquote-border: light-dark(
@@ -1613,12 +1654,12 @@
     );
     --color-text-message-header-archived: hsl(0deg 0% 50%);
     --color-text-message-view-header: light-dark(
-        hsl(0deg 0% 20% / 100%),
-        hsl(0deg 0% 100% / 85%)
+        hsl(222deg 47% 11%),
+        hsl(0deg 0% 100% / 88%)
     );
     --color-text-message-header: light-dark(
-        hsl(0deg 0% 15%),
-        hsl(0deg 0% 100% / 85%)
+        hsl(222deg 47% 11%),
+        hsl(0deg 0% 100% / 88%)
     );
     /* Light and dark mode both use the same hover color on
        sender names. */
