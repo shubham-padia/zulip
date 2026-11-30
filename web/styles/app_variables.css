@@ -1156,6 +1156,45 @@
         hsl(226deg 55% 59% / 7%),
         hsl(226deg 68% 72% / 9%)
     );
+    /* Sidebar design options (see sidebar_options.css). Rows use
+       translucent fills, so they work over any canvas. */
+    --color-background-sidebar-row-hover-glass: light-dark(
+        hsl(228deg 25% 40% / 7%),
+        hsl(228deg 30% 90% / 7%)
+    );
+    --color-background-sidebar-row-selected-glass: light-dark(
+        hsl(226deg 55% 52% / 12%),
+        hsl(226deg 70% 74% / 15%)
+    );
+    --color-background-sidebar-icon-button-hover: light-dark(
+        hsl(228deg 25% 40% / 11%),
+        hsl(228deg 30% 90% / 12%)
+    );
+    --color-text-sidebar-secondary: light-dark(
+        hsl(226deg 14% 44%),
+        hsl(226deg 16% 68%)
+    );
+    --color-icon-sidebar-selected: light-dark(
+        hsl(226deg 55% 52%),
+        hsl(226deg 70% 74%)
+    );
+    --color-background-sidebar-filter: light-dark(
+        hsl(228deg 25% 40% / 6%),
+        hsl(228deg 30% 90% / 6%)
+    );
+    --color-outline-sidebar-filter-hover: light-dark(
+        hsl(228deg 25% 40% / 16%),
+        hsl(228deg 30% 90% / 16%)
+    );
+    /* Sticky headers only fill in while content scrolls under them. */
+    --color-background-sidebar-sticky: light-dark(
+        hsl(228deg 33% 96% / 80%),
+        hsl(232deg 14% 8.5% / 80%)
+    );
+    --color-border-sidebar-sticky: light-dark(
+        hsl(228deg 25% 40% / 10%),
+        hsl(228deg 30% 90% / 9%)
+    );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
     --color-background-restyle-switcher: light-dark(

@@ -1,0 +1,204 @@
+/* Design options for both sidebars, chosen with the restyle
+   switcher. Each option is scoped to a root class. The native
+   option is a source list in the style of desktop file browsers;
+   the floating and cards options build on it and add surfaces.
+   The classic option keeps the styles in left_sidebar.css and
+   right_sidebar.css as they are. */
+
+:root:is(.rs-sidebar-native, .rs-sidebar-floating, .rs-sidebar-cards) {
+    #left-sidebar,
+    #right-sidebar {
+        --line-height-sidebar-row-prominent: 2em; /* 28px at 14px/1em */
+        --line-height-sidebar-row: 2em; /* 28px at 14px/1em */
+        --line-height-sidebar-row-with-avatars: 1.4286em; /* 20px at 14px/1em */
+        /* Restated here so that it follows the taller rows. */
+        --spacing-top-bottom-sidebar-topic-inner: calc(
+            (
+                    var(--line-height-sidebar-row-prominent) -
+                        var(--line-height-sidebar-topic-inner)
+                ) /
+                2
+        );
+        --font-size-sidebar-heading: 0.8571em; /* 12px at 14px/1em */
+        --scale-sidebar-heading-icon: 0.75;
+        --opacity-sidebar-heading-icon: 0.45;
+        --left-sidebar-icon-column-width: 1.1429em; /* 16px at 14px/1em */
+        --left-sidebar-direct-messages-bottom-divider-padding: 0.25em;
+        --sidebar-filter-bottom-spacing: 6px;
+        --color-shadow-sidebar-row-hover: transparent;
+        --color-background-hover-narrow-filter: var(
+            --color-background-sidebar-row-hover-glass
+        );
+        --color-buddy-list-highlighted-user: var(
+            --color-background-sidebar-row-hover-glass
+        );
+        --color-background-sidebar-action-heading-hover: var(
+            --color-background-sidebar-row-hover-glass
+        );
+        --color-background-sidebar-action-hover: var(
+            --color-background-sidebar-icon-button-hover
+        );
+        --color-background-active-narrow-filter: var(
+            --color-background-sidebar-row-selected-glass
+        );
+        --color-background-active-topic: var(
+            --color-background-sidebar-row-selected-glass
+        );
+        --color-unread-counter-sidebar-normal: var(
+            --color-text-sidebar-secondary
+        );
+        --color-text-sidebar-action-heading: var(
+            --color-text-sidebar-secondary
+        );
+        --color-text-sidebar-action-heading-hover: var(
+            --color-text-sidebar-row
+        );
+        --color-sidebar-action: var(--color-text-sidebar-secondary);
+        --color-sidebar-action-hover: var(--color-text-sidebar-row);
+        --box-shadow-sidebar-sticky-header-drop: 0 1px 0
+            var(--color-border-sidebar-sticky);
+    }
+
+    /* Rows and section headers share one corner radius. */
+    .top_left_row,
+    .bottom_left_row,
+    li.active-filter,
+    li.top-left-active-filter,
+    li.active-sub-filter,
+    #views-label-container,
+    #direct-messages-section-header:not(.active-direct-messages-section),
+    .stream-list-subsection-header,
+    .buddy-list-subsection-header,
+    .buddy-list-section li,
+    .buddy-list-user-link,
+    .invite-user-shortcut,
+    #subscribe-to-more-streams,
+    .left-sidebar-topic-search-hint-link,
+    .zoomed-new-topic {
+        &,
+        &:hover {
+            border-radius: 6px;
+        }
+    }
+
+    .active-direct-messages-section {
+        &#direct-messages-section-header {
+            border-radius: 6px 6px 0 0;
+        }
+
+        #direct-messages-list {
+            border-radius: 0 0 6px 6px;
+        }
+    }
+
+    /* The filter inputs are soft fields until they are in use. */
+    #left-sidebar-search,
+    #userlist-header {
+        background-color: transparent;
+
+        .input-element:placeholder-shown:not(:focus) {
+            background-color: var(--color-background-sidebar-filter);
+            outline-color: transparent;
+            border-radius: 7px;
+
+            &:hover {
+                outline-color: var(--color-outline-sidebar-filter-hover);
+            }
+        }
+
+        .input-element {
+            border-radius: 7px;
+        }
+    }
+
+    /* Sections are set apart by space alone. */
+    #left-sidebar-navigation-list {
+        margin-bottom: 0.5714em; /* 8px at 14px/1em */
+    }
+
+    #views-label-container {
+        grid-template-rows: var(--line-height-sidebar-row-prominent);
+    }
+
+    .direct-message-section-bottom-divider-container {
+        position: static;
+        background: none;
+    }
+
+    .direct-message-section-bottom-divider {
+        border-color: transparent;
+    }
+
+    .stream-list-subsection-header {
+        margin-top: 0.7143em; /* 10px at 14px/1em */
+        /* The divider below the direct messages is no longer sticky,
+           so folder headers pin right under the direct messages
+           header. */
+        top: var(--line-height-sidebar-row-prominent);
+    }
+
+    .buddy-list-section-container {
+        margin-bottom: 0.7143em; /* 10px at 14px/1em */
+    }
+
+    /* Sticky headers sit on the canvas, and fill in with a frosted
+       backdrop only while content scrolls under them. */
+    #direct-messages-section-header,
+    .stream-list-subsection-header,
+    .buddy-list-subsection-header {
+        background-color: transparent;
+
+        &:hover,
+        &:has(.left_sidebar_menu_icon_visible) {
+            background-color: var(--color-background-hover-narrow-filter);
+        }
+
+        &.sidebar-header-drop-shadow {
+            background-color: var(--color-background-sidebar-sticky);
+            backdrop-filter: blur(12px) saturate(1.4);
+
+            &:hover {
+                background-image: linear-gradient(
+                    var(--color-background-hover-narrow-filter),
+                    var(--color-background-hover-narrow-filter)
+                );
+            }
+        }
+    }
+
+    #direct-messages-section-header.active-direct-messages-section {
+        &,
+        &:hover {
+            background-color: var(--color-background-active-narrow-filter);
+        }
+
+        &.sidebar-header-drop-shadow {
+            background-color: var(--color-background-sidebar-sticky);
+            background-image: linear-gradient(
+                var(--color-background-active-narrow-filter),
+                var(--color-background-active-narrow-filter)
+            );
+        }
+    }
+
+    /* Icons sit in a 16px column, and the selected view's icon
+       takes the accent. */
+    .left-sidebar-navigation-label-container .filter-icon .zulip-icon {
+        font-size: 1.1429em; /* 16px at 14px/1em */
+    }
+
+    .top-left-active-filter .filter-icon .zulip-icon {
+        color: var(--color-icon-sidebar-selected);
+    }
+
+    .subscription_block .stream-privacy {
+        .zulip-icon.zulip-icon-hashtag,
+        .zulip-icon.zulip-icon-lock {
+            font-size: 1.0714em; /* 15px at 14px/1em */
+        }
+
+        .zulip-icon.zulip-icon-globe {
+            font-size: 1em;
+        }
+    }
+}
