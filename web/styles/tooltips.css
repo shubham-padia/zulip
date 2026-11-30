@@ -10,40 +10,73 @@
 
     /* Affects all tippy tooltips not using any theme. */
     .tippy-box:not([data-theme]) {
+        --tooltip-enter-offset-x: 0;
+        --tooltip-enter-offset-y: 0;
+
         background: var(--color-background-tippy-box);
-        border-radius: 5px;
+        backdrop-filter: blur(12px) saturate(160%);
+        border: 1px solid var(--color-border-tippy-box);
+        border-radius: 8px;
+        box-shadow: 0 6px 20px var(--color-shadow-tippy-box);
         /* 14px at 14px/1em */
         font-size: var(--base-font-size-px);
         /* 25px at 14px/1em */
         min-height: 1.7857em;
         box-sizing: border-box;
+        animation: tooltip-enter 120ms var(--easing-reveal);
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        /* Start the entrance slightly closer to the reference,
+           so the tooltip moves out from the element it describes. */
+        &[data-placement^="top"] {
+            --tooltip-enter-offset-y: 3px;
+        }
+
+        &[data-placement^="bottom"] {
+            --tooltip-enter-offset-y: -3px;
+        }
+
+        &[data-placement^="left"] {
+            --tooltip-enter-offset-x: 3px;
+        }
+
+        &[data-placement^="right"] {
+            --tooltip-enter-offset-x: -3px;
+        }
 
         .tippy-content {
             box-sizing: inherit;
             display: flex;
             align-items: center;
-            padding: 5px 10px;
-            /* 14px at 14px/1em */
-            font-size: var(--base-font-size-px);
-            /* 20px at 14px/1em */
-            line-height: 1.4286em;
+            /* 5px 9px at 13px/1em */
+            padding: 0.3846em 0.6923em;
+            /* 13px at 14px/1em */
+            font-size: 0.9286em;
+            /* 18px at 13px/1em */
+            line-height: 1.3846em;
             /* Don't inherit font-weight when
                a Tippy attaches to a parent */
-            font-weight: normal;
-            color: hsl(0deg 0% 100%);
+            font-weight: 500;
+            color: var(--color-text-tippy-box);
         }
 
-        .tippy-arrow::before {
-            /* This affects the arrow for tooltips and doesn't have any impact on arrows for popovers.
-             * The transform property scales down the size of the arrow, giving it a thinner appearance.
-             * https://atomiks.github.io/tippyjs/v6/themes/#changing-the-arrow-size
-             */
-            transform: scale(0.75);
+        /* The frosted tooltip floats free of its reference, without
+           an arrow; the default offset keeps it clear of the element. */
+        > .tippy-arrow {
+            display: none;
         }
 
         .tooltip-inner-content {
-            /* 17px at 14px/1em */
-            line-height: 1.2143em;
+            /* 17px at 13px/1em */
+            line-height: 1.3077em;
+        }
+
+        /* Secondary lines, such as notes and message counts. */
+        .italic {
+            color: var(--color-text-tippy-box-secondary);
         }
 
         .emoji-tooltip-content {
@@ -59,22 +92,6 @@
             /* Match the size of emoji in emoji-only messages. */
             width: calc(var(--length-line-oversize-block) * 2);
             height: calc(var(--length-line-oversize-block) * 2);
-        }
-
-        &[data-placement^="top"] > .tippy-arrow::before {
-            border-top-color: var(--color-background-tippy-box);
-        }
-
-        &[data-placement^="bottom"] > .tippy-arrow::before {
-            border-bottom-color: var(--color-background-tippy-box);
-        }
-
-        &[data-placement^="left"] > .tippy-arrow::before {
-            border-left-color: var(--color-background-tippy-box);
-        }
-
-        &[data-placement^="right"] > .tippy-arrow::before {
-            border-right-color: var(--color-background-tippy-box);
         }
     }
 
@@ -97,15 +114,26 @@
         box-sizing: inherit;
         display: flex;
         align-self: flex-start;
-        margin: 0 -5px 0 10px;
-        gap: 4px;
+        margin: 0 -4px 0 10px;
+        gap: 3px;
     }
 
     & span.tooltip-hotkey-hint {
-        border: 1px solid hsl(225deg 100% 84%);
-        border-radius: 3px;
-        color: hsl(225deg 100% 84%);
-        padding: 0 5px;
+        box-sizing: border-box;
+        /* 18px at 11px/1em, so a single key is a square keycap
+           as tall as one line of tooltip text. */
+        min-width: 1.6364em;
+        border: 1px solid var(--color-border-tooltip-hotkey-hint);
+        border-radius: 4px;
+        background-color: var(--color-background-tooltip-hotkey-hint);
+        color: var(--color-text-tooltip-hotkey-hint);
+        /* 4px at 11px/1em */
+        padding: 0 0.3636em;
+        /* 11px at 13px/1em */
+        font-size: 0.8462em;
+        /* 16px at 11px/1em */
+        line-height: 1.4545em;
+        font-variant-numeric: tabular-nums;
         text-align: center;
         white-space: nowrap;
     }
@@ -134,5 +162,16 @@
     */
     [data-reference-hidden]:not(.show-when-reference-hidden) {
         display: none;
+    }
+}
+
+@keyframes tooltip-enter {
+    from {
+        opacity: 0;
+        transform: translate(
+                var(--tooltip-enter-offset-x),
+                var(--tooltip-enter-offset-y)
+            )
+            scale(0.97);
     }
 }

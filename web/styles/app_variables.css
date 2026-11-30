@@ -1883,7 +1883,26 @@
     );
 
     /* Tippy colors */
-    --color-background-tippy-box: light-dark(hsl(0deg 0% 20%), hsl(0deg 0% 0%));
+    /* Translucent tooltip background, blurred over the content
+       beneath it with backdrop-filter: dark ink in the light theme,
+       a raised gray-blue surface in the dark theme. */
+    --color-background-tippy-box: light-dark(
+        hsl(222deg 47% 11% / 92%),
+        hsl(232deg 16% 24% / 92%)
+    );
+    --color-border-tippy-box: light-dark(
+        hsl(222deg 47% 11% / 0%),
+        hsl(0deg 0% 100% / 10%)
+    );
+    --color-shadow-tippy-box: light-dark(
+        hsl(222deg 47% 11% / 20%),
+        hsl(0deg 0% 0% / 40%)
+    );
+    --color-text-tippy-box: hsl(0deg 0% 100%);
+    --color-text-tippy-box-secondary: hsl(0deg 0% 100% / 70%);
+    --color-text-tooltip-hotkey-hint: hsl(0deg 0% 100% / 85%);
+    --color-border-tooltip-hotkey-hint: hsl(0deg 0% 100% / 20%);
+    --color-background-tooltip-hotkey-hint: hsl(0deg 0% 100% / 8%);
 
     /* Widgets colors */
     --color-background-dropdown-widget: light-dark(
