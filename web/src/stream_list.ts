@@ -343,6 +343,7 @@ export let stream_list_section_container_html = function (
         id: section.id,
         section_title: section.section_title,
         plus_icon_url: can_create_streams ? get_section_channel_plus_icon_url(section) : undefined,
+        is_channel_folder: section.folder_id !== null,
         show_folder_action_icon: !page_params.is_spectator && section.folder_id !== null,
     });
 };

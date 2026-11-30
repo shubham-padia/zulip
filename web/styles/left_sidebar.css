@@ -2,8 +2,7 @@
     color: var(--color-text-sidebar-heading);
     opacity: var(--opacity-sidebar-heading);
     transition: opacity 140ms linear;
-    /* 12px at 14px/1em */
-    font-size: 0.8571em;
+    font-size: var(--font-size-sidebar-heading);
     font-weight: var(--font-weight-sidebar-heading);
     letter-spacing: var(--letter-spacing-sidebar-heading);
     line-height: 20px;
@@ -15,6 +14,22 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* The section heading strings are written in capitals; show
+       them in sentence case. */
+    text-transform: lowercase;
+
+    &::first-letter {
+        text-transform: uppercase;
+    }
+
+    /* Channel folder names keep the case they were given. */
+    &.channel-folder-title {
+        text-transform: none;
+    }
+}
+
+.sidebar-heading-icon {
+    scale: var(--scale-sidebar-heading-icon);
 }
 
 #left-sidebar .input-element-wrapper:not(.left-sidebar-search-section),

@@ -44,6 +44,7 @@
 .buddy-list-section-toggle {
     grid-area: arrow;
     justify-self: center;
+    scale: var(--scale-sidebar-heading-icon);
     color: var(--color-text-sidebar-heading);
     opacity: var(--opacity-sidebar-heading-icon);
 
@@ -309,7 +310,7 @@
     margin: 0;
     padding: 5px 5px 5px 0;
     color: var(--color-text-sidebar-heading);
-    font-size: inherit;
+    font-size: var(--font-size-sidebar-heading);
     font-weight: var(--font-weight-sidebar-heading);
     letter-spacing: var(--letter-spacing-sidebar-heading);
     opacity: var(--opacity-sidebar-heading);
@@ -323,6 +324,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     margin-right: 2px;
+    /* The heading strings are written in capitals; show them in
+       sentence case, as in the left sidebar. */
+    text-transform: lowercase;
+
+    &::first-letter {
+        text-transform: uppercase;
+    }
 }
 
 .buddy-list-heading-user-count-with-parens {

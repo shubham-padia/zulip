@@ -1,7 +1,7 @@
 <div id="stream-list-{{id}}-container" data-section-id="{{id}}" class="stream-list-section-container">
     <div class="left-sidebar-section-header stream-list-subsection-header">
         <i class="stream-list-section-toggle sidebar-heading-icon zulip-icon zulip-icon-heading-triangle-right rotate-icon-down folder-toggle-tooltip-target" tabindex="0" role="button"></i>
-        <h4 class="left-sidebar-title">
+        <h4 class="left-sidebar-title{{#if is_channel_folder}} channel-folder-title{{/if}}">
             {{section_title}}
         </h4>
         {{#if plus_icon_url}}
