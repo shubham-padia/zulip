@@ -970,9 +970,9 @@
         word-break: break-all;
         overflow-wrap: normal;
         margin: 0 0 var(--markdown-interelement-space-px);
-        padding: 5px 7px 3px;
+        padding: 8px 12px 6px;
         display: block;
-        border-radius: 4px;
+        border-radius: 9px;
 
         &:hover .code-buttons-container {
             visibility: visible;
@@ -1007,10 +1007,11 @@
         direction: ltr;
         white-space: pre-wrap;
         /* 1px at 14px/1em */
-        padding: 0.0714em 2px;
+        padding: 0.0714em 0.35em;
         color: var(--color-markdown-code-text);
         background-color: var(--color-markdown-code-background);
-        border-radius: 3px;
+        border: 1px solid var(--color-markdown-code-border);
+        border-radius: 5px;
     }
 
     /* Container for buttons inside code blocks. */

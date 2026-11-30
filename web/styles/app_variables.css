@@ -2003,18 +2003,25 @@
         hsl(0deg 0% 100% / 85%)
     );
     --color-markdown-code-background: light-dark(
-        hsl(0deg 0% 0% / 6%),
-        hsl(0deg 0% 100% / 8%)
+        hsl(222deg 47% 11% / 4.5%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    --color-markdown-code-border: light-dark(
+        hsl(222deg 47% 11% / 8%),
+        hsl(0deg 0% 100% / 9%)
     );
     --color-markdown-code-background-mentions: light-dark(
         hsl(0deg 0% 0% / 7%),
         var(--color-markdown-code-background)
     );
     --color-markdown-pre-text: var(--color-markdown-code-text);
-    --color-markdown-pre-border: transparent;
+    --color-markdown-pre-border: light-dark(
+        hsl(222deg 47% 11% / 8%),
+        hsl(0deg 0% 100% / 8%)
+    );
     --color-markdown-pre-background: light-dark(
-        hsl(0deg 0% 0% / 4%),
-        hsl(0deg 0% 100% / 4%)
+        hsl(232deg 45% 97.5%),
+        hsl(232deg 14% 10%)
     );
     --color-markdown-pre-background-mentions: light-dark(
         hsl(0deg 0% 0% / 4%),
