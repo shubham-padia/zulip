@@ -1803,12 +1803,12 @@ textarea.new_message_textarea {
         display: flex;
         align-items: center;
         justify-content: center;
-        opacity: 0.7;
-        color: inherit;
+        border-radius: 6px;
+        color: var(--color-compose-control-button);
         text-decoration: none;
 
         &:hover {
-            opacity: 1;
+            color: var(--color-compose-control-button-hover);
             background-color: var(
                 --color-compose-control-button-background-hover
             );
@@ -1832,15 +1832,10 @@ textarea.new_message_textarea {
     }
 
     .divider {
-        margin: 0 5px;
-        /* Coordinate with the value of
-           --compose-formatting-buttons-row-height */
-        /* 16px at 14px/1em */
-        height: 1.1429em;
-        width: 1.5px;
+        /* Dividers separate button groups with space alone. */
+        width: 0.8571em; /* 12px at 14px/1em */
         /* Prevent dividers from growing or shrinking. */
         flex: 0 0 auto;
-        background-color: var(--color-compose-formatting-button-divider);
 
         @media (width < 400px) {
             /* Remove at mobile widths to make more space

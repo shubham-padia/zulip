@@ -1738,13 +1738,16 @@
     --color-message-content-container-border-approaching-limit: hsl(
         38deg 70% 50%
     );
-    --color-compose-control-button-background-hover: light-dark(
-        hsl(0deg 0% 0% / 5%),
-        hsl(0deg 0% 100% / 5%)
+    /* Formatting buttons rest in a secondary ink, and take the
+       full text color on a neutral background on hover. */
+    --color-compose-control-button: light-dark(
+        hsl(220deg 9% 46%),
+        hsl(220deg 9% 66%)
     );
-    --color-compose-formatting-button-divider: light-dark(
-        hsl(0deg 0% 75%),
-        hsl(236deg 33% 90% / 25%)
+    --color-compose-control-button-hover: var(--color-text-default);
+    --color-compose-control-button-background-hover: light-dark(
+        hsl(220deg 14% 46% / 10%),
+        hsl(220deg 14% 80% / 10%)
     );
     --color-compose-scroll-icon: hsl(0deg 0% 50%);
     --gradient-compose-scroll-backward: linear-gradient(
