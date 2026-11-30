@@ -63,12 +63,18 @@ export function get_stream_privacy_icon_color(
 }
 
 export function get_recipient_bar_color(color: string): string {
-    // Mixes 50% of color to 40% of white (light theme) / black (dark theme).
+    // Keeps the channel color's hue, but sets a fixed lightness
+    // and a soft chroma, so that every recipient bar is a clean
+    // pastel (light theme) or deep tint (dark theme) of its
+    // channel's color, rather than a gray-mixed shade. Near-gray
+    // channel colors stay gray.
     const using_dark_theme = settings_data.using_dark_theme();
-    color = get_corrected_color(color).toHex();
-    return colord(using_dark_theme ? "#000000" : "#f9f9f9")
-        .mix(color, using_dark_theme ? 0.38 : 0.22)
-        .toHex();
+    const lch = colord(color).toLch();
+    return colord({
+        l: using_dark_theme ? 24 : 94,
+        c: Math.min(lch.c * 0.35, using_dark_theme ? 18 : 14),
+        h: lch.h,
+    }).toHex();
 }
 
 export function adjust_stream_privacy_icon_colors(
