@@ -856,6 +856,27 @@
     --color-background-private-message-header: var(
         --color-background-message-header
     );
+    /* Stand-ins for the channel swatch in the colored recipient
+       header options: a slate for headers with no channel color,
+       and a soft violet for direct message headers. */
+    --color-recipient-bar-neutral-swatch: light-dark(
+        hsl(225deg 14% 55%),
+        hsl(225deg 12% 64%)
+    );
+    --color-recipient-bar-dm-swatch: light-dark(
+        hsl(252deg 42% 60%),
+        hsl(252deg 55% 76%)
+    );
+    /* Mixed into the swatch to give the channel name a shade that
+       reads as text on the tinted header. */
+    --color-recipient-bar-name-mix: light-dark(
+        hsl(222deg 47% 11%),
+        hsl(0deg 0% 100%)
+    );
+    --color-recipient-bar-highlight: light-dark(
+        hsl(0deg 0% 100% / 70%),
+        hsl(0deg 0% 100% / 5%)
+    );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
         hsl(230deg 12% 13.5%)

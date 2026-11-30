@@ -422,3 +422,120 @@
         }
     }
 }
+
+/* Recipient header design options. Each derives its colors from the
+   channel swatch, which the recipient row sets inline and updates
+   when the channel color or the theme changes. All mixes are into
+   the opaque header surface, so sticky headers stay opaque over the
+   messages scrolling under them. */
+:root:is(.rs-header-gradient, .rs-header-tint, .rs-header-band) {
+    .message_header .message-header-contents {
+        --color-recipient-bar-accent: var(
+            --color-recipient-bar-swatch,
+            var(--color-recipient-bar-neutral-swatch)
+        );
+        --color-recipient-bar-name: color-mix(
+            in oklab,
+            var(--color-recipient-bar-accent) 60%,
+            var(--color-recipient-bar-name-mix)
+        );
+    }
+
+    .message_header_private_message .message-header-contents {
+        --color-recipient-bar-accent: var(--color-recipient-bar-dm-swatch);
+    }
+
+    /* The header carries the color, so the icons drop their tile. */
+    .stream_label .stream-privacy {
+        background-color: transparent;
+    }
+
+    .message_header_private_message
+        .message_label_clickable
+        .private_message_header_icon {
+        color: var(--color-recipient-bar-accent);
+        background-color: transparent;
+    }
+}
+
+:root.rs-header-gradient {
+    .message_header .message-header-contents {
+        background-image: linear-gradient(
+            to right,
+            light-dark(
+                color-mix(
+                    in oklab,
+                    var(--color-recipient-bar-accent) 36%,
+                    var(--color-background-message-header)
+                ),
+                color-mix(
+                    in oklab,
+                    var(--color-recipient-bar-accent) 38%,
+                    var(--color-background-message-header)
+                )
+            ),
+            color-mix(
+                    in oklab,
+                    var(--color-recipient-bar-accent) 8%,
+                    var(--color-background-message-header)
+                )
+                90%
+        );
+        border-bottom-color: color-mix(
+            in oklab,
+            var(--color-recipient-bar-accent) 20%,
+            var(--color-message-header-contents-border-bottom)
+        );
+        box-shadow: inset 0 1px 0 var(--color-recipient-bar-highlight);
+    }
+
+    .message-header-stream-name {
+        color: var(--color-recipient-bar-name);
+    }
+}
+
+:root.rs-header-tint {
+    .message_header_private_message .message-header-contents {
+        --color-recipient-bar-accent: var(--color-recipient-bar-neutral-swatch);
+    }
+
+    .message_header .message-header-contents {
+        background-color: light-dark(
+            color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 22%,
+                var(--color-background-message-header)
+            ),
+            color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 20%,
+                var(--color-background-message-header)
+            )
+        );
+        border-bottom-color: color-mix(
+            in oklab,
+            var(--color-recipient-bar-accent) 25%,
+            transparent
+        );
+    }
+
+    .message-header-stream-name {
+        color: var(--color-recipient-bar-name);
+    }
+}
+
+:root.rs-header-band {
+    .message_header .message-header-contents {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            inset-block: 0.4em; /* 6px at 15px em */
+            width: 3px;
+            border-radius: 9999px;
+            background-color: var(--color-recipient-bar-accent);
+        }
+    }
+}
