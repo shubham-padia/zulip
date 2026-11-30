@@ -1012,6 +1012,10 @@
     --color-background-sidebar-action-heading-hover: var(
         --color-background-navigation-item-hover
     );
+    --color-background-sidebar-row-highlighted: light-dark(
+        hsl(228deg 20% 25% / 8%),
+        hsl(228deg 30% 92% / 9%)
+    );
     /* The navbar sits on the canvas, so it needs no divider. */
     --color-navbar-bottom-border: transparent;
     --color-left-sidebar-direct-messages-bottom-divider: light-dark(
