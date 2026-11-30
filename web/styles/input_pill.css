@@ -123,7 +123,6 @@
             display: flex;
             align-items: center;
             color: var(--color-input-pill-close);
-            opacity: 0.7;
         }
 
         .exit,
@@ -138,11 +137,6 @@
 
             &:hover {
                 background: var(--color-background-input-pill-exit-hover);
-
-                .pill-close-button,
-                .pill-expand-button {
-                    opacity: 1;
-                }
             }
         }
 
