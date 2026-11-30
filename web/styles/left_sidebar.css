@@ -629,6 +629,13 @@
             font-variant: var(--font-variant-sidebar-action-heading);
             overflow-x: hidden;
             text-overflow: ellipsis;
+            /* The label strings are written in capitals; show them
+               in sentence case. */
+            text-transform: lowercase;
+
+            &::first-letter {
+                text-transform: uppercase;
+            }
         }
     }
 }
@@ -790,6 +797,12 @@
                 font-weight: var(--font-weight-sidebar-action-heading);
                 font-variant: var(--font-variant-sidebar-action-heading);
                 text-transform: var(--text-transform-sidebar-action-heading);
+
+                /* The string is written in lowercase. The grid
+                   makes this link a block, so ::first-letter applies. */
+                &::first-letter {
+                    text-transform: uppercase;
+                }
             }
 
             &:hover {
@@ -1083,10 +1096,10 @@
 
     .subscribe-more-label {
         grid-area: row-text;
-        /* Because the label is run in small caps, we do a font-metrics-based
-           adjustment of its top margin to keep the text vertically aligned
-           with the square [+] icon (whose shape leaves absolutely no room
-           for error when it comes to centering). Going back to the font metrics
+        /* We do a font-metrics-based adjustment of its top margin to
+           keep the text vertically aligned with the square [+] icon
+           (whose shape leaves absolutely no room for error when it
+           comes to centering). Going back to the font metrics
            outlined in web/src/information_density.ts, we can offset against the
            space reserved for descenders, and take half that value to pull the
            text up: 400 / (400 + 1025) ~= 0.28; half of 0.28 is 0.14, so
@@ -1102,13 +1115,19 @@
         font-feature-settings: var(
             --font-feature-settings-sidebar-action-heading
         );
-        text-transform: var(--text-transform-sidebar-action-heading);
+        /* The label strings are written in capitals; show them in
+           sentence case. */
+        text-transform: lowercase;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
     }
 
     .subscribe-more-icon {
-        /* Scale the icon with the action-heading font-size
-           for better vertical centering. */
-        font-size: var(--font-size-sidebar-action-heading);
+        /* 17px at 16px/1em; the icon sits a little larger than
+           its label for better vertical centering. */
+        font-size: 1.0625em;
     }
 }
 
@@ -2156,7 +2175,13 @@ li.active-sub-filter {
         font-feature-settings: var(
             --font-feature-settings-sidebar-action-heading
         );
-        text-transform: var(--text-transform-sidebar-action-heading);
+        /* The label string is written in capitals; show it in
+           sentence case. */
+        text-transform: lowercase;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
     }
 
     &:not(:active):focus {

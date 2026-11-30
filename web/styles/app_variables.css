@@ -494,11 +494,13 @@
     /* Section heading toggles sit a bit smaller than the text. */
     --scale-sidebar-heading-icon: 0.85;
     --font-weight-sidebar-action-heading: 500;
-    --font-variant-sidebar-action-heading: all-small-caps;
-    --font-feature-settings-sidebar-action-heading: "c2sc", "smcp";
-    /* 17px at 16px/1em = 1.0625em */
-    --font-size-sidebar-action-heading: 1.0625em;
-    --text-transform-sidebar-action-heading: uppercase;
+    /* Action links read in sentence case, a little smaller than
+       the rows around them. */
+    --font-variant-sidebar-action-heading: normal;
+    --font-feature-settings-sidebar-action-heading: normal;
+    /* 13px at 14px/1em */
+    --font-size-sidebar-action-heading: 0.9286em;
+    --text-transform-sidebar-action-heading: none;
     --letter-spacing-sidebar-heading: 0.01em;
     --opacity-sidebar-heading: 1;
     --opacity-sidebar-heading-icon: 0.6;
