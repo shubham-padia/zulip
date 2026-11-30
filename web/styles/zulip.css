@@ -35,7 +35,26 @@ body {
         var(--legacy-body-line-height-unitless),
         var(--base-line-height-unitless)
     );
-    font-family: "Source Sans 3 VF", sans-serif;
+    font-family: "Inter Variable", sans-serif;
+    /* Inter's alternate digits and rounded quotes read more
+       evenly in dense UI. */
+    font-feature-settings: "cv11", "ss01";
+    /* Inter has a taller x-height than Source Sans 3, which Zulip's
+       sizes were tuned for, so match Source Sans 3's x-height. */
+    font-size-adjust: 0.49;
+
+    /* Icon fonts and form controls are sized on their own. */
+    .zulip-icon,
+    .fa {
+        font-size-adjust: none;
+    }
+
+    input,
+    textarea,
+    button,
+    select {
+        font-size-adjust: inherit;
+    }
     color: var(--color-text-default);
     background-color: var(--color-background-canvas);
 
