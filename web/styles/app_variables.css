@@ -1090,6 +1090,12 @@
         hsl(0deg 0% 100%),
         hsl(230deg 12% 16%)
     );
+    /* Translucent menu background, blurred over the content
+       beneath it with backdrop-filter. */
+    --color-background-popover-menu-frosted: light-dark(
+        hsl(0deg 0% 100% / 82%),
+        hsl(230deg 12% 16% / 84%)
+    );
     --color-border-popover-menu-separator: light-dark(
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 0% / 40%)
@@ -1109,8 +1115,8 @@
         hsl(228deg 80% 85% / 12%)
     );
     --color-border-popover-menu: light-dark(
-        hsl(0deg 0% 0% / 40%),
-        hsl(0deg 0% 0%)
+        hsl(228deg 40% 20% / 14%),
+        hsl(228deg 40% 90% / 10%)
     );
     --color-border-personal-menu-avatar: light-dark(
         hsl(0deg 0% 0% / 10%),
@@ -2381,12 +2387,8 @@
 
     /* Navbar dropdown menu constants - Values from Figma design */
     --box-shadow-popover-menu:
-        0 2.78px 4.11px 0 hsl(0deg 0% 0% / 6%),
-        0 5.5113px 8.5783px 0 hsl(0deg 0% 0% / 7%),
-        0 8.438px 13.9271px 0 hsl(0deg 0% 0% / 8%),
-        0 12.177px 21.4737px 0 hsl(0deg 0% 0% / 9%),
-        0 18.7257px 35.4802px 0 hsl(0deg 0% 0% / 9%),
-        0 41px 80px 0 hsl(0deg 0% 0% / 13%);
+        0 2px 8px 0 hsl(230deg 50% 25% / 8%),
+        0 18px 50px 0 hsl(230deg 50% 25% / 18%);
     --box-shadow-gear-menu:
         0 2.7798px 4.1129px 0 hsl(0deg 0% 0% / 10%),
         0 5.5113px 8.5783px 0 hsl(0deg 0% 0% / 9%),

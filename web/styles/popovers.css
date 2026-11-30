@@ -80,11 +80,17 @@
 }
 
 .tippy-box[data-theme="popover-menu"] {
-    background-color: var(--color-background-popover-menu);
+    background-color: var(--color-background-popover-menu-frosted);
+    backdrop-filter: blur(18px) saturate(170%);
     border: 1px solid var(--color-border-popover-menu);
-    border-radius: 6px;
+    border-radius: 12px;
     box-shadow: var(--box-shadow-popover-menu);
     font-size: 1.0714em; /* 15px at 14px em */
+    animation: popover-menu-enter 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @media (prefers-reduced-motion) {
+        animation: none;
+    }
 
     > .tippy-content {
         padding: 0;
@@ -95,7 +101,7 @@
     }
 
     > .tippy-arrow {
-        color: var(--color-background-popover-menu);
+        color: var(--color-background-popover-menu-frosted);
     }
 
     &[data-placement^="top"] > .tippy-arrow::before {
@@ -112,6 +118,13 @@
 
     &[data-placement^="right"] > .tippy-arrow::before {
         left: var(--popover-tippy-arrow-before-offset);
+    }
+}
+
+@keyframes popover-menu-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
     }
 }
 
@@ -1001,7 +1014,7 @@ ul.popover-group-menu-member-list {
     max-height: 85vh;
     overflow-x: hidden;
     user-select: none;
-    border-radius: 6px;
+    border-radius: 12px;
 
     .simplebar-content {
         /* Set the popover menu width equal to the width of the
@@ -1080,6 +1093,8 @@ ul.popover-group-menu-member-list {
             color: var(--color-text-popover-menu) !important;
             text-decoration: none;
             flex-grow: 1;
+            border-radius: 6px;
+            transition: background-color 120ms ease-out;
 
             &:hover {
                 background: var(--color-background-hover-popover-menu);
@@ -1087,7 +1102,6 @@ ul.popover-group-menu-member-list {
             }
 
             &:focus-visible {
-                border-radius: 4px;
                 /* Use an inset box-shadow rather than
                    `outline` with a negative `outline-offset`,
                    which at fractional browser zoom levels can
@@ -1341,7 +1355,7 @@ ul.popover-group-menu-member-list {
 ul.popover-menu-list {
     list-style: none;
     margin: 0;
-    padding: 4px 0;
+    padding: 4px;
 }
 
 .popover-menu-separator {
