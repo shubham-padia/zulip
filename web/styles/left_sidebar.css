@@ -522,8 +522,8 @@
         var(--line-height-sidebar-row-prominent) + 1px + 2 *
             var(--left-sidebar-direct-messages-bottom-divider-padding)
     );
-    /* Must be more than .sidebar-topic-check and less than #left-sidebar-search
-       and #direct-messages-section-header */
+    /* Must be less than #left-sidebar-search and
+       #direct-messages-section-header */
     z-index: 2;
     color: var(--color-text-default);
     /* There seems to be a bug where when the header returns to normal position after
@@ -722,8 +722,7 @@
 #streams_list .stream-list-section-container.collapsed {
     .narrow-filter:not(.stream-expanded),
     .stream-list-toggle-inactive-or-muted-channels,
-    &.hide-topic-bracket ul.topic-list.topic-list-has-topics::before,
-    &.hide-topic-bracket ul.topic-list.topic-list-has-topics::after {
+    &.hide-topic-bracket ul.topic-list.topic-list-has-topics::before {
         display: none;
     }
 }
@@ -898,10 +897,6 @@
         &:hover,
         &:has(.left_sidebar_menu_icon_visible) {
             background-color: var(--color-background-hover-narrow-filter);
-
-            .sidebar-topic-check {
-                background-color: var(--color-background-hover-narrow-filter);
-            }
         }
     }
 
@@ -947,19 +942,11 @@
 
     &.active-filter .topic-list .bottom_left_row {
         background-color: var(--color-background-active-narrow-filter);
-
-        .sidebar-topic-check {
-            background-color: var(--color-background-active-narrow-filter);
-        }
     }
 
     &:not(.active-filter) {
         background-color: var(--color-background-hover-narrow-filter);
         border-radius: 4px;
-
-        .sidebar-topic-check {
-            background-color: var(--color-background-hover-narrow-filter);
-        }
     }
 }
 
@@ -988,12 +975,6 @@
     outline: 2px solid var(--color-outline-focus);
     outline-offset: -2px;
     background-color: var(--color-background-hover-narrow-filter);
-
-    .sidebar-topic-check {
-        /* 2px of the original 4px padding is now the outline, don't draw over that */
-        padding-left: 2px;
-        background-color: var(--color-background-hover-narrow-filter);
-    }
 }
 
 #left-sidebar-topic-search-hint {
@@ -1298,14 +1279,6 @@ li.active-sub-filter {
        styles, which would otherwise present the less-intense
        --color-background-hover-narrow-filter colors. */
     &:hover {
-        background-color: var(--color-background-active-narrow-filter);
-
-        .sidebar-topic-check {
-            background-color: var(--color-background-active-narrow-filter);
-        }
-    }
-
-    .sidebar-topic-check {
         background-color: var(--color-background-active-narrow-filter);
     }
 
@@ -2086,22 +2059,9 @@ li.active-sub-filter {
     place-self: center end;
     /* 15px at 14px/1em */
     font-size: 1.0714em;
-    /* Use background to mask part of grouping bracket. */
-    padding-left: 3px;
-    /* Keep background from affecting rounded corners on
-       .active-sub-filter by reducing the checkbox
-       line-height to match its font size. */
+    /* Size the checkmark's box to its glyph, so that it centers
+       in the row. */
     line-height: 1;
-    /* As a grid item, adjust the checkmark's z-index here so
-       that the background color appears above the grouping
-       bracket's bottom line. Its value must less than
-       the z-index set on .stream-list-subsection-header */
-    z-index: 1;
-    /* To correct an edge case where a resolved topic is
-       the last in a list of topics, we set the app background
-       color on it to keep the closing topic bracket from
-       getting too close to the checkmark. */
-    background-color: var(--color-background);
 }
 
 .left-sidebar-controls {
@@ -2373,41 +2333,51 @@ ul.topic-list {
     line-height: var(--line-height-sidebar-row-prominent);
     list-style-type: none;
     font-weight: normal;
+    /* Positioning context for the topic guide line. */
+    position: relative;
 }
 
+/* A thin guide line ties a channel's topics together. It runs
+   down the toggle column, to the left of the topic rows. */
 ul.topic-list.topic-list-has-topics::before {
     content: " ";
     display: block;
     position: absolute;
-    /* 12px at 16px/1em */
-    top: 0.75em;
-    bottom: 0.75em;
-    left: 9px;
-    border: 1px solid var(--color-topic-indent-border);
-    border-right: 0;
-    border-radius: 9px 0 0 9px;
-    width: 6px;
+    top: 0.25em;
+    bottom: 0.25em;
+    /* 9px, just left of center in the 20px toggle column. */
+    left: calc(var(--left-sidebar-toggle-width-offset) / 2 - 1px);
+    width: 1px;
+    background-color: var(--color-topic-guide-line);
     pointer-events: none;
 }
 
-ul.topic-list.topic-list-has-topics::after {
+li.topic-list-item.active-sub-filter {
+    &,
+    &:hover,
+    &:has(.left_sidebar_menu_icon_visible) {
+        background-color: var(--color-background-active-topic);
+    }
+}
+
+/* The current topic is marked on the guide line by a short bar in
+   its channel's color. */
+#stream_filters li.topic-list-item.active-sub-filter::before {
     content: " ";
-    display: block;
     position: absolute;
-    /* -14px at 16px/1em */
-    top: -0.875em;
-    /* 12px at 16px/1em */
-    bottom: 0.75em;
-    left: 16px;
-    width: 4px;
-    border-bottom: 1px solid var(--color-topic-indent-border);
+    top: 25%;
+    bottom: 25%;
+    /* This row starts after the 20px toggle column, and the guide
+       line is 9px into that column. A 3px bar centered on the line
+       starts 12px to the left of this row. */
+    left: calc(var(--left-sidebar-toggle-width-offset) / -2 - 2px);
+    width: 3px;
+    border-radius: 3px;
+    background-color: var(
+        --color-sidebar-channel,
+        var(--color-text-active-narrow-filter)
+    );
     pointer-events: none;
-}
-
-ul.topic-list:has(.show-more-topics)::after {
-    /* When the show all topics control is displayed,
-       extend the bottom bracket. */
-    width: 18px;
 }
 
 #stream_filters .narrow-filter,
@@ -2425,9 +2395,8 @@ ul.topic-list:has(.show-more-topics)::after {
 
 /* The grouping border should not be shown
    in the more topics modal. */
-#more-topics-modal .topic-list.topic-list-has-topics::before,
-#more-topics-modal .topic-list.topic-list-has-topics::after {
-    border: 0;
+#more-topics-modal .topic-list.topic-list-has-topics::before {
+    display: none;
 }
 
 li.topic-list-item {
