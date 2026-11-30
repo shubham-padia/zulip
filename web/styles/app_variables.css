@@ -1281,8 +1281,8 @@
         hsl(228deg 30% 92% / 12%)
     );
     --color-icon-popover-menu: light-dark(
-        hsl(222deg 12% 46%),
-        hsl(225deg 12% 64%)
+        hsl(222deg 12% 41%),
+        hsl(225deg 12% 68%)
     );
     --color-border-popover-menu: light-dark(
         hsl(228deg 40% 20% / 14%),
