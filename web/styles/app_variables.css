@@ -1358,6 +1358,15 @@
         hsl(228deg 45% 94%),
         hsl(230deg 13% 16%)
     );
+    /* The compose box floats over the message feed, so a
+       translucent background with a backdrop blur lets the
+       feed show softly through it. */
+    --color-compose-box-background-frosted: light-dark(
+        hsl(228deg 45% 95% / 84%),
+        hsl(230deg 13% 16% / 86%)
+    );
+    --box-shadow-compose-send-button: 0 2px 8px
+        light-dark(hsl(223deg 90% 50% / 28%), hsl(223deg 90% 30% / 45%));
     --box-shadow-compose-box: 0 -6px 24px
         light-dark(hsl(230deg 50% 25% / 8%), hsl(0deg 0% 0% / 30%));
     --color-compose-message-content-background: light-dark(
@@ -1414,7 +1423,7 @@
     );
     --color-compose-recipient-box-text-color: inherit;
     --color-compose-recipient-box-background-color: light-dark(
-        hsl(0deg 0% 100%),
+        hsl(0deg 0% 100% / 80%),
         hsl(0deg 0% 0% / 20%)
     );
     /* Because of how the background color is assigned on
@@ -1424,17 +1433,14 @@
        with the compose box's background color,
        --color-compose-box-background. */
     --color-compose-recipient-box-border-color: light-dark(
-        color-mix(in srgb, hsl(0deg 0% 0%) 10%, hsl(232deg 20% 92%)),
-        hsl(0deg 0% 0% / 80%)
+        hsl(228deg 30% 25% / 12%),
+        hsl(228deg 40% 90% / 8%)
     );
     --color-compose-recipient-box-hover: light-dark(
-        hsl(0deg 0% 69%),
-        hsl(0deg 0% 100% / 12%)
+        hsl(228deg 30% 25% / 28%),
+        hsl(228deg 40% 90% / 18%)
     );
-    --color-compose-recipient-box-has-focus: light-dark(
-        hsl(0deg 0% 57%),
-        hsl(0deg 0% 100% / 27%)
-    );
+    --color-compose-recipient-box-has-focus: var(--color-outline-input-focus);
     --color-compose-collapsed-reply-button-area-background: light-dark(
         hsl(0deg 0% 100%),
         hsl(0deg 0% 0% / 20%)
@@ -1531,16 +1537,15 @@
         hsl(231deg 12% 18%)
     );
     --color-message-formatting-controls-container: light-dark(
-        hsl(232deg 30% 96%),
+        hsl(228deg 40% 97%),
         hsl(0deg 0% 0% / 8%)
     );
     --color-message-content-container-border: light-dark(
-        hsl(0deg 0% 0% / 10%),
-        hsl(0deg 0% 0% / 80%)
+        hsl(228deg 30% 25% / 12%),
+        hsl(228deg 40% 90% / 8%)
     );
-    --color-message-content-container-border-focus: light-dark(
-        hsl(0deg 0% 57%),
-        hsl(0deg 0% 100% / 27%)
+    --color-message-content-container-border-focus: var(
+        --color-outline-input-focus
     );
     --color-message-content-container-border-over-limit: hsl(0deg 76% 65%);
     --color-message-content-container-border-approaching-limit: hsl(

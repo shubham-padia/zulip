@@ -178,7 +178,8 @@
 
 /* Main geometry for this element is in zulip.css */
 #compose-content {
-    background-color: var(--color-compose-box-background);
+    background-color: var(--color-compose-box-background-frosted);
+    backdrop-filter: blur(16px) saturate(160%);
     padding: 4px 4px 6px;
     border: 1px solid var(--color-border-compose-content);
     border-radius: 12px 12px 0 0;
@@ -231,7 +232,7 @@
             }
 
             #compose_select_recipient_widget {
-                border-radius: 4px !important;
+                border-radius: 8px !important;
                 /* This height is necessary only for the
                    DM picker, so that it does not stretch
                    open taller with multiple rows of user
@@ -367,8 +368,11 @@
             --composebox-buttons-width
         );
     grid-template-areas: "message-content composebox-buttons";
-    border-radius: 4px;
+    border-radius: 10px;
     border: 1px solid var(--color-message-content-container-border);
+    transition:
+        border-color 150ms ease-out,
+        box-shadow 150ms ease-out;
 
     /* The :active selector ensures we don't have a moment
        where the compose-area focus ring disappears while
@@ -376,6 +380,7 @@
     &:has(.new_message_textarea:focus),
     &:has(~ #message-formatting-controls-container:active) {
         border-color: var(--color-message-content-container-border-focus);
+        box-shadow: 0 0 0 3px var(--color-box-shadow-input-focus);
     }
 
     &:has(.new_message_textarea.invalid),
@@ -526,8 +531,22 @@
 
 #message-formatting-controls-container {
     grid-area: message-formatting-controls-container;
-    border-radius: 0 0 3px 3px;
-    background-color: var(--color-message-formatting-controls-container);
+    border-radius: 0 0 9px 9px;
+    /* The formatting buttons sit on the same surface as the
+       textarea, so the two read as one field, and the scroll
+       buttons fade into that surface. */
+    background-color: var(--color-compose-message-content-background);
+
+    --gradient-compose-scroll-backward: linear-gradient(
+        90deg,
+        var(--color-compose-message-content-background) 35%,
+        transparent 100%
+    );
+    --gradient-compose-scroll-forward: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-compose-message-content-background) 65%
+    );
     /* margin on either side to let the border of
        .message-content-container show through. */
     margin: 0 1px;
@@ -1111,7 +1130,7 @@ textarea.new_message_textarea {
     max-height: 22em;
     margin: 0;
     resize: none !important;
-    border-radius: 3px 3px 0 0;
+    border-radius: 9px 9px 0 0;
     border: none;
     scrollbar-width: thin;
     scrollbar-color: hsl(0deg 0% 50%) transparent;
@@ -1145,7 +1164,7 @@ textarea.new_message_textarea {
     align-items: stretch;
     flex: 1 1 0;
     border: 1px solid var(--color-compose-recipient-box-border-color);
-    border-radius: 4px;
+    border-radius: 8px;
     background: var(--color-compose-recipient-box-background-color);
 
     &:hover {
@@ -1249,7 +1268,7 @@ textarea.new_message_textarea {
         /* We control the surrounding space through the
            grid on `.dropdown_widget_value`. */
         padding: 0;
-        border-radius: 4px;
+        border-radius: 8px;
     }
 
     .dropdown_widget_value {
@@ -1413,7 +1432,11 @@ textarea.new_message_textarea {
 }
 
 .compose-send-or-save-button {
-    border-radius: 4px;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow-compose-send-button);
+    transition:
+        background-color 150ms ease-out,
+        box-shadow 150ms ease-out;
     border: 0;
     margin-bottom: 0;
     color: var(--color-compose-send-button-icon-color);

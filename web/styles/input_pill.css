@@ -252,6 +252,7 @@
 
 #compose-direct-recipient .pill-container {
     border: 1px solid var(--color-compose-recipient-box-border-color);
+    border-radius: 8px;
 
     .input:first-child:empty::before {
         content: attr(data-no-recipients-text);
