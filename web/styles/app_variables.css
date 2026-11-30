@@ -845,11 +845,11 @@
     );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
-        hsl(0deg 0% 13.5%)
+        hsl(230deg 12% 13.5%)
     );
     --color-selected-message-outline: light-dark(
-        hsl(217deg 64% 59% / 60%),
-        hsl(217deg 64% 59% / 70%)
+        hsl(223deg 100% 59% / 55%),
+        hsl(223deg 100% 72% / 60%)
     );
     --color-selected-gif-in-grid-picker: light-dark(
         hsl(217deg 75% 59%),
@@ -860,7 +860,7 @@
         hsl(217deg 95% 59% / 60%)
     );
     --color-message-list-border: light-dark(
-        hsl(0deg 0% 0% / 16%),
+        hsl(228deg 40% 20% / 12%),
         hsl(0deg 0% 0% / 40%)
     );
     --color-message-header-contents-border: light-dark(
@@ -887,7 +887,7 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-background: light-dark(hsl(0deg 0% 94%), hsl(0deg 0% 11%));
+    --color-background: light-dark(hsl(228deg 33% 96%), hsl(230deg 14% 10%));
     --color-background-widget-input: light-dark(
         hsl(0deg 0% 100%),
         hsl(225deg 6% 10%)
@@ -896,7 +896,10 @@
         hsl(0deg 0% 100%),
         hsl(0deg 0% 0% / 20%)
     );
-    --color-background-navbar: light-dark(hsl(0deg 0% 97%), hsl(0deg 0% 13%));
+    --color-background-navbar: light-dark(
+        hsl(228deg 40% 98%),
+        hsl(230deg 14% 12%)
+    );
     --color-text-sidebar-row: light-dark(
         hsl(0deg 0% 20%),
         hsl(0deg 0% 100% / 85%)
@@ -907,15 +910,17 @@
     );
     --color-background-active-narrow-filter: light-dark(
         hsl(0deg 0% 100%),
-        color-mix(in srgb, hsl(0deg 0% 100%) 8%, hsl(0deg 0% 11%))
+        color-mix(in srgb, hsl(228deg 40% 97%) 9%, hsl(230deg 14% 10%))
     );
+    /* Opaque, since sticky sidebar headers use it as their
+       hover background over scrolling content. */
     --color-background-hover-narrow-filter: light-dark(
-        hsl(0deg 0% 97%),
-        color-mix(in srgb, hsl(0deg 0% 97%) 8%, hsl(0deg 0% 11%))
+        hsl(228deg 40% 98.6%),
+        hsl(229deg 16% 14.8%)
     );
     --color-shadow-sidebar-row-hover: light-dark(
-        hsl(0deg 0% 0% / 30%),
-        hsl(0deg 0% 100% / 30%)
+        hsl(228deg 30% 30% / 10%),
+        hsl(228deg 40% 90% / 9%)
     );
     /* Layered drop shadow for sticky sidebar headers when scrolled content
        passes beneath them. Dark mode overrides to full-opacity black in the
@@ -946,7 +951,7 @@
         --color-background-navigation-item-hover
     );
     --color-navbar-bottom-border: light-dark(
-        hsl(0deg 0% 80%),
+        hsl(228deg 22% 87%),
         hsl(0deg 0% 0% / 60%)
     );
     --color-left-sidebar-direct-messages-bottom-divider: light-dark(
@@ -970,7 +975,7 @@
         hsl(240deg 100% 50% / 7%),
         hsl(240deg 100% 75% / 20%)
     );
-    --color-unread-marker: hsl(217deg 64% 59%);
+    --color-unread-marker: hsl(223deg 90% 62%);
     --color-masked-unread-marker: light-dark(
         hsl(0deg 0% 80%),
         hsl(0deg 0% 30%)
@@ -1053,14 +1058,17 @@
         -1 * var(--focus-ring-width-in-views)
     );
     --unread-count-focus-outline-radius-in-views: 0.5em; /* 8px at 16px/1em */
-    --color-background-search: light-dark(hsl(0deg 0% 100%), hsl(0deg 0% 17%));
-    --color-background-search-collapsed: light-dark(
+    --color-background-search: light-dark(
         hsl(0deg 0% 100%),
-        hsl(0deg 0% 20%)
+        hsl(230deg 12% 16%)
+    );
+    --color-background-search-collapsed: light-dark(
+        hsl(0deg 0% 100% / 70%),
+        hsl(230deg 12% 18%)
     );
     --color-background-search-option-hover: light-dark(
-        hsl(0deg 0% 94%),
-        hsl(0deg 0% 20%)
+        hsl(228deg 60% 50% / 7%),
+        hsl(228deg 60% 85% / 8%)
     );
     --color-search-box-hover-shadow: light-dark(
         hsl(0deg 0% 0% / 10%),
@@ -1080,7 +1088,7 @@
     --color-icon-purple: hsl(240deg 35% 60%);
     --color-background-popover-menu: light-dark(
         hsl(0deg 0% 100%),
-        hsl(0deg 0% 17%)
+        hsl(230deg 12% 16%)
     );
     --color-border-popover-menu-separator: light-dark(
         hsl(0deg 0% 0% / 10%),
@@ -1093,12 +1101,12 @@
         hsl(0deg 0% 65% / 50%)
     );
     --color-background-hover-popover-menu: light-dark(
-        hsl(220deg 12% 5% / 5%),
-        hsl(220deg 12% 95% / 5%)
+        hsl(228deg 80% 50% / 7%),
+        hsl(228deg 80% 85% / 8%)
     );
     --color-background-active-popover-menu: light-dark(
-        hsl(220deg 12% 5% / 7%),
-        hsl(220deg 12% 95% / 7%)
+        hsl(228deg 80% 50% / 11%),
+        hsl(228deg 80% 85% / 12%)
     );
     --color-border-popover-menu: light-dark(
         hsl(0deg 0% 0% / 40%),
@@ -1178,7 +1186,10 @@
         hsl(0deg 0% 100% / 35%),
         hsl(0deg 0% 100% / 3%)
     );
-    --color-background-popover: light-dark(hsl(0deg 0% 100%), hsl(0deg 0% 17%));
+    --color-background-popover: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(230deg 12% 16%)
+    );
     --color-background-alert-word: light-dark(
         hsl(18deg 100% 84%),
         hsl(18deg 100% 75%)
@@ -1190,7 +1201,10 @@
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 10%)
     );
-    --color-border-sidebar: light-dark(hsl(0deg 0% 87%), hsl(0deg 0% 0% / 20%));
+    --color-border-sidebar: light-dark(
+        hsl(228deg 25% 88%),
+        hsl(0deg 0% 0% / 20%)
+    );
     --color-text-sidebar-base: light-dark(hsl(0deg 0% 0%), hsl(0deg 0% 100%));
     --color-border-sidebar-subheader: light-dark(
         hsl(0deg 0% 0% / 15%),
