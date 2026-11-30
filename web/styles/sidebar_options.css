@@ -260,3 +260,98 @@
         clip-path: inset(0 0 9px);
     }
 }
+
+/* Each section is its own rounded card, as in inset grouped lists.
+   The rules start from the sidebar IDs, so that they win over the
+   native option's header rules. */
+:root.rs-sidebar-cards {
+    #left-sidebar,
+    #right-sidebar {
+        --color-background-sidebar-sticky: var(
+            --color-background-sidebar-card-sticky
+        );
+    }
+
+    #left-sidebar #left-sidebar-navigation-area,
+    #left-sidebar .stream-list-section-container,
+    #right-sidebar .buddy-list-section-container {
+        padding: 0 4px 4px;
+        margin-bottom: 0.5714em; /* 8px at 14px/1em */
+        border-radius: 12px;
+        background-color: var(--color-background-sidebar-card);
+    }
+
+    #left-sidebar #left-sidebar-navigation-area {
+        margin-right: var(--left-sidebar-right-margin);
+
+        #views-label-container,
+        #left-sidebar-navigation-list {
+            margin-right: 0;
+        }
+
+        #left-sidebar-navigation-list {
+            margin-bottom: 0;
+        }
+    }
+
+    /* Cards are set apart by their own margins. */
+    #left-sidebar .stream-list-subsection-header {
+        margin-top: 0;
+    }
+
+    /* The direct messages header and list are two elements, drawn
+       as the top and bottom of one card. */
+    #left-sidebar #direct-messages-section-header {
+        padding: 0 4px;
+
+        &,
+        &:hover {
+            border-radius: 12px 12px 0 0;
+            background-color: var(--color-background-sidebar-card);
+        }
+
+        &:hover {
+            background-image: linear-gradient(
+                var(--color-background-hover-narrow-filter),
+                var(--color-background-hover-narrow-filter)
+            );
+        }
+
+        &.active-direct-messages-section {
+            background-image: linear-gradient(
+                var(--color-background-active-narrow-filter),
+                var(--color-background-active-narrow-filter)
+            );
+        }
+
+        &.sidebar-header-drop-shadow {
+            background-color: var(--color-background-sidebar-sticky);
+        }
+    }
+
+    #left_sidebar_scroll_container
+        > .direct-messages-container.zoomed-out:not(
+            #direct-messages-section-header
+        ) {
+        padding: 0 4px 4px;
+        border-radius: 0 0 12px 12px;
+        background-color: var(--color-background-sidebar-card);
+
+        &.active-direct-messages-section {
+            background-image: linear-gradient(
+                var(--color-background-active-narrow-filter),
+                var(--color-background-active-narrow-filter)
+            );
+        }
+    }
+
+    #right-sidebar .buddy-list-section-container {
+        margin-right: var(--width-simplebar-scroll-hover);
+
+        .buddy-list-subsection-header,
+        .user_sidebar_entry,
+        .buddy-list-user-link {
+            margin-right: 0;
+        }
+    }
+}
