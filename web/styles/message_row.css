@@ -121,7 +121,7 @@
     display: grid;
     align-content: baseline;
     padding-left: 10px;
-    border-radius: 10px;
+    border-radius: 8px;
     transition: background-color 150ms ease-out;
     /* Prevent the message column from overflowing the 1fr
        space allotted by specifying `minmax(0,1fr)`, which
