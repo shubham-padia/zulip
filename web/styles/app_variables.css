@@ -956,6 +956,12 @@
     --color-private-message-header-border-bottom: var(
         --color-message-header-contents-border-bottom
     );
+    /* Recipient bar controls rest in a secondary ink that clears
+       5:1 against the header, still well below the header text. */
+    --color-recipient-bar-control-icon: light-dark(
+        hsl(222deg 12% 41%),
+        hsl(225deg 12% 68%)
+    );
     --color-message-header-icon-non-interactive: light-dark(
         hsl(0deg 0% 0% / 30%),
         hsl(0deg 0% 100% / 30%)

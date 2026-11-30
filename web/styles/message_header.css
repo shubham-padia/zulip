@@ -332,6 +332,12 @@
     display: flex;
     align-items: center;
 
+    --color-text-neutral-icon-button: var(--color-recipient-bar-control-icon);
+    --color-text-neutral-icon-button-hover: var(--color-text-default);
+    --color-text-neutral-icon-button-active: var(
+        --color-recipient-bar-control-icon
+    );
+
     &.topic-edit-mode .recipient-bar-control {
         display: none;
     }
