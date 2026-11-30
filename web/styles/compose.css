@@ -1295,6 +1295,18 @@ textarea.new_message_textarea {
 
     .message_comp {
         display: block;
+        animation: compose-open var(--duration-reveal) var(--easing-reveal);
+
+        @media (prefers-reduced-motion) {
+            animation: none;
+        }
+    }
+}
+
+@keyframes compose-open {
+    from {
+        opacity: 0;
+        transform: translateY(0.5em);
     }
 }
 
