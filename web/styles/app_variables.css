@@ -1550,8 +1550,8 @@
         hsl(228deg 45% 95% / 84%),
         hsl(230deg 13% 16% / 86%)
     );
-    --box-shadow-compose-send-button: 0 2px 8px
-        light-dark(hsl(226deg 55% 50% / 28%), hsl(226deg 55% 30% / 45%));
+    --box-shadow-compose-send-button: 0 1px 2px
+        light-dark(hsl(226deg 55% 40% / 20%), hsl(0deg 0% 0% / 30%));
     --box-shadow-compose-box: 0 -6px 24px
         light-dark(hsl(230deg 50% 25% / 8%), hsl(0deg 0% 0% / 30%));
     --color-compose-message-content-background: light-dark(
@@ -1694,21 +1694,13 @@
         hsl(3deg 80% 40%),
         hsl(3deg 80% 60%)
     );
-    --color-narrow-to-compose-recipients-background: light-dark(
-        hsl(226deg 68% 70% / 25%),
-        hsl(226deg 60% 60% / 25%)
+    --color-narrow-to-compose-recipients-background: transparent;
+    --color-narrow-to-compose-recipients-background-hover: var(
+        --color-compose-control-button-background-hover
     );
-    --color-narrow-to-compose-recipients-background-hover: light-dark(
-        hsl(226deg 68% 70% / 35%),
-        hsl(226deg 60% 60% / 35%)
-    );
-    --color-narrow-to-compose-recipients: light-dark(
-        hsl(226deg 60% 64%),
-        hsl(224deg 28% 81%)
-    );
-    --color-narrow-to-compose-recipients-hover: light-dark(
-        hsl(226deg 55% 59%),
-        hsl(226deg 68% 95%)
+    --color-narrow-to-compose-recipients: var(--color-compose-control-button);
+    --color-narrow-to-compose-recipients-hover: var(
+        --color-compose-control-button-hover
     );
     --color-composebox-button: light-dark(
         hsl(0deg 100% 0% / 55%),
@@ -1733,6 +1725,17 @@
     );
     --color-message-content-container-border-focus: var(
         --color-outline-input-focus
+    );
+    /* The compose field is a card: a hairline and a soft shadow
+       at rest, and on focus a soft accent border with a halo
+       (--color-box-shadow-input-focus) rather than a hard one. */
+    --color-shadow-compose-message-content: light-dark(
+        hsl(222deg 40% 20% / 6%),
+        hsl(0deg 0% 0% / 25%)
+    );
+    --color-compose-message-content-border-focus: light-dark(
+        hsl(226deg 55% 55% / 40%),
+        hsl(226deg 68% 72% / 40%)
     );
     --color-message-content-container-border-over-limit: hsl(0deg 76% 65%);
     --color-message-content-container-border-approaching-limit: hsl(

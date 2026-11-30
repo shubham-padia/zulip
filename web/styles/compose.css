@@ -269,9 +269,9 @@
             .conversation-arrow {
                 font-size: 1.1429em; /* 16px / 14px em */
                 /* Fix the line-height to the font size
-                   to maintain a circle that scales. */
+                   to maintain a square that scales. */
                 line-height: 1;
-                border-radius: 50%;
+                border-radius: 6px;
                 padding: 2px;
                 margin: 0 3px;
                 color: var(--color-compose-chevron-arrow);
@@ -386,8 +386,9 @@
             --composebox-buttons-width
         );
     grid-template-areas: "message-content composebox-buttons";
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid var(--color-message-content-container-border);
+    box-shadow: 0 2px 8px var(--color-shadow-compose-message-content);
     transition:
         border-color 150ms ease-out,
         box-shadow 150ms ease-out;
@@ -397,8 +398,10 @@
        a formatting button is clicked. */
     &:has(.new_message_textarea:focus),
     &:has(~ #message-formatting-controls-container:active) {
-        border-color: var(--color-message-content-container-border-focus);
-        box-shadow: 0 0 0 3px var(--color-box-shadow-input-focus);
+        border-color: var(--color-compose-message-content-border-focus);
+        box-shadow:
+            0 0 0 3px var(--color-box-shadow-input-focus),
+            0 2px 8px var(--color-shadow-compose-message-content);
     }
 
     &:has(.new_message_textarea.invalid),
@@ -553,7 +556,7 @@
         /* Sit inside the textarea's border, on its surface. */
         margin: 0 1px 1px 0;
         padding: 0 3px 0 8px;
-        border-radius: 0 0 9px;
+        border-radius: 0 0 11px;
         background-color: var(--color-compose-message-content-background);
 
         #compose-drafts-button {
@@ -561,7 +564,8 @@
             margin-left: 0;
         }
 
-        #compose-send-button {
+        #compose-send-button,
+        #send_later {
             height: calc(var(--compose-formatting-buttons-row-height) - 4px);
         }
     }
@@ -569,10 +573,10 @@
 
 #message-formatting-controls-container {
     grid-area: message-formatting-controls-container;
-    border-radius: 0 0 9px 9px;
+    border-radius: 0 0 11px 11px;
 
     @media (width >= $mc_min) {
-        border-radius: 0 0 0 9px;
+        border-radius: 0 0 0 11px;
     }
 
     /* The formatting buttons sit on the same surface as the
@@ -1178,7 +1182,7 @@ textarea.new_message_textarea {
     max-height: 22em;
     margin: 0;
     resize: none !important;
-    border-radius: 9px 9px 0 0;
+    border-radius: 11px 11px 0 0;
     border: none;
     scrollbar-width: thin;
     scrollbar-color: hsl(0deg 0% 50%) transparent;
@@ -1573,7 +1577,7 @@ textarea.new_message_textarea {
 }
 
 #compose-send-button {
-    width: 74px;
+    width: 56px;
     height: var(--compose-formatting-buttons-row-height);
     /* Allow to grow but not shrink */
     flex: 1 0 auto;
@@ -2024,7 +2028,7 @@ textarea.new_message_textarea {
        below, so as to make for a maximum
        clickable vdots area. */
     margin-left: -2px;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 8px 8px 0;
     /* Flex items respect z-index values;
        this is needed to keep the vdots
        background beneath the send button. */
@@ -2053,7 +2057,7 @@ textarea.new_message_textarea {
            including its top border. */
         height: 25px;
         margin-left: 0;
-        border-radius: 4px;
+        border-radius: 8px;
     }
 
     .zulip-icon {
