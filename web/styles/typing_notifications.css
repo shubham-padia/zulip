@@ -1,8 +1,55 @@
 #typing_notifications {
     display: none;
     margin-left: 10px;
+    /* Line up with the message text column: 1px feed border + 2px
+       unread marker + 6px messagebox padding + 10px messagebox-content
+       padding, minus this element's 10px left margin. */
+    padding-left: calc(9px + var(--message-box-avatar-column-width));
+    color: var(--color-text-typing-notifications);
+    animation: typing-notifications-enter 250ms var(--easing-reveal);
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.typing-notifications-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.48em; /* 6px at 12.5px/1em */
+    font-size: 0.8929em; /* 12.5px at 14px/1em */
     font-style: italic;
-    color: hsl(0deg 0% 53%);
+}
+
+.typing-notifications-dots {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    /* Center the dots on the first line when several names stack. */
+    height: 1lh;
+    gap: 0.24em; /* 3px at 12.5px/1em */
+}
+
+.typing-notifications-dot {
+    width: 0.4em; /* 5px at 12.5px/1em */
+    height: 0.4em;
+    border-radius: 50%;
+    background-color: currentcolor;
+    opacity: 0.25;
+    animation: typing-notifications-blink 1.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        opacity: 0.6;
+    }
 }
 
 #typing_notification_list {
@@ -15,4 +62,22 @@
        more gap than we want between mark as read banner and typing
        notification.  */
     margin: 5px 0;
+}
+
+@keyframes typing-notifications-enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.5em);
+    }
+}
+
+@keyframes typing-notifications-blink {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
