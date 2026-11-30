@@ -860,6 +860,22 @@
         hsl(223deg 100% 59% / 22%),
         hsl(223deg 100% 72% / 30%)
     );
+    --color-background-message-actions-pill: light-dark(
+        hsl(0deg 0% 100% / 92%),
+        hsl(232deg 14% 20% / 92%)
+    );
+    --color-border-message-actions-pill: light-dark(
+        hsl(222deg 47% 11% / 12%),
+        hsl(0deg 0% 100% / 12%)
+    );
+    --color-background-message-actions-pill-hover: light-dark(
+        hsl(223deg 100% 59% / 10%),
+        hsl(223deg 100% 72% / 14%)
+    );
+    --color-shadow-message-actions-pill: light-dark(
+        hsl(232deg 38% 30% / 13%),
+        hsl(0deg 0% 0% / 35%)
+    );
     --color-background-selected-message: light-dark(
         hsl(223deg 100% 59% / 3.5%),
         hsl(223deg 100% 72% / 5%)

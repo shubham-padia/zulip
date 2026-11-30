@@ -584,10 +584,6 @@
 
 .message_controls {
     grid-area: controls;
-    /* Let the controls occupy the entire height
-       of the row; inner flexboxes handle the
-       centering of the icons. */
-    align-self: stretch;
     /* Controls flex to the height of the top
        row of the message box, and center
        themselves within it. */
@@ -595,6 +591,38 @@
     align-items: center;
     /* Ensure square icons for better centering. */
     line-height: 1;
+    /* The controls float in a small frosted pill while shown, so
+       they stay readable over long first lines. The pill is centered
+       on the sender line and sized to the icons, not the row. */
+    align-self: center;
+    /* 26px at 14px/1em */
+    height: 1.8571em;
+    /* 3px at 14px/1em */
+    padding: 0 0.2143em;
+    gap: 1px;
+    border: 1px solid transparent;
+    border-radius: 0.5714em;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:has(.message-controls-icon:focus-visible),
+    .has_actions_popover & {
+        background-color: var(--color-background-message-actions-pill);
+        border-color: var(--color-border-message-actions-pill);
+        box-shadow: 0 2px 10px var(--color-shadow-message-actions-pill);
+        backdrop-filter: blur(8px);
+    }
+
+    @media (hover: hover) {
+        .messagebox:hover & {
+            background-color: var(--color-background-message-actions-pill);
+            border-color: var(--color-border-message-actions-pill);
+            box-shadow: 0 2px 10px var(--color-shadow-message-actions-pill);
+            backdrop-filter: blur(8px);
+        }
+    }
 
     @container message-lists (width < $cq_sm_min) {
         /* This is intended to target the first message_controls child
@@ -654,6 +682,7 @@
                values ensure a 26px x 25px clickable area for the icon. */
             /* 2.5px at 16px/1em; 3px at 16px/1em */
             padding: 0.1563em 0.1875em;
+            border-radius: 0.375em;
 
             &::before {
                 /* We specify block display so the
@@ -681,6 +710,9 @@
             &:focus-visible {
                 outline: 0;
                 color: var(--color-message-action-interactive);
+                background-color: var(
+                    --color-background-message-actions-pill-hover
+                );
             }
 
             /* Separate hover colors for stars */
