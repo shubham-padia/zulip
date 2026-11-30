@@ -1424,6 +1424,28 @@ function filter_should_hide_stream_row({
     return false;
 }
 
+// Classes that animate the chevron and the revealed rows. They
+// are added only when the user folds or unfolds a group, so the
+// frequent re-renders from live updates never replay the motion.
+function play_fold_animation(
+    $toggle_container: JQuery,
+    $content: JQuery,
+    is_expanding: boolean,
+): void {
+    $toggle_container.addClass("inbox-fold-animating");
+    if (is_expanding) {
+        $content.addClass("inbox-fold-reveal");
+    } else {
+        // Rotate the chevron at once, instead of after the fade
+        // that delays the collapsed state class.
+        $toggle_container.addClass("inbox-fold-closing");
+    }
+    setTimeout(() => {
+        $toggle_container.removeClass("inbox-fold-animating inbox-fold-closing");
+        $content.removeClass("inbox-fold-reveal");
+    }, 450);
+}
+
 export function collapse_or_expand(container_id: string): void {
     const animation_duration = 200; // ms
     const $toggle_container = $(`#${container_id}`);
@@ -1444,6 +1466,11 @@ export function collapse_or_expand(container_id: string): void {
         const $parent_folder_components_children = $parent_folder_components.children().children();
         $all_elements = $all_elements.add($parent_folder_components_children);
     }
+    play_fold_animation(
+        $toggle_container,
+        $content,
+        $toggle_container.hasClass("inbox-collapsed-state"),
+    );
     animate.collapse_or_expand({
         toggle_class: "inbox-collapsed-state",
         $toggle_container,

@@ -125,6 +125,15 @@
                         visibility: visible;
                     }
                 }
+
+                &:not(.inbox-folder) {
+                    box-sizing: border-box;
+                    /* 38px at 16px/1em: the 30px row plus 4px above
+                       and below, so the tinted header reads as the
+                       top of a card. */
+                    height: 2.375em;
+                    padding-block: 0.25em;
+                }
             }
 
             .stream-privacy.filter-icon {
@@ -773,6 +782,42 @@
     }
 }
 
+#inbox-pane #inbox-list .inbox-fold-animating .collapsible-button {
+    .zulip-icon-chevron-down {
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}
+
+#inbox-pane #inbox-list .inbox-fold-closing .collapsible-button {
+    .zulip-icon-chevron-down {
+        transform: rotate(0deg);
+    }
+}
+
+/* The rows fade in through animate.ts's opacity transition on the
+   same element; this adds the small slide. */
+#inbox-pane #inbox-list .inbox-fold-reveal {
+    animation: inbox-fold-reveal 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes inbox-fold-reveal {
+    from {
+        transform: translateY(-0.375em);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
 .folder-row-chevron {
     color: var(--color-folder-header);
 }
@@ -801,7 +846,7 @@
 }
 
 .inbox-folder-components {
-    border-radius: 5px;
+    border-radius: 10px;
     border: var(--inbox-view-folder-component-border-width) solid
         var(--color-border-inbox-folder-component);
     overflow: hidden;
