@@ -355,3 +355,78 @@
         }
     }
 }
+
+/* Font options for the names and section headers in both sidebars.
+   The page's font-size-adjust still applies, so every font shows
+   at the same x-height. Each font gets the weights that look most
+   even for it. */
+:root.rs-sidebarfont-system :is(#left-sidebar, #right-sidebar) {
+    --font-family-sidebar:
+        -apple-system, blinkmacsystemfont, "Segoe UI", system-ui, sans-serif;
+    --font-feature-settings-sidebar: normal;
+    --font-weight-sidebar-name: 400;
+    --font-weight-sidebar-heading: 600;
+}
+
+:root.rs-sidebarfont-inter :is(#left-sidebar, #right-sidebar) {
+    --font-family-sidebar: "Inter Variable", sans-serif;
+    --font-feature-settings-sidebar: "cv11", "ss01";
+    --font-weight-sidebar-name: 400;
+    --font-weight-sidebar-heading: 600;
+}
+
+:root.rs-sidebarfont-geist :is(#left-sidebar, #right-sidebar) {
+    --font-family-sidebar: "Geist Variable", sans-serif;
+    --font-feature-settings-sidebar: normal;
+    --font-weight-sidebar-name: 450;
+    --font-weight-sidebar-heading: 600;
+}
+
+:root.rs-sidebarfont-jakarta :is(#left-sidebar, #right-sidebar) {
+    --font-family-sidebar: "Plus Jakarta Sans Variable", sans-serif;
+    --font-feature-settings-sidebar: normal;
+    --font-weight-sidebar-name: 500;
+    --font-weight-sidebar-heading: 700;
+}
+
+:root:is(
+    .rs-sidebarfont-system,
+    .rs-sidebarfont-inter,
+    .rs-sidebarfont-geist,
+    .rs-sidebarfont-jakarta
+) {
+    #left-sidebar
+        :is(
+            .left-sidebar-title,
+            .left-sidebar-navigation-label,
+            .stream-name,
+            .sidebar-topic-name,
+            .sidebar-topic-action-heading,
+            .conversation-partners,
+            .dm-name,
+            .new-topic-label,
+            .subscribe-more-label,
+            .stream-list-toggle-inactive-or-muted-channels-text,
+            .left-sidebar-topic-search-hint-label,
+            .left-sidebar-modal-back
+        ),
+    #right-sidebar
+        :is(
+            .buddy-list-heading,
+            .user-presence-link,
+            .right-sidebar-wrappable-text-inner
+        ) {
+        font-family: var(--font-family-sidebar);
+        font-feature-settings: var(--font-feature-settings-sidebar);
+    }
+
+    /* The weight is set on the lists, so that the current row's
+       heavier weight still passes down to its name. */
+    #left-sidebar #stream_filters,
+    #left-sidebar ul.topic-list,
+    #left-sidebar ul.dm-list,
+    #left-sidebar #left-sidebar-navigation-list,
+    #right-sidebar .buddy-list-section {
+        font-weight: var(--font-weight-sidebar-name);
+    }
+}
