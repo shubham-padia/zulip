@@ -47,6 +47,12 @@
 
     display: none;
     padding-top: var(--navbar-fixed-height);
+    animation: view-fade-in 200ms ease-out;
+
+    @media (prefers-reduced-motion) {
+        animation: none;
+    }
+
     /* Add bottom padding equal to `#bottom-whitespace`. This helps us keep #compose visible
        at its max-height without overlapping with any visible topics. */
     padding-bottom: var(--max-unmaximized-compose-height);

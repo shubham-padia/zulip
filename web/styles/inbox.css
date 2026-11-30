@@ -550,6 +550,11 @@
 #inbox-view {
     display: none;
     position: relative;
+    animation: view-fade-in 200ms ease-out;
+
+    @media (prefers-reduced-motion) {
+        animation: none;
+    }
 
     .inbox-folder {
         margin-bottom: 1px;
