@@ -489,16 +489,16 @@
 
     /* Shared sidebar typography and effects values. */
     --font-weight-sidebar-heading: 600;
-    --font-weight-sidebar-action-heading: 370;
+    --font-weight-sidebar-action-heading: 500;
     --font-variant-sidebar-action-heading: all-small-caps;
     --font-feature-settings-sidebar-action-heading: "c2sc", "smcp";
     /* 17px at 16px/1em = 1.0625em */
     --font-size-sidebar-action-heading: 1.0625em;
     --text-transform-sidebar-action-heading: uppercase;
-    --letter-spacing-sidebar-heading: 0.0469em;
-    --opacity-sidebar-heading: 0.7;
+    --letter-spacing-sidebar-heading: 0.07em;
+    --opacity-sidebar-heading: 1;
     --opacity-sidebar-heading-icon: 0.5;
-    --opacity-sidebar-heading-hover: 0.9;
+    --opacity-sidebar-heading-hover: 1;
     --opacity-left-sidebar-muted: 0.55;
     --opacity-left-sidebar-muted-hover: 0.75;
     --opacity-unread-mention-info: 0.5;
@@ -896,17 +896,13 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-background: light-dark(hsl(236deg 60% 97.5%), hsl(232deg 16% 9.5%));
+    --color-background: light-dark(hsl(240deg 60% 99%), hsl(232deg 14% 12%));
     /* The sidebars are full-height columns with their own tint, so
        they read as distinct from both the message column and the
        page wash around the app on wide screens. */
     --color-background-sidebar: light-dark(
-        hsl(238deg 70% 95.5%),
-        hsl(236deg 18% 11.5%)
-    );
-    --color-border-sidebar-column: light-dark(
-        hsl(238deg 40% 86%),
-        hsl(236deg 30% 4%)
+        hsl(238deg 70% 96%),
+        hsl(234deg 18% 9.5%)
     );
     /* Soft color wash behind the app, visible in the margins
        around it on wide screens and through the frosted navbar. */
@@ -1179,19 +1175,19 @@
         hsl(0deg 0% 100% / 20%)
     );
     --color-background-unread-counter-prominent: light-dark(
-        hsl(240deg 10% 50% / 70%),
-        hsl(240deg 18.37% 34.42%)
+        hsl(223deg 85% 56%),
+        hsl(223deg 70% 52%)
     );
     --color-background-unread-counter-normal: light-dark(
-        hsl(240deg 10% 50% / 20%),
-        hsl(240deg 10% 50% / 35%)
+        hsl(223deg 100% 59% / 12%),
+        hsl(223deg 100% 72% / 18%)
     );
     --color-background-unread-counter-quiet: transparent;
-    --box-shadow-unread-counter-normal: inset 0 0 1px hsl(0deg 0% 0% / 30%);
+    --box-shadow-unread-counter-normal: none;
     --color-unread-counter-prominent: hsl(0deg 0% 100%);
     --color-unread-counter-normal: light-dark(
-        hsl(0deg 0% 0% / 90%),
-        hsl(0deg 0% 100% / 85%)
+        hsl(223deg 75% 42%),
+        hsl(223deg 100% 84%)
     );
     --color-unread-counter-quiet: light-dark(
         hsl(240deg 15% 50%),
@@ -1710,12 +1706,12 @@
         hsl(0deg 0% 100% 50%)
     );
     --color-text-sidebar-heading: light-dark(
-        hsl(216deg 65% 20%),
-        hsl(216deg 50% 75%)
+        hsl(226deg 16% 47%),
+        hsl(226deg 18% 62%)
     );
     --color-text-sidebar-action-heading: light-dark(
-        hsl(240deg 30% 40%),
-        hsl(240deg 35% 68%)
+        hsl(223deg 70% 48%),
+        hsl(223deg 90% 74%)
     );
     --color-text-sidebar-action-heading-hover: light-dark(
         hsl(240deg 100% 15%),
@@ -1814,10 +1810,7 @@
         hsl(240deg 20% 98%),
         hsl(240deg 5% 16%)
     );
-    --color-border-dropdown-widget-button: light-dark(
-        hsl(0deg 0% 80%),
-        hsl(0deg 0% 0% / 60%)
-    );
+    --color-border-dropdown-widget-button: var(--color-outline-input);
     --color-background-dropdown-widget-button: light-dark(
         hsl(0deg 0% 100%),
         hsl(0deg 0% 0% / 20%)
@@ -2602,9 +2595,8 @@
         hsl(0deg 0% 75% 60%)
     );
     --color-active-dropdown-item: light-dark(hsl(0deg 0% 0%), hsl(0deg 0% 90%));
-    --background-color-active-dropdown-item: light-dark(
-        hsl(220deg 12% 4.9% / 5%),
-        hsl(220deg 12% 100% / 7%)
+    --background-color-active-dropdown-item: var(
+        --color-background-hover-popover-menu
     );
     --background-color-current-selection-dropdown-item: color-mix(
         in srgb,

@@ -428,14 +428,15 @@ input.settings_text_input {
 */
 .unread_count {
     float: right;
-    padding: 0 4px;
+    padding: 0 0.4167em;
     /* 12px at 14px/em */
     font-size: 0.8571em;
     /* 16px at 12px/em, owing to font-size above. */
     height: 1.3333em;
     line-height: 1.3333em;
-    font-weight: normal;
-    border-radius: 4px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-radius: 1em;
     background-color: var(--color-background-unread-counter);
     color: hsl(0deg 0% 100%);
 }
@@ -1016,7 +1017,10 @@ div.overlay .flex.overlay-content > .overlay-container,
     background-color: var(--color-background-dropdown-widget-button);
     padding: 4px 6px;
     border: 1px solid var(--color-border-dropdown-widget-button);
-    border-radius: 4px;
+    border-radius: 8px;
+    transition:
+        border-color 150ms ease-out,
+        background-color 150ms ease-out;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1025,6 +1029,10 @@ div.overlay .flex.overlay-content > .overlay-container,
     width: var(--width-dropdown-widget-button);
     font-family: inherit;
     font-size: inherit;
+
+    &:hover:not(:disabled) {
+        border-color: var(--color-outline-input-hover);
+    }
 
     &:disabled {
         cursor: not-allowed;

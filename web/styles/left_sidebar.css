@@ -2,7 +2,8 @@
     color: var(--color-text-sidebar-heading);
     opacity: var(--opacity-sidebar-heading);
     transition: opacity 140ms linear;
-    font-size: inherit;
+    /* 12px at 14px/1em */
+    font-size: 0.8571em;
     font-weight: var(--font-weight-sidebar-heading);
     letter-spacing: var(--letter-spacing-sidebar-heading);
     line-height: 20px;
