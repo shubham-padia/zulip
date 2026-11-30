@@ -122,9 +122,13 @@ export function adjust_stream_privacy_icon_colors(
     }
 }
 
+// The swatches offered by the channel color picker. The first three
+// rows are 18 hues, 20 degrees apart, all at LCH lightness 60 and
+// chroma 37, so that no channel color looks louder than another. The
+// last row has muted tones of five of those hues and a neutral gray.
 export const stream_color_palette = [
-    ["#a47462", "#c2726a", "#e4523d", "#e7664d", "#ee7e4a", "#f4ae55"],
-    ["#76ce90", "#53a063", "#94c849", "#bfd56f", "#fae589", "#f5ce6e"],
-    ["#a6dcbf", "#addfe5", "#a6c7e5", "#4f8de4", "#95a5fd", "#b0a5fd"],
-    ["#c2c2c2", "#c8bebf", "#c6a8ad", "#e79ab5", "#bd86e5", "#9987e1"],
+    ["#ce7782", "#c97b6d", "#bf825c", "#af8a51", "#9b914e", "#849853"],
+    ["#6c9d60", "#51a073", "#33a289", "#11a2a0", "#06a0b5", "#2e9dc5"],
+    ["#5498cf", "#7691d2", "#9489cc", "#ad81bf", "#bf7aad", "#ca7698"],
+    ["#a47c77", "#8f8667", "#6e8e76", "#5e8f95", "#7987a5", "#83878b"],
 ];
