@@ -19,6 +19,12 @@ html {
     background-color: var(--color-background);
 }
 
+:root:is(.rs-bg-aurora, .rs-bg-dawn, .rs-bg-mist) .app-main .column-middle {
+    box-shadow:
+        0 0 0 1px var(--color-border-message-sheet),
+        0 0 12px -2px var(--color-shadow-message-sheet);
+}
+
 #app-loading.loaded {
     display: none !important; /* We are now loaded, by definition. */
 }
@@ -57,6 +63,8 @@ body {
     }
     color: var(--color-text-default);
     background-color: var(--color-background-canvas);
+    background-image: var(--background-image-canvas);
+    background-attachment: fixed;
 
     /* Implementation for fluid layout width setting. */
     .header-main,
@@ -387,6 +395,8 @@ p.n-margin {
     width: 100%;
     height: var(--header-height);
     background-color: var(--color-background-navbar-frosted);
+    background-image: var(--background-image-canvas);
+    background-attachment: fixed;
     /* Add 1px box-shadow below header so that if there is a gap between sticky header
        and header at some zoom level, it is covered by this */
     box-shadow: 0 1px 0 0 var(--color-background-canvas);
@@ -633,15 +643,15 @@ body.has-overlay-scrollbar {
             var(--navbar-fixed-height) + var(--header-padding-bottom)
         );
         /* Sidebars are full-height columns from under the navbar to
-           the bottom of the window. Sticky elements inside them
-           paint var(--color-background), so it is set to the
-           column's tint here. */
+           the bottom of the window. They are transparent over the
+           canvas on the body, so that the message sheet's shadow
+           shows next to them. Sticky elements inside them paint
+           var(--color-background), so it is set to the canvas
+           here. */
         top: 0;
         bottom: 0;
 
         --color-background: var(--color-background-sidebar);
-
-        background-color: var(--color-background);
     }
 
     .column-left .left-sidebar {
@@ -1791,6 +1801,8 @@ div.topic_edit_spinner .loading_indicator_spinner {
                 width: var(--right-sidebar-width);
                 right: 0;
                 background-color: var(--color-background);
+                background-image: var(--background-image-canvas);
+                background-attachment: fixed;
             }
         }
     }
@@ -1854,6 +1866,8 @@ div.topic_edit_spinner .loading_indicator_spinner {
 
             .left-sidebar {
                 background-color: var(--color-background);
+                background-image: var(--background-image-canvas);
+                background-attachment: fixed;
                 box-shadow: 0 2px 3px 0 hsl(0deg 0% 0% / 10%);
                 border-right: 1px solid var(--color-border-sidebar);
                 height: 100%;

@@ -979,6 +979,10 @@
     );
     --color-background: light-dark(hsl(0deg 0% 100%), hsl(232deg 14% 12%));
     --color-background-sidebar: var(--color-background-canvas);
+    /* An optional image painted over the canvas color. Every element
+       that paints the canvas uses it with `background-attachment:
+       fixed`, so that it lines up into one continuous image. */
+    --background-image-canvas: none;
     --color-background-widget-input: light-dark(
         hsl(0deg 0% 100%),
         hsl(225deg 6% 10%)
@@ -3761,6 +3765,80 @@
         hsl(226deg 70% 74% / 65%)
     );
     --color-background-user-pill: transparent;
+}
+
+/* Background options: one left-to-right gradient across the whole
+   canvas, behind the navbar and both sidebars. The message sheet
+   stays solid, with a hairline and a soft shadow at its edges. */
+:root.rs-bg-aurora {
+    --color-canvas-gradient-start: light-dark(
+        hsl(218deg 75% 94%),
+        hsl(226deg 38% 10%)
+    );
+    --color-canvas-gradient-middle: light-dark(
+        hsl(258deg 70% 95%),
+        hsl(258deg 26% 10.5%)
+    );
+    --color-canvas-gradient-end: light-dark(
+        hsl(330deg 75% 95.5%),
+        hsl(312deg 22% 10%)
+    );
+}
+
+:root.rs-bg-dawn {
+    --color-canvas-gradient-start: light-dark(
+        hsl(24deg 85% 93.5%),
+        hsl(18deg 26% 9.5%)
+    );
+    --color-canvas-gradient-middle: light-dark(
+        hsl(350deg 72% 94.5%),
+        hsl(342deg 22% 10%)
+    );
+    --color-canvas-gradient-end: light-dark(
+        hsl(268deg 60% 95.5%),
+        hsl(268deg 22% 10.5%)
+    );
+}
+
+:root.rs-bg-mist {
+    --color-canvas-gradient-start: light-dark(
+        hsl(216deg 32% 94%),
+        hsl(218deg 22% 9%)
+    );
+    --color-canvas-gradient-middle: light-dark(
+        hsl(198deg 30% 93.5%),
+        hsl(200deg 22% 9%)
+    );
+    --color-canvas-gradient-end: light-dark(
+        hsl(176deg 28% 92.5%),
+        hsl(178deg 20% 8.5%)
+    );
+}
+
+:root:is(.rs-bg-aurora, .rs-bg-dawn, .rs-bg-mist) {
+    /* Anything that still paints the flat canvas color gets the
+       gradient's middle color. */
+    --color-background-canvas: var(--color-canvas-gradient-middle);
+    --background-image-canvas: linear-gradient(
+        to right,
+        var(--color-canvas-gradient-start),
+        var(--color-canvas-gradient-middle),
+        var(--color-canvas-gradient-end)
+    );
+    --color-border-message-sheet: light-dark(
+        hsl(228deg 30% 30% / 10%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    --color-shadow-message-sheet: light-dark(
+        hsl(228deg 40% 30% / 8%),
+        hsl(0deg 0% 0% / 45%)
+    );
+    /* Darker than on the flat canvas, to keep AA contrast on the
+       most saturated part of the gradient. */
+    --color-text-sidebar-heading: light-dark(
+        hsl(226deg 18% 42%),
+        hsl(226deg 18% 62%)
+    );
 }
 
 %dark-theme {
