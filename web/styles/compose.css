@@ -78,7 +78,8 @@
             font-size: inherit;
             font-family: inherit;
             min-width: inherit;
-            padding: 3px 10px;
+            /* 36px tall with the 20px line height and 1px borders. */
+            padding: 7px 12px;
             outline: none;
             border: none;
             color: var(--color-text-default);
@@ -153,25 +154,18 @@
         font-family: inherit;
         min-width: inherit;
         line-height: var(--line-height-compose-buttons);
-        padding: 3px 10px;
+        padding: 3px 12px;
         border-radius: 8px;
         outline: none;
         color: var(--color-text-default);
-        background-color: var(--color-background-compose-new-message-button);
-        border: 1px solid var(--color-border-compose-new-message-button);
+        background-color: transparent;
+        border: 1px solid transparent;
 
-        &:hover {
-            background-color: var(
-                --color-background-compose-new-message-button-hover
-            );
-            border-color: var(--color-border-compose-new-message-button-hover);
-        }
-
+        &:hover,
         &:active {
             background-color: var(
-                --color-background-compose-new-message-button-active
+                --color-compose-control-button-background-hover
             );
-            border-color: var(--color-border-compose-new-message-button-hover);
         }
     }
 }

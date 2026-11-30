@@ -1637,12 +1637,12 @@
         hsl(0deg 0% 0% / 15%)
     );
     --color-compose-collapsed-reply-button-area-border: light-dark(
-        hsl(0deg 0% 80%),
-        hsl(0deg 0% 0% / 60%)
+        hsl(228deg 30% 25% / 14%),
+        hsl(228deg 40% 90% / 10%)
     );
     --color-compose-collapsed-reply-button-area-border-interactive: light-dark(
-        hsl(0deg 0% 60%),
-        var(--color-compose-collapsed-reply-button-area-border)
+        hsl(228deg 30% 25% / 26%),
+        hsl(228deg 40% 90% / 18%)
     );
     --color-compose-embedded-button-text-color: light-dark(
         hsl(231deg 20% 46%),
