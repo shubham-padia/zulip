@@ -239,6 +239,7 @@ const recent_view_util = zrequire("recent_view_util");
 const rt_data = zrequire("recent_view_data");
 const muted_users = zrequire("muted_users");
 const {set_realm} = zrequire("state_data");
+const stream_color = zrequire("stream_color");
 const sub_store = zrequire("sub_store");
 const util = zrequire("util");
 
@@ -447,7 +448,7 @@ function generate_topic_data(topic_info_array) {
             full_last_msg_date_time: "date at time",
             senders: people.sender_info_for_recent_view_row([1, 2]),
             stream_name: "stream_name",
-            stream_color: "",
+            stream_color: stream_color.get_recipient_bar_swatch_light_dark_color(""),
             stream_id,
             stream_url: "https://www.example.com",
             topic,

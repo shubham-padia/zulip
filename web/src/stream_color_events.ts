@@ -27,6 +27,12 @@ function update_table_message_recipient_stream_color(
 
 function update_stream_privacy_color(id: string, color: string): void {
     $(`.stream-privacy-original-color-${CSS.escape(id)}`).css("color", color);
+    // Recent conversations shows channel icons in the same evened-out
+    // colors as the recipient bar swatches.
+    $(`#recent_view_table .stream-privacy-original-color-${CSS.escape(id)}`).css(
+        "color",
+        stream_color.get_recipient_bar_swatch_light_dark_color(color),
+    );
     // The left sidebar marks the current topic in its channel's color.
     $(`.narrow-filter[data-stream-id='${CSS.escape(id)}']`).css("--color-sidebar-channel", color);
     color = stream_color.get_stream_privacy_icon_color(color);

@@ -59,6 +59,13 @@ export function get_recipient_bar_swatch_color(color: string): string {
     return get_swatch_color_for_theme(color, settings_data.using_dark_theme());
 }
 
+export function get_recipient_bar_swatch_light_dark_color(color: string): string {
+    // Unlike the single-theme swatch, this value follows theme changes
+    // through CSS, so elements using it don't need to be updated
+    // when the theme changes.
+    return `light-dark(${get_swatch_color_for_theme(color, false)}, ${get_swatch_color_for_theme(color, true)})`;
+}
+
 function get_swatch_color_for_theme(color: string, using_dark_theme: boolean): string {
     // Recipient bars are neutral, and show the channel color only as
     // a small swatch behind the channel icon. Stored channel colors

@@ -43,6 +43,19 @@ run_test("get_recipient_bar_swatch_color", ({override}) => {
     assert.ok(lch(stream_color.get_recipient_bar_swatch_color("#c2c2c2")).c < 2);
 });
 
+run_test("get_recipient_bar_swatch_light_dark_color", ({override}) => {
+    // The value holds the swatches for both themes, so it doesn't
+    // depend on the current theme.
+    override(settings_data, "using_dark_theme", () => false);
+    const light_swatch = stream_color.get_recipient_bar_swatch_color("#addfe5");
+    override(settings_data, "using_dark_theme", () => true);
+    const dark_swatch = stream_color.get_recipient_bar_swatch_color("#addfe5");
+    assert.equal(
+        stream_color.get_recipient_bar_swatch_light_dark_color("#addfe5"),
+        `light-dark(${light_swatch}, ${dark_swatch})`,
+    );
+});
+
 run_test("update_stream_recipient_color", ({override}) => {
     override(settings_data, "using_dark_theme", () => false);
     const $contents = $.create("message-header-contents");

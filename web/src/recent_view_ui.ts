@@ -42,6 +42,7 @@ import * as recent_senders from "./recent_senders.ts";
 import * as recent_view_data from "./recent_view_data.ts";
 import type {ConversationData} from "./recent_view_data.ts";
 import * as recent_view_util from "./recent_view_util.ts";
+import * as stream_color from "./stream_color.ts";
 import * as stream_data from "./stream_data.ts";
 import * as stream_topic_history from "./stream_topic_history.ts";
 import * as sub_store from "./sub_store.ts";
@@ -824,7 +825,6 @@ function format_conversation(conversation_data: ConversationData): ConversationC
         assert(stream_info !== undefined);
         const stream_id = last_msg.stream_id;
         const stream_name = stream_data.get_stream_name_from_id(last_msg.stream_id);
-        const stream_color = stream_info.color;
         const stream_url = hash_util.channel_url_by_user_setting(stream_id);
         const invite_only = stream_info.invite_only;
         const is_web_public = stream_info.is_web_public;
@@ -854,7 +854,7 @@ function format_conversation(conversation_data: ConversationData): ConversationC
         stream_context = {
             stream_id,
             stream_name,
-            stream_color,
+            stream_color: stream_color.get_recipient_bar_swatch_light_dark_color(stream_info.color),
             stream_url,
             invite_only,
             is_web_public,
