@@ -3132,26 +3132,27 @@
        color variable to 1) explicitly set the
        background color of inputs, and 2) clean up a
        lingering stack of selectors in dark_theme.css. */
-    --color-background-input: light-dark(hsl(0deg 0% 100%), hsl(225deg 6% 10%));
+    --color-background-input: light-dark(hsl(0deg 0% 100%), hsl(230deg 14% 8%));
     --color-background-input-focus: light-dark(
         hsl(0deg 0% 100%),
-        hsl(225deg 6% 7%)
+        hsl(230deg 14% 6%)
     );
     --color-outline-input: light-dark(
-        color-mix(in oklch, hsl(229deg 22% 10%) 30%, transparent),
-        color-mix(in oklch, hsl(0deg 0% 100%) 20%, transparent)
+        hsl(228deg 30% 25% / 22%),
+        hsl(228deg 40% 90% / 16%)
     );
     --color-outline-input-hover: light-dark(
-        color-mix(in oklch, hsl(229deg 22% 10%) 60%, transparent),
-        color-mix(in oklch, hsl(0deg 0% 100%) 40%, transparent)
+        hsl(228deg 30% 25% / 40%),
+        hsl(228deg 40% 90% / 30%)
     );
     --color-outline-input-focus: light-dark(
-        color-mix(in oklch, hsl(229deg 22% 10%) 80%, transparent),
-        color-mix(in oklch, hsl(0deg 0% 100%) 50%, transparent)
+        hsl(223deg 100% 55% / 75%),
+        hsl(223deg 100% 72% / 75%)
     );
+    /* Spread out as a soft focus ring around the input. */
     --color-box-shadow-input-focus: light-dark(
-        color-mix(in oklch, hsl(228deg 10% 20%) 30%, transparent),
-        color-mix(in oklch, hsl(0deg 0% 100%) 40%, transparent)
+        hsl(223deg 100% 59% / 18%),
+        hsl(223deg 100% 72% / 22%)
     );
 
     /* .main-view-banner colors */
