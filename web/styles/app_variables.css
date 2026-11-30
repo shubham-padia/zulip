@@ -1249,6 +1249,46 @@
         inherit,
         var(--color-border-unread-counter)
     );
+    /* Unread counts in the Inbox and Recent conversations views are
+       small raised cards: neutral text on a chip a step above the
+       row, with a hairline border and a soft shadow. Mention
+       indicators beside them use a soft accent tint instead. */
+    --color-background-unread-count-card: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(230deg 10% 21%)
+    );
+    --color-border-unread-count-card: light-dark(
+        hsl(225deg 25% 20% / 12%),
+        hsl(225deg 20% 90% / 9%)
+    );
+    --color-border-unread-count-card-hover: light-dark(
+        hsl(225deg 25% 20% / 26%),
+        hsl(225deg 20% 90% / 24%)
+    );
+    --color-shadow-unread-count-card: light-dark(
+        hsl(225deg 35% 20% / 8%),
+        hsl(230deg 30% 3% / 45%)
+    );
+    --color-shadow-unread-count-card-ambient: light-dark(
+        hsl(225deg 35% 20% / 5%),
+        hsl(230deg 30% 3% / 30%)
+    );
+    --box-shadow-unread-count-card:
+        0 1px 2px var(--color-shadow-unread-count-card),
+        0 1px 1px var(--color-shadow-unread-count-card-ambient);
+    --color-text-unread-count-card: light-dark(
+        hsl(222deg 16% 38%),
+        hsl(222deg 14% 76%)
+    );
+    --color-text-unread-count-card-hover: var(--color-text-default);
+    --color-background-unread-mention-card: light-dark(
+        hsl(226deg 55% 52% / 10%),
+        hsl(226deg 70% 74% / 14%)
+    );
+    --color-text-unread-mention-card: light-dark(
+        hsl(226deg 50% 44%),
+        hsl(226deg 70% 80%)
+    );
     --color-background-tab-picker-container: light-dark(
         hsl(0deg 0% 0% / 7%),
         hsl(0deg 0% 0% / 30%)
