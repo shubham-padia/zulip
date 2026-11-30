@@ -1118,6 +1118,26 @@
     );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
+    --color-background-restyle-switcher: light-dark(
+        hsl(0deg 0% 100% / 85%),
+        hsl(232deg 14% 16% / 85%)
+    );
+    --color-background-restyle-switcher-hover: light-dark(
+        hsl(228deg 20% 50% / 8%),
+        hsl(228deg 20% 80% / 10%)
+    );
+    --color-background-restyle-switcher-selected: light-dark(
+        hsl(226deg 55% 52% / 10%),
+        hsl(226deg 68% 74% / 16%)
+    );
+    --color-border-restyle-switcher: light-dark(
+        hsl(228deg 20% 50% / 18%),
+        hsl(228deg 20% 80% / 16%)
+    );
+    --color-shadow-restyle-switcher: light-dark(
+        hsl(228deg 30% 20% / 14%),
+        hsl(0deg 0% 0% / 40%)
+    );
     --color-outline-focus: light-dark(hsl(226deg 55% 59%), hsl(226deg 68% 72%));
     --focus-ring-width-in-views: 2px;
     /* Standard focus ring stroke; used by `:focus-visible`

@@ -112,6 +112,7 @@ import * as recent_view_ui from "./recent_view_ui.ts";
 import * as reload_setup from "./reload_setup.ts";
 import * as reminders_overlay_ui from "./reminders_overlay_ui.ts";
 import * as resize_handler from "./resize_handler.ts";
+import * as restyle_switcher from "./restyle_switcher.ts";
 import {get_retry_backoff_seconds} from "./retry_backoff.ts";
 import * as saved_snippets from "./saved_snippets.ts";
 import * as scheduled_messages from "./scheduled_messages.ts";
@@ -432,6 +433,8 @@ function initialize_unread_ui() {
 }
 
 export async function initialize_everything(state_data) {
+    restyle_switcher.initialize();
+
     /*
         When we initialize our various modules, a lot
         of them will consume data from the server

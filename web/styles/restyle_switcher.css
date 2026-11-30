@@ -1,0 +1,72 @@
+/* Preview-only panel for switching between restyle design options. */
+.restyle-switcher {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.restyle-switcher-toggle {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-restyle-switcher);
+    border-radius: 99px;
+    background-color: var(--color-background-restyle-switcher);
+    color: var(--color-text-default);
+    font-weight: 600;
+    box-shadow: 0 4px 16px var(--color-shadow-restyle-switcher);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+}
+
+.restyle-switcher-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    padding: 12px;
+    border: 1px solid var(--color-border-restyle-switcher);
+    border-radius: 14px;
+    background-color: var(--color-background-restyle-switcher);
+    box-shadow: 0 12px 40px var(--color-shadow-restyle-switcher);
+    backdrop-filter: blur(16px);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.restyle-switcher-label {
+    margin-bottom: 4px;
+    color: var(--color-text-item);
+    font-weight: 600;
+}
+
+.restyle-switcher-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.restyle-switcher-option {
+    padding: 3px 9px;
+    border: 1px solid var(--color-border-restyle-switcher);
+    border-radius: 99px;
+    background-color: transparent;
+    color: var(--color-text-default);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--color-background-restyle-switcher-hover);
+    }
+
+    &.selected {
+        border-color: var(--color-outline-focus);
+        background-color: var(--color-background-restyle-switcher-selected);
+        font-weight: 600;
+    }
+}
