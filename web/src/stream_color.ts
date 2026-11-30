@@ -56,13 +56,16 @@ export function get_stream_privacy_icon_color(
 }
 
 export function get_recipient_bar_swatch_color(color: string): string {
+    return get_swatch_color_for_theme(color, settings_data.using_dark_theme());
+}
+
+function get_swatch_color_for_theme(color: string, using_dark_theme: boolean): string {
     // Recipient bars are neutral, and show the channel color only as
     // a small swatch behind the channel icon. Stored channel colors
     // range from pastels to near-blacks, so we keep only the hue, and
     // set a lightness and a chroma that read well on the bar in the
-    // current theme. This makes every channel's swatch equally
+    // given theme. This makes every channel's swatch equally
     // prominent. Near-gray channel colors stay gray.
-    const using_dark_theme = settings_data.using_dark_theme();
     const lch = colord(color).toLch();
     const min_chroma = 30;
     const max_chroma = using_dark_theme ? 42 : 50;
