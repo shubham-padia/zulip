@@ -366,3 +366,15 @@ export function disable_left_sidebar_search(): void {
 export function enable_left_sidebar_search(): void {
     $("#left-sidebar-search").toggleClass("no-display", false);
 }
+
+// Rows inside $container that appear while it has the
+// sidebar-reveal class fade and slide into place (see
+// left_sidebar.css). We set the class only for an explicit expand,
+// not for every re-render, so that routine list updates don't
+// flash.
+export function play_sidebar_reveal_animation($container: JQuery): void {
+    $container.addClass("sidebar-reveal");
+    setTimeout(() => {
+        $container.removeClass("sidebar-reveal");
+    }, 400);
+}

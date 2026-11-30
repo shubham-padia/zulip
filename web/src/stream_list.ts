@@ -608,6 +608,9 @@ export function rewire_maybe_hide_topic_bracket(value: typeof maybe_hide_topic_b
 function toggle_section_collapse($container: JQuery): void {
     $container.toggleClass("collapsed");
     const is_collapsed = $container.hasClass("collapsed");
+    if (!is_collapsed) {
+        ui_util.play_sidebar_reveal_animation($container);
+    }
     $container
         .find(".stream-list-section-toggle")
         .toggleClass("rotate-icon-down", !is_collapsed)

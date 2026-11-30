@@ -825,6 +825,11 @@
         var(--date-divider-text-padding) - var(--date-divider-line-gap)
     );
 
+    /* Motion used for elements that appear in place, such as
+       sidebar rows revealed by expanding a section. */
+    --duration-reveal: 180ms;
+    --easing-reveal: cubic-bezier(0.2, 0.8, 0.2, 1);
+
     /* Colors used across the app */
     --color-date: light-dark(hsl(0deg 0% 15% / 75%), hsl(0deg 0% 100% / 75%));
     --color-background-simplebar-scrollbar: light-dark(

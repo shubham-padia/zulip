@@ -436,6 +436,9 @@ export class TopicListWidget {
 
         const find = (): JQuery => this.$stream_li.find(`.${this.topic_list_class_name}`);
 
+        if (this.prior_dom === undefined && !this.for_modal) {
+            ui_util.play_sidebar_reveal_animation(this.$stream_li);
+        }
         vdom.update(replace_content, find, new_dom, this.prior_dom);
 
         this.prior_dom = new_dom;

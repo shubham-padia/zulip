@@ -2745,3 +2745,26 @@ body:not(.spectator-view)
         }
     }
 }
+
+/* Rows fade and slide in when a VIEWS, DIRECT MESSAGES or channel
+   section is expanded, or when a channel's topic list opens. */
+.sidebar-reveal {
+    .top_left_row,
+    .dm-list-item,
+    .narrow-filter,
+    .topic-list-item {
+        animation: sidebar-row-reveal var(--duration-reveal)
+            var(--easing-reveal);
+
+        @media (prefers-reduced-motion) {
+            animation: none;
+        }
+    }
+}
+
+@keyframes sidebar-row-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25em);
+    }
+}

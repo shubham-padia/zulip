@@ -247,6 +247,7 @@ export function expand(): void {
     private_messages_collapsed = false;
     set_temporarily_collapsed(false);
     ls.set(ls_key, private_messages_collapsed);
+    ui_util.play_sidebar_reveal_animation($("#direct-messages-list"));
     update_private_messages();
 }
 

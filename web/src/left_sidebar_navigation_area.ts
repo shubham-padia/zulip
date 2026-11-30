@@ -146,6 +146,7 @@ export function handle_narrow_activated(filter: Filter): void {
 }
 
 export function expand_views($views_label_container: JQuery, $views_label_icon: JQuery): void {
+    ui_util.play_sidebar_reveal_animation($("#left-sidebar-navigation-area"));
     $views_label_container.addClass("showing-expanded-navigation");
     $views_label_container.removeClass("showing-condensed-navigation");
     $views_label_icon.addClass("rotate-icon-down");
