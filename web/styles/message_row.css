@@ -1412,3 +1412,18 @@
         vertical-align: -0.1429em; /* -2px at 14px/1em */
     }
 }
+
+.message_row.locally-echoed .messagebox {
+    animation: message-send-enter 240ms var(--easing-reveal);
+
+    @media (prefers-reduced-motion) {
+        animation: none;
+    }
+}
+
+@keyframes message-send-enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.75em) scale(0.98);
+    }
+}
