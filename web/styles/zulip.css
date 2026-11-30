@@ -37,9 +37,7 @@ body {
     );
     font-family: "Source Sans 3 VF", sans-serif;
     color: var(--color-text-default);
-    background-color: var(--color-background);
-    background-image: var(--gradient-page-wash);
-    background-attachment: fixed;
+    background-color: var(--color-background-canvas);
 
     /* Implementation for fluid layout width setting. */
     .header-main,
@@ -369,8 +367,8 @@ p.n-margin {
 .header {
     width: 100%;
     height: var(--header-height);
-    /* Messages scroll under the navbar, and the page wash sits
-       behind it, so it uses a translucent, blurred background. */
+    /* Messages scroll under the navbar, so it uses a translucent,
+       blurred background. */
     background-color: var(--color-background-navbar-frosted);
     backdrop-filter: blur(16px) saturate(170%);
     /* Add 1px box-shadow below header so that if there is a gap between sticky header

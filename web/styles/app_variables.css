@@ -916,38 +916,15 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-background: light-dark(hsl(240deg 60% 99%), hsl(232deg 14% 12%));
-    /* The sidebars are full-height columns with their own tint, so
-       they read as distinct from both the message column and the
-       page wash around the app on wide screens. */
-    --color-background-sidebar: light-dark(
-        hsl(238deg 70% 96%),
-        hsl(234deg 18% 9.5%)
+    /* The app has two surfaces: one flat canvas shared by the page
+       margins, the navbar and both sidebars, and one sheet for the
+       message column, where the work happens. */
+    --color-background-canvas: light-dark(
+        hsl(228deg 33% 96%),
+        hsl(232deg 14% 8.5%)
     );
-    /* Soft color wash behind the app, visible in the margins
-       around it on wide screens and through the frosted navbar. */
-    --gradient-page-wash:
-        radial-gradient(
-            40vw 40vw at 12% 85%,
-            light-dark(hsl(222deg 100% 81% / 55%), hsl(222deg 70% 30% / 35%)),
-            transparent 70%
-        ),
-        radial-gradient(
-            36vw 36vw at 88% 12%,
-            light-dark(hsl(335deg 100% 89% / 55%), hsl(320deg 50% 28% / 30%)),
-            transparent 70%
-        ),
-        radial-gradient(
-            30vw 30vw at 60% 55%,
-            light-dark(hsl(265deg 100% 90% / 45%), hsl(265deg 50% 30% / 25%)),
-            transparent 70%
-        ),
-        linear-gradient(
-            135deg,
-            light-dark(hsl(225deg 100% 94%), hsl(232deg 30% 9%)) 0%,
-            light-dark(hsl(272deg 100% 95%), hsl(262deg 25% 10%)) 55%,
-            light-dark(hsl(345deg 100% 96%), hsl(330deg 20% 10%)) 100%
-        );
+    --color-background: light-dark(hsl(0deg 0% 100%), hsl(232deg 14% 12%));
+    --color-background-sidebar: var(--color-background-canvas);
     --color-background-widget-input: light-dark(
         hsl(0deg 0% 100%),
         hsl(225deg 6% 10%)
@@ -960,11 +937,11 @@
         hsl(238deg 60% 98%),
         hsl(234deg 16% 12%)
     );
-    /* Messages scroll under the navbar, and the page wash sits
-       behind it, so it is translucent and blurred. */
+    /* Messages scroll under the navbar, so it is the canvas color,
+       slightly translucent and blurred. */
     --color-background-navbar-frosted: light-dark(
-        hsl(0deg 0% 100% / 55%),
-        hsl(234deg 16% 12% / 72%)
+        hsl(228deg 33% 96% / 88%),
+        hsl(232deg 14% 8.5% / 88%)
     );
     --color-text-sidebar-row: light-dark(
         hsl(0deg 0% 20%),
