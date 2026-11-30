@@ -367,13 +367,15 @@ p.n-margin {
 .header {
     width: 100%;
     height: var(--header-height);
-    /* Messages scroll under the navbar, so it uses a translucent,
-       blurred background. */
     background-color: var(--color-background-navbar-frosted);
-    backdrop-filter: blur(16px) saturate(170%);
     /* Add 1px box-shadow below header so that if there is a gap between sticky header
        and header at some zoom level, it is covered by this */
-    box-shadow: 0 1px 0 0 var(--color-background);
+    box-shadow: 0 1px 0 0 var(--color-background-canvas);
+}
+
+/* The navbar belongs to the canvas, not to the message sheet. */
+#navbar-middle .column-middle {
+    background-color: transparent;
 }
 
 #navbar-middle .column-middle-inner,
@@ -1142,6 +1144,10 @@ div.focused-message-list.is-conversation-view .recipient_row {
     justify-content: center;
     width: var(--header-height);
     height: var(--header-height);
+    box-sizing: border-box;
+    padding: 4px;
+    background-clip: content-box;
+    border-radius: 12px;
 
     &:hover {
         background-color: var(--color-header-button-hover);
@@ -2596,6 +2602,12 @@ body:not(.spectator-view) {
     display: flex;
     justify-content: center;
     align-items: center;
+    /* Hover and focus fills are rounded tiles inset from the
+       navbar edges rather than full-height blocks. */
+    box-sizing: border-box;
+    padding: 4px;
+    background-clip: content-box;
+    border-radius: 12px;
 
     &:hover,
     &:focus {

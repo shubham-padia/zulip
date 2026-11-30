@@ -941,14 +941,12 @@
         hsl(238deg 60% 98%),
         hsl(234deg 16% 12%)
     );
-    /* Messages scroll under the navbar, so it is the canvas color,
-       slightly translucent and blurred. */
-    --color-background-navbar-frosted: light-dark(
-        hsl(228deg 33% 96% / 88%),
-        hsl(232deg 14% 8.5% / 88%)
-    );
+    /* The navbar is part of the canvas, so it is opaque: a
+       translucent navbar would show the white message sheet
+       through it and split the canvas into two tones. */
+    --color-background-navbar-frosted: var(--color-background-canvas);
     --color-text-sidebar-row: light-dark(
-        hsl(0deg 0% 20%),
+        hsl(217deg 33% 17%),
         hsl(0deg 0% 100% / 85%)
     );
     --color-text-active-narrow-filter: light-dark(
@@ -997,10 +995,8 @@
     --color-background-sidebar-action-heading-hover: var(
         --color-background-navigation-item-hover
     );
-    --color-navbar-bottom-border: light-dark(
-        hsl(228deg 22% 87%),
-        hsl(0deg 0% 0% / 60%)
-    );
+    /* The navbar sits on the canvas, so it needs no divider. */
+    --color-navbar-bottom-border: transparent;
     --color-left-sidebar-direct-messages-bottom-divider: light-dark(
         hsl(0deg 0% 0% / 15%),
         hsl(0deg 0% 100% / 15%)
