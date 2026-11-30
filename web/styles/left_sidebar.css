@@ -1269,7 +1269,7 @@ ul.filters {
             .unread_count {
                 opacity: 1;
                 color: var(--color-unread-counter-sidebar-normal);
-                font-weight: 620;
+                font-weight: 600;
             }
         }
 
@@ -1279,7 +1279,7 @@ ul.filters {
             .unread_count {
                 opacity: 1;
                 color: var(--color-unread-counter-sidebar-normal);
-                font-weight: 620;
+                font-weight: 600;
             }
         }
     }

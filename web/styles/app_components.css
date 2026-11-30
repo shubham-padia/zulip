@@ -476,13 +476,19 @@ input.settings_text_input {
 
     &.normal-count {
         color: var(--color-unread-counter-sidebar-normal);
-        font-weight: 620;
+        font-weight: 600;
     }
 
     &.quiet-count {
         color: var(--color-unread-counter-sidebar-quiet);
         font-weight: 500;
     }
+}
+
+/* Every message counted in the Mentions view mentions the user,
+   so its count takes the accent. */
+.top_left_mentions .unread_count.normal-count {
+    color: var(--color-unread-counter-sidebar-prominent);
 }
 
 /* In the message views, an unread count is a quiet raised card,

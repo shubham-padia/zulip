@@ -1237,15 +1237,12 @@
         hsl(240deg 15% 65%)
     );
     /* The sidebars show unread counts as plain numbers, so these are
-       text colors for use without a fill behind them. */
-    --color-unread-counter-sidebar-prominent: light-dark(
-        hsl(226deg 55% 44%),
-        hsl(226deg 70% 80%)
+       text colors for use without a fill behind them. Most counts
+       are neutral ink; only prominent counts take the accent. */
+    --color-unread-counter-sidebar-prominent: var(
+        --color-text-unread-mention-card
     );
-    --color-unread-counter-sidebar-normal: light-dark(
-        hsl(226deg 55% 52%),
-        hsl(226deg 70% 74%)
-    );
+    --color-unread-counter-sidebar-normal: var(--color-text-unread-count-card);
     --color-unread-counter-sidebar-quiet: light-dark(
         hsl(226deg 12% 52%),
         hsl(226deg 12% 62%)
