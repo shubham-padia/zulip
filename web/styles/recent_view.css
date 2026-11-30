@@ -244,8 +244,16 @@
         /* This padding-top value aligns the recents filters
            with the filters in the left and right sidebars.
            TODO: As part of the recents redesign, these filters
-           should match the height of the sidebar filters. */
-        padding: 10px 0 0;
+           should match the height of the sidebar filters.
+           The inline padding lines the filters up with the text
+           of the first table column, and keeps the focus outlines
+           clear of the overflow:hidden ancestor. */
+        padding: 10px
+            calc(
+                var(--recent-view-row-left-padding) +
+                    var(--recent-view-body-border-width)
+            )
+            0;
         display: flex;
         gap: var(--recent-topics-filters-gap);
         /* Search box has no height without this in safari. */
@@ -262,15 +270,22 @@
     }
 
     #recent-view-search-wrapper {
+        /* Inset the search icon and the clear button from the
+           round ends of the pill. */
+        --input-icon-starting-offset: 0.75em;
+        --input-button-ending-offset: 0.25em;
+
         flex-grow: 1;
         margin-bottom: var(--recent-topics-filters-gap);
-        /* Prevent the search input outline from being clipped
-           by the overflow:hidden ancestor at fractional browser
-           zoom levels. Applied on both sides because this
-           element can wrap to its own line at narrow widths.
-           2px because 1px can round to 0 device pixels at
-           certain fractional zoom levels (e.g., 80%). */
-        margin-inline: 2px;
+
+        .input-element {
+            /* Match the pill shape of the filter chips beside it. */
+            border-radius: 99px;
+        }
+
+        .input-close-filter-button {
+            border-radius: 99px;
+        }
     }
 
     .button-recent-filters {
@@ -1005,11 +1020,6 @@
 #recent-view-filter_widget {
     display: inline-flex;
     width: 10.7142em; /* 150px at 14px em */
-    /* Prevent the outline from being clipped by the
-       overflow:hidden ancestor at fractional browser
-       zoom levels. 2px because 1px can round to 0
-       device pixels at certain zoom levels (e.g., 80%). */
-    margin-left: 2px;
     /* 12px at 16px/1em, as on the filter chips beside it. */
     padding: 0 0.75em;
     /* Matching to the height of the filter search box. */
