@@ -30,6 +30,7 @@ function update_table_message_recipient_stream_color(
 function update_stream_privacy_color(id: string, color: string): void {
     $(`.stream-privacy-original-color-${CSS.escape(id)}`).css("color", color);
     color = stream_color.get_stream_privacy_icon_color(color);
+    $(`a.stream[data-stream-id='${CSS.escape(id)}']`).css("--color-channel-link", color);
     // `modified-color` is only used in recipient bars.
     $(`.stream-privacy-modified-color-${CSS.escape(id)}`).css("color", color);
 }

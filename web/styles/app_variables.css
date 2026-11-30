@@ -1669,8 +1669,8 @@
         hsl(0deg 0% 95%)
     );
     --color-text-self-direct-mention: light-dark(
-        hsl(240deg 52% 45% / 100%),
-        hsl(240deg 100% 88% / 100%)
+        hsl(223deg 75% 47%),
+        hsl(223deg 100% 85%)
     );
     --color-text-self-group-mention: light-dark(
         hsl(183deg 52% 26% / 100%),
@@ -2296,12 +2296,16 @@
         hsl(180deg 13% 14%)
     );
     --color-background-text-direct-mention: light-dark(
-        hsl(240deg 70% 70% / 20%),
-        hsl(240deg 52% 60% / 25%)
+        hsl(223deg 100% 59% / 10%),
+        hsl(223deg 100% 72% / 16%)
+    );
+    --color-background-text-self-direct-mention: light-dark(
+        hsl(223deg 100% 59% / 20%),
+        hsl(223deg 100% 72% / 28%)
     );
     --color-background-text-hover-direct-mention: light-dark(
-        hsl(240deg 70% 70% / 30%),
-        hsl(240deg 52% 60% / 45%)
+        hsl(223deg 100% 59% / 24%),
+        hsl(223deg 100% 72% / 34%)
     );
     --color-background-text-group-mention: light-dark(
         hsl(183deg 60% 45% / 18%),

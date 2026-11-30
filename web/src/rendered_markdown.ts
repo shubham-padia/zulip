@@ -72,6 +72,9 @@ type StreamInfo = sub_store.StreamSubscription | {stream_id: number; name: strin
 
 export function update_stream_link_element($elem: JQuery, stream_info: StreamInfo): void {
     $elem.html(render_decorated_channel_name({stream: stream_info, inline_with_text: true}));
+    if ("color" in stream_info) {
+        $elem.css("--color-channel-link", stream_info.color);
+    }
 }
 
 export function update_topic_or_message_link_element(

@@ -281,7 +281,7 @@
     .user-mention,
     .topic-mention {
         padding: 0 3px;
-        border-radius: 3px;
+        border-radius: 5px;
         white-space: nowrap;
         /* Reduce the font-size to reduce the
            footprint of the background highlight. */
@@ -297,10 +297,11 @@
     .user-mention {
         color: var(--color-text-other-mention);
         background-color: var(--color-background-text-direct-mention);
+        font-weight: 600;
 
         &.user-mention-me {
             color: var(--color-text-self-direct-mention);
-            font-weight: 600;
+            background-color: var(--color-background-text-self-direct-mention);
         }
 
         &:hover {
@@ -330,6 +331,27 @@
         &.user-mention-me {
             color: var(--color-text-self-group-mention);
             font-weight: 600;
+        }
+    }
+
+    .stream {
+        color: color-mix(
+            in oklab,
+            var(--color-channel-link, var(--color-markdown-link)) 55%,
+            var(--color-text-message-default)
+        );
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid
+            color-mix(
+                in srgb,
+                var(--color-channel-link, var(--color-markdown-link)) 40%,
+                transparent
+            );
+
+        &:hover {
+            text-decoration: none;
+            border-bottom-color: currentcolor;
         }
     }
 
