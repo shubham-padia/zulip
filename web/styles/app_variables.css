@@ -1350,9 +1350,11 @@
 
     /* Compose box colors */
     --color-compose-box-background: light-dark(
-        hsl(232deg 30% 92%),
-        hsl(228deg 11% 17%)
+        hsl(228deg 45% 94%),
+        hsl(230deg 13% 16%)
     );
+    --box-shadow-compose-box: 0 -6px 24px
+        light-dark(hsl(230deg 50% 25% / 8%), hsl(0deg 0% 0% / 30%));
     --color-compose-message-content-background: light-dark(
         hsl(0deg 0% 100%),
         color-mix(
@@ -1370,7 +1372,7 @@
         hsl(50deg 75% 12%)
     );
     --color-border-compose-content: light-dark(
-        hsl(0deg 0% 0% / 10%),
+        hsl(228deg 40% 20% / 12%),
         hsl(0deg 0% 0% / 40%)
     );
     --color-compose-send-button-icon-color: hsl(0deg 0% 100%);
@@ -1474,15 +1476,15 @@
         hsl(0deg 0% 0% / 20%)
     );
     --color-border-compose-new-message-button: light-dark(
-        hsl(0deg 0% 80%),
+        hsl(228deg 25% 84%),
         hsl(0deg 0% 0% / 60%)
     );
     --color-border-compose-new-message-button-hover: light-dark(
-        hsl(0deg 0% 60%),
+        hsl(228deg 25% 66%),
         hsl(0deg 0% 0% / 60%)
     );
     --color-border-compose-new-message-button-active: light-dark(
-        hsl(0deg 0% 60%),
+        hsl(228deg 25% 66%),
         hsl(0deg 0% 0% / 60%)
     );
     --color-compose-chevron-arrow: hsl(0deg 0% 58%);
