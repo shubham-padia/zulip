@@ -37,6 +37,15 @@
                hold variable-width content and stay auto/1fr. */
             grid-template-columns: auto 1em auto 1fr auto auto;
             align-items: stretch;
+            border-bottom-color: color-mix(
+                in srgb,
+                var(
+                        --color-recipient-bar-channel,
+                        var(--color-message-header-contents-border-bottom)
+                    )
+                    22%,
+                transparent
+            );
         }
 
         & .message_label_clickable {
@@ -59,9 +68,25 @@
             line-height: 0;
             display: flex;
             align-items: center;
-            color: var(--color-message-header-icon-non-interactive);
+            justify-content: center;
             position: relative;
             top: 0.5px;
+
+            /* A thin divider in the channel's color replaces the chevron. */
+            .zulip-icon {
+                display: none;
+            }
+
+            &::before {
+                content: "";
+                width: 1px;
+                height: 1.05em;
+                background-color: color-mix(
+                    in srgb,
+                    var(--color-recipient-bar-channel, currentcolor) 45%,
+                    transparent
+                );
+            }
         }
 
         .stream_topic {
@@ -281,6 +306,7 @@
     .message-header-stream-name {
         overflow: hidden;
         text-overflow: ellipsis;
+        color: var(--color-recipient-bar-channel, inherit);
     }
 
     .message-header-stream-archived {
@@ -322,9 +348,15 @@
     font-style: normal;
     font-weight: 600;
     line-height: 17px; /* identical to box height, or 131% */
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     padding-top: 1px;
+
+    .message_header_stream & {
+        color: color-mix(
+            in srgb,
+            var(--color-recipient-bar-channel, var(--color-date)) 55%,
+            var(--color-date)
+        );
+    }
 
     /* Display the date when unchanged only for sticky headers. */
     &.recipient_row_date_unchanged {

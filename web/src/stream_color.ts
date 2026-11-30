@@ -23,9 +23,10 @@ export function update_stream_recipient_color($stream_header: JQuery, color?: st
             $stream_privacy_icon.css("color", get_stream_privacy_icon_color(stream_color));
         }
 
-        $stream_header
-            .find(".message-header-contents")
-            .css("background-color", recipient_bar_color);
+        $stream_header.find(".message-header-contents").css({
+            "background-color": recipient_bar_color,
+            "--color-recipient-bar-channel": get_recipient_bar_text_color(stream_color),
+        });
     }
 }
 
@@ -73,6 +74,18 @@ export function get_recipient_bar_color(color: string): string {
     return colord({
         l: using_dark_theme ? 24 : 94,
         c: Math.min(lch.c * 0.35, using_dark_theme ? 18 : 14),
+        h: lch.h,
+    }).toHex();
+}
+
+export function get_recipient_bar_text_color(color: string): string {
+    // A deeper (light theme) or brighter (dark theme) shade of the
+    // channel's color, readable on its recipient bar tint.
+    const using_dark_theme = settings_data.using_dark_theme();
+    const lch = colord(color).toLch();
+    return colord({
+        l: using_dark_theme ? 82 : 36,
+        c: Math.min(lch.c * 0.8, using_dark_theme ? 40 : 55),
         h: lch.h,
     }).toHex();
 }

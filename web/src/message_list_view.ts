@@ -105,6 +105,7 @@ export type MessageGroup = {
           just_unsubscribed?: boolean;
           match_topic_html: string | undefined;
           recipient_bar_color: string;
+          recipient_bar_text_color: string;
           stream_id: number;
           stream_name?: string;
           stream_privacy_icon_color: string;
@@ -436,6 +437,7 @@ export function populate_group_from_message(
             topic_display_name: util.get_final_topic_display_name(topic),
             is_empty_string_topic: topic === "",
             recipient_bar_color: stream_color.get_recipient_bar_color(sub.color),
+            recipient_bar_text_color: stream_color.get_recipient_bar_text_color(sub.color),
             stream_privacy_icon_color: stream_color.get_stream_privacy_icon_color(sub.color),
             invite_only: sub.invite_only,
             is_web_public: sub.is_web_public,

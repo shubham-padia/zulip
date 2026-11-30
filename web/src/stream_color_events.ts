@@ -13,14 +13,16 @@ function update_table_message_recipient_stream_color(
     table: JQuery,
     stream_name: string,
     recipient_bar_color: string,
+    recipient_bar_text_color: string,
 ): void {
     const $stream_labels = table.find(".stream_label");
     for (const label of $stream_labels) {
         const $label = $(label);
         if ($label.text().trim() === stream_name) {
-            $label
-                .closest(".message_header_stream .message-header-contents")
-                .css({background: recipient_bar_color});
+            $label.closest(".message_header_stream .message-header-contents").css({
+                background: recipient_bar_color,
+                "--color-recipient-bar-channel": recipient_bar_text_color,
+            });
         }
     }
 }
@@ -34,11 +36,13 @@ function update_stream_privacy_color(id: string, color: string): void {
 
 function update_message_recipient_color(stream_name: string, color: string): void {
     const recipient_color = stream_color.get_recipient_bar_color(color);
+    const recipient_text_color = stream_color.get_recipient_bar_text_color(color);
     for (const msg_list of message_lists.all_rendered_message_lists()) {
         update_table_message_recipient_stream_color(
             msg_list.view.$list,
             stream_name,
             recipient_color,
+            recipient_text_color,
         );
     }
 
@@ -48,6 +52,7 @@ function update_message_recipient_color(stream_name: string, color: string): voi
             $(".drafts-container"),
             stream_name,
             recipient_color,
+            recipient_text_color,
         );
     }
 
