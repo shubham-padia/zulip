@@ -684,7 +684,13 @@
     /* Reduce user pill height by 2px to preserve an apparent border
        around them even under `box-sizing: border-box` in the area. */
     --length-user-pill-height: calc(var(--height-input-pill) - 2px);
-    /* Fills whole pill height. */
+    /* Avatars sit inside the pill's rounded end, inset on all sides. */
+    --length-input-pill-image-inset: 2px;
+    --length-input-pill-image: calc(
+        var(--height-input-pill) - 2 * var(--length-input-pill-image-inset)
+    );
+    /* The grid column for avatars in search pills spans the whole
+       pill height; the avatar is inset within it. */
     --length-search-pill-image: var(--length-user-pill-height);
     --length-input-pill-exit: 1.1429em; /* 16px at 14px/em */
     /* Right margin reserved next to .exit and .expand in input_pill.css.

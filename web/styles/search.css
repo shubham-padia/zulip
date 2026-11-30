@@ -273,8 +273,14 @@
         }
 
         .pill-image {
-            height: var(--length-search-pill-image);
-            width: var(--length-search-pill-image);
+            height: calc(
+                var(--length-search-pill-image) - 2 *
+                    var(--length-input-pill-image-inset)
+            );
+            width: calc(
+                var(--length-search-pill-image) - 2 *
+                    var(--length-input-pill-image-inset)
+            );
         }
 
         .pill-image-border {

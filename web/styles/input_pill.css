@@ -63,15 +63,17 @@
         }
 
         .pill-image {
-            height: var(--height-input-pill);
-            width: var(--height-input-pill);
+            height: var(--length-input-pill-image);
+            width: var(--length-input-pill-image);
+            margin-left: var(--length-input-pill-image-inset);
             border-radius: 50%;
         }
 
         .pill-image-border {
-            height: var(--height-input-pill);
-            width: var(--height-input-pill);
+            height: var(--length-input-pill-image);
+            width: var(--length-input-pill-image);
             position: absolute;
+            left: var(--length-input-pill-image-inset);
             box-sizing: border-box;
             border: 1px solid;
             border-radius: 50%;
@@ -173,7 +175,7 @@
         background-color: var(--color-background-deactivated-user-pill);
         font-size: 0.6em;
         bottom: 0;
-        left: 1.3em;
+        left: 1.06em;
         opacity: 1;
         display: flex;
         align-items: center;
