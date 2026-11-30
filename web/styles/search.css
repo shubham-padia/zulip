@@ -4,18 +4,28 @@
 
     .navbar-search {
         margin: 0.2187em 0; /* 3.5px at 16px em */
-        border-radius: 8px;
+        border-radius: 12px;
         position: absolute;
         overflow: hidden;
         /* We bump the z-index to keep the search box
            clickable despite position-based layout
            adjustments. */
         z-index: 1;
-        transition: box-shadow 150ms ease-out;
+        /* A hairline drawn as an outline, so that it paints over
+           the input row and suggestions that fill the box. */
+        outline: 1px solid var(--color-border-search);
+        outline-offset: -1px;
+        transition: 150ms ease-out;
+        transition-property: outline-color, box-shadow;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
     }
 
     .navbar-search:has(#searchbox-input-container:focus-visible) {
-        outline: 2px solid var(--color-outline-focus);
+        outline: var(--focus-ring-outline);
+        outline-offset: 0;
     }
 
     .search_icon {
@@ -27,7 +37,6 @@
         border: none;
         background-color: transparent;
         color: var(--color-search-icons);
-        opacity: 0.5;
         cursor: default;
 
         &:active,
@@ -46,9 +55,8 @@
         height: 100%;
         background: none;
         border: none;
-        opacity: 0.5;
         line-height: 0;
-        border-radius: 4px;
+        border-radius: 6px;
         /* Reset iOS button defaults. */
         color: var(--color-search-icons);
         padding: 0;
@@ -56,7 +64,7 @@
         font-size: inherit;
 
         &:hover {
-            opacity: 1;
+            color: var(--color-text-search-hover);
         }
 
         &:focus-visible {
@@ -84,6 +92,9 @@
 
     .navbar-search:not(.expanded) {
         right: 0;
+        /* A full pill when closed; this is a circle when only the
+           icon shows at narrow widths. */
+        border-radius: 999px;
         background-color: var(--color-background-search-collapsed);
 
         .search_close_button {
@@ -111,15 +122,11 @@
 
         &:hover {
             cursor: pointer;
-
-            @media (width >= $md_min) {
-                box-shadow:
-                    0 4px 20px var(--color-search-box-hover-shadow),
-                    0 1px 5px var(--color-search-box-hover-shadow);
-            }
+            outline-color: var(--color-border-search-hover);
 
             .search_icon {
                 cursor: pointer;
+                color: var(--color-text-search-hover);
             }
         }
 
@@ -138,9 +145,14 @@
 
     .navbar-search.expanded {
         width: 100%;
+        /* The open search box is the focused field: it takes the
+           accent hairline and soft halo that every focused input
+           uses, over a soft popover shadow. */
+        outline-color: var(--color-outline-input-focus);
         box-shadow:
-            0 4px 20px var(--color-search-shadow-wide),
-            0 1px 5px var(--color-search-shadow-tight);
+            0 0 0 3px var(--color-box-shadow-input-focus),
+            0 8px 24px var(--color-search-shadow-wide),
+            0 1px 3px var(--color-search-shadow-tight);
 
         .search-input {
             cursor: text;
@@ -177,12 +189,18 @@
         border-width: 0;
         border-top-width: 1px;
         border-top-color: var(--color-search-dropdown-top-border);
-        border-radius: 0 0 8px 8px;
+        border-radius: 0 0 12px 12px;
 
         .active > a {
             background-color: var(--color-background-search-option-hover);
             background-image: none;
             color: var(--color-text-search-hover);
+        }
+
+        li:not(.active) > a:hover {
+            background-color: var(
+                --color-background-search-option-neutral-hover
+            );
         }
 
         .typeahead-menu .simplebar-content {
@@ -356,17 +374,9 @@
         .navbar-search {
             background: var(--color-background-search);
         }
-
-        .navbar-search:not(.expanded) {
-            box-shadow: 0 0 2px var(--color-search-box-hover-shadow);
-        }
     }
 
     @media (width < $md_min) {
-        .navbar-search:not(.expanded) .search_icon:hover {
-            opacity: 1;
-        }
-
         .navbar-search.expanded {
             background: var(--color-background-search);
         }
@@ -395,6 +405,7 @@
             right: 9px;
             width: 100%;
             border-radius: 0;
+            outline: none;
             box-shadow: none;
             /* To be visible over `.left-sidebar-toggle-unreadcount` */
             z-index: 20;
@@ -402,7 +413,12 @@
     }
 
     .typeahead-menu .simplebar-content > li > a {
-        padding: 3px var(--search-left-padding);
+        /* Rows are inset from the box edges with rounded corners;
+           the left padding keeps the text aligned with the
+           search input. */
+        margin-inline: 6px;
+        border-radius: 6px;
+        padding: 5px calc(var(--search-left-padding) - 6px);
 
         .search_list_item {
             max-width: 100%;

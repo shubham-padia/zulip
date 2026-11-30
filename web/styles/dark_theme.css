@@ -58,17 +58,6 @@
         opacity: 0.5;
     }
 
-    #searchbox {
-        /* Light theme shows hover mostly through box-shadow,
-          and dark theme shows it mostly through changing color
-          of the search button. */
-        .navbar-search:not(.expanded)
-            #searchbox-input-container:hover
-            .search_icon {
-            opacity: 0.75;
-        }
-    }
-
     .popover hr,
     hr {
         opacity: 0.2;
