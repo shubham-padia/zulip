@@ -720,6 +720,14 @@
             &.star:focus-visible {
                 color: var(--color-message-star-action);
             }
+
+            &.star-pop::before {
+                animation: star-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation: none;
+                }
+            }
         }
         /* Reset default button styles for message-controls-icon
            buttons (used by failed message controls). The press-scale
@@ -1475,5 +1483,15 @@
     from {
         opacity: 0;
         transform: translateY(0.75em) scale(0.98);
+    }
+}
+
+@keyframes star-pop {
+    40% {
+        transform: scale(1.5) rotate(14deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
     }
 }
