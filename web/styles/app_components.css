@@ -484,8 +484,8 @@ input.settings_text_input {
 /* In the message views, an unread count is a quiet raised card,
    and a mention indicator beside it is a soft accent chip of the
    same size. */
-#inbox-pane .unread_count,
-#inbox-pane .unread_mention_info:not(:empty) {
+:is(#inbox-pane, #recent_view) .unread_count,
+:is(#inbox-pane, #recent_view) .unread_mention_info:not(:empty) {
     box-sizing: border-box;
     /* 18px at 12px/1em */
     min-width: 1.5em;
@@ -499,14 +499,14 @@ input.settings_text_input {
     text-align: center;
 }
 
-#inbox-pane .unread_count {
+:is(#inbox-pane, #recent_view) .unread_count {
     background-color: var(--color-background-unread-count-card);
     border-color: var(--color-border-unread-count-card);
     box-shadow: var(--box-shadow-unread-count-card);
     color: var(--color-text-unread-count-card);
 }
 
-#inbox-pane .unread_mention_info:not(:empty) {
+:is(#inbox-pane, #recent_view) .unread_mention_info:not(:empty) {
     padding: 0 0.3333em;
     /* 12px at 14px/1em, to match the unread count. */
     font-size: 0.8571em;

@@ -393,18 +393,16 @@
         margin-left: 1px;
         align-self: center;
         opacity: 1;
-        outline: 0 solid var(--color-background-unread-counter);
 
         &:hover {
-            outline-width: var(--focus-ring-width-in-views);
+            border-color: var(--color-border-unread-count-card-hover);
+            color: var(--color-text-unread-count-card-hover);
         }
     }
 
     .unread_mention_info:not(:empty) {
         /* Zero out right margin from left sidebar presentation. */
         margin-right: 0;
-        /* Match with its font-size. */
-        line-height: 14px;
         /* Present a default/arrow cursor */
         cursor: default;
     }
