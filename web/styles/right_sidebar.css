@@ -89,7 +89,7 @@
            extra pixel of top padding in this area,
            too. */
         padding: 1px 0 0 1px;
-        border-radius: 3px;
+        border-radius: 6px;
 
         & .zulip-icon-more-vertical {
             /* 17px at 16px em */

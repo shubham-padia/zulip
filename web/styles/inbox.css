@@ -649,7 +649,7 @@
         width: calc(var(--left-sidebar-vdots-width) - 4px);
         cursor: pointer;
         place-items: center center;
-        border-radius: 3px;
+        border-radius: 6px;
         margin: 2px;
         color: var(--color-vdots-visible);
 

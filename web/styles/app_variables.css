@@ -1040,9 +1040,10 @@
         hsl(240deg 100% 15%),
         hsl(240deg 100% 90%)
     );
+    /* A neutral fill, like the navbar button hovers. */
     --color-background-sidebar-action-hover: light-dark(
-        hsl(240deg 100% 93%),
-        hsl(240deg 25% 35%)
+        hsl(228deg 25% 20% / 8%),
+        hsl(228deg 30% 90% / 10%)
     );
     --color-background-navigation-item-hover: light-dark(
         hsl(240deg 100% 50% / 7%),

@@ -89,7 +89,7 @@
     grid-area: add-channel;
     display: grid;
     margin: 2px;
-    border-radius: 3px;
+    border-radius: 6px;
     color: var(--color-sidebar-action);
 
     /* The section-header variant is an <a>, so without this rule the
@@ -388,7 +388,7 @@
         justify-content: center;
         text-decoration: none;
         margin: 2px 0;
-        border-radius: 3px;
+        border-radius: 6px;
         grid-row: 1 / 1;
 
         &:hover {
@@ -485,7 +485,7 @@
         width: calc(var(--left-sidebar-vdots-width) - 3px);
         cursor: pointer;
         place-items: center center;
-        border-radius: 3px;
+        border-radius: 6px;
         margin: 2px 2px 2px 1px;
         color: var(--color-vdots-visible);
 
@@ -1860,7 +1860,7 @@ li.active-sub-filter {
            coordinated with those on .sidebar-menu-icon. */
         margin: 2px 2px 2px 1px;
         padding-left: 1px;
-        border-radius: 3px;
+        border-radius: 6px;
         color: var(--color-vdots-visible);
 
         &:hover {
@@ -2236,7 +2236,7 @@ li.active-sub-filter {
     justify-content: center;
     color: var(--color-sidebar-action);
     margin: 2px 0;
-    border-radius: 3px;
+    border-radius: 6px;
 
     &:hover {
         color: var(--color-sidebar-action-hover);
@@ -2306,7 +2306,7 @@ li.active-sub-filter {
        like the nav rows, that use a different
        centering regime for the row. */
     align-self: stretch;
-    border-radius: 3px;
+    border-radius: 6px;
     /* These margin and padding values should be
        coordinated with those on
        .left-sidebar-navigation-menu-icon. */
