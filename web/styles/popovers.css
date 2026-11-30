@@ -495,22 +495,6 @@ ul.popover-group-menu-member-list {
     }
 }
 
-.emoji-popover-root {
-    /* The emoji popover has a different background color for the
-       header and footer, so we customize the arrow to match this color. */
-    .tippy-box[data-placement="top"] .tippy-arrow::before {
-        border-top-color: var(--color-border-emoji-picker-tippy-arrow);
-    }
-
-    .tippy-box[data-placement="bottom"] .tippy-arrow::before {
-        border-bottom-color: var(--color-border-emoji-picker-tippy-arrow);
-    }
-
-    .tippy-box[data-placement="left"] .tippy-arrow::before {
-        border-left-color: var(--color-border-emoji-picker-tippy-arrow);
-    }
-}
-
 .modal__overlay #set-user-status-modal + .emoji-popover-root {
     /* Micromodal prevents pointer events to elements outside the content.
        We need to re-enable pointer events for the emoji popover to work. */

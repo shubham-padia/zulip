@@ -2754,13 +2754,23 @@
     --svg-resize-handle: url("../images/resize-handle-black.svg");
 
     /* Emoji-picker colors */
-    --color-background-emoji-picker-popover: light-dark(
-        hsl(0deg 0% 93%),
-        hsl(0deg 0% 0% / 20%)
+    /* Category tabs sit on the popover surface: secondary ink
+       icons, with the current category on a neutral pill. */
+    --color-emoji-picker-tab-icon: light-dark(
+        hsl(222deg 12% 46%),
+        hsl(225deg 12% 62%)
     );
-    --color-background-emoji-picker-popover-tab-item-active: light-dark(
-        hsl(0deg 0% 100% / 20%),
-        hsl(0deg 0% 0% / 50%)
+    --color-emoji-picker-tab-icon-active: light-dark(
+        hsl(222deg 47% 11%),
+        hsl(225deg 20% 92%)
+    );
+    --color-background-emoji-picker-tab-hover: light-dark(
+        hsl(228deg 20% 25% / 6%),
+        hsl(228deg 30% 92% / 7%)
+    );
+    --color-background-emoji-picker-tab-active: light-dark(
+        hsl(228deg 20% 25% / 10%),
+        hsl(228deg 30% 92% / 12%)
     );
     --color-background-emoji-picker-emoji-focus: light-dark(
         hsl(0deg 0% 93%),
@@ -2781,11 +2791,6 @@
     --color-background-emoji-picker-emoji-reacted-focus: light-dark(
         hsl(195deg 55% 88%),
         hsl(0deg 0% 20% / 70%)
-    );
-    /* Same color as background color of header / footer */
-    --color-border-emoji-picker-tippy-arrow: light-dark(
-        hsl(0deg 0% 93%),
-        hsl(211.58deg 33.33% 11.18%)
     );
 
     /* Dropdown / Typeahead constants */

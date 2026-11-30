@@ -219,26 +219,36 @@
         .emoji-popover-category-tabs {
             /* Flex needed here to work around #7511 (90% zoom issues in firefox) */
             display: flex;
-            background-color: var(--color-background-emoji-picker-popover);
             width: 100%;
             box-sizing: border-box;
             overflow: hidden;
+            padding: 0.2667em; /* 4px at 15px/em */
+            border-bottom: 1px solid var(--color-border-popover-menu-separator);
 
             .emoji-popover-tab-item {
                 font-size: 1.0667em; /* 16px at 15px/em */
-                display: inline-block;
-                padding-top: 0.5em; /* 8px at 16px/em */
-                width: 1.5625em; /* 25px at 16px/em */
-                height: 1.5625em; /* 25px at 16px/em */
-                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 1.5em; /* 24px at 16px/em */
+                border-radius: 6px;
+                color: var(--color-emoji-picker-tab-icon);
                 cursor: pointer;
                 /* Flex needed here to work around #7511 (90% zoom issues in firefox) */
                 flex-grow: 1;
 
+                &:hover {
+                    background-color: var(
+                        --color-background-emoji-picker-tab-hover
+                    );
+                    color: var(--color-emoji-picker-tab-icon-active);
+                }
+
                 &.active {
                     background-color: var(
-                        --color-background-emoji-picker-popover-tab-item-active
+                        --color-background-emoji-picker-tab-active
                     );
+                    color: var(--color-emoji-picker-tab-icon-active);
                 }
             }
         }
@@ -323,10 +333,9 @@
 
     .emoji-showcase-container {
         position: relative;
-        background-color: var(--color-background-emoji-picker-popover);
         min-height: 2.9333em; /* 44px at 15px/em */
         width: 16.6667em; /* 250px at 15px/em */
-        border-radius: 0 0 6px 6px;
+        border-top: 1px solid var(--color-border-popover-menu-separator);
 
         .emoji-preview {
             position: absolute;
