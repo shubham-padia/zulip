@@ -604,16 +604,29 @@
             font-weight: var(--font-weight-sidebar-heading);
             line-height: 112.5%;
             letter-spacing: var(--letter-spacing-sidebar-heading);
-            text-transform: uppercase;
             outline: none;
-            /* 16px at 16px / 1em */
-            font-size: 1em;
-            /* Align the folder title with the channel privacy icons; 5px at 16px/1em.
+            /* Scaled from the inbox text as sidebar headings are
+               scaled from the sidebar text. */
+            font-size: var(--font-size-sidebar-heading);
+            /* The folder heading strings are written in capitals;
+               show them in sentence case, as in the sidebars. */
+            text-transform: lowercase;
+            /* Align the folder title with the channel icon swatches;
+            4px at 14.2857px/1em.
 
             TODO: Reduce the depth of selectors in this file,
             so that the use of !important becomes unnecessary
             here. */
-            padding-left: 0.3125em !important;
+            padding-left: 0.28em !important;
+
+            &::first-letter {
+                text-transform: uppercase;
+            }
+
+            /* Channel folder names keep the case they were given. */
+            &.inbox-channel-folder-name {
+                text-transform: none;
+            }
         }
 
         &:hover {

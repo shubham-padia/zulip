@@ -167,6 +167,7 @@ type ChannelFolderContext = {
     header_id: string;
     is_header_visible: boolean;
     name: string;
+    is_channel_folder: boolean;
     id: number;
     unread_count: number | undefined;
     is_collapsed: boolean;
@@ -882,6 +883,12 @@ function sort_channel_folders(): void {
     channel_folders_dict = new Map(sorted_channel_folders.map((folder) => [folder.id, folder]));
 }
 
+function is_channel_folder(folder_id: number): boolean {
+    // Pinned and other channels are sections of our own, with
+    // translated names; the rest are channel folders named by users.
+    return folder_id !== PINNED_CHANNEL_FOLDER_ID && folder_id !== OTHER_CHANNELS_FOLDER_ID;
+}
+
 function get_folder_name_from_id(folder_id: number): string {
     if (folder_id === PINNED_CHANNEL_FOLDER_ID) {
         return $t({defaultMessage: "PINNED CHANNELS"});
@@ -917,6 +924,7 @@ function update_channel_folder_data(channel_context: StreamContext): void {
             id: folder_id,
             header_id: folder_header_id,
             name: get_folder_name_from_id(folder_id),
+            is_channel_folder: is_channel_folder(folder_id),
             is_header_visible: !channel_context.is_hidden,
             unread_count: channel_context.unread_count,
             is_collapsed: collapsed_containers.has(folder_header_id),
@@ -2242,6 +2250,7 @@ export function update_internal(): void {
             unread_count: folder_info.unread_count,
             has_unread_mention: folder_info.has_unread_mention,
             name,
+            is_channel_folder: is_channel_folder(folder_id),
             is_collapsed,
             order,
         });

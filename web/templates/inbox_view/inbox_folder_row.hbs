@@ -4,7 +4,7 @@
         <div class="inbox-left-part-wrapper">
             <div class="inbox-left-part">
                 <div class="inbox-header-name">
-                    <span class="inbox-header-name-text">
+                    <span class="inbox-header-name-text{{#if is_channel_folder}} inbox-channel-folder-name{{/if}}">
                         {{#if is_dm_header}}
                             {{t 'DIRECT MESSAGES'}}
                         {{else}}
