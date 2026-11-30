@@ -578,7 +578,7 @@
             cursor: pointer;
 
             &:focus-visible {
-                outline: 1px solid var(--color-outline-focus);
+                outline: var(--focus-ring-outline);
                 outline-offset: -2px;
             }
         }
@@ -1260,8 +1260,8 @@ ul.modal-options-list {
     }
 
     &:focus-visible {
-        outline: 1px solid var(--color-outline-focus) !important;
-        outline-offset: -1px;
+        outline: var(--focus-ring-outline) !important;
+        outline-offset: var(--focus-ring-outline-offset-in-views);
     }
 
     &:active {

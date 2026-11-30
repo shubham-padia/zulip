@@ -38,12 +38,12 @@
     }
 
     &:focus {
-        /* Override common button outline style set in zulip.css and dark_theme.css */
+        /* Override common button outline style set in zulip.css */
         outline: none;
     }
 
     &:focus-visible {
-        /* Override common button outline style set in zulip.css and dark_theme.css */
+        /* Override common button outline style set in zulip.css */
         outline: var(--outline-width-button-focus) solid
             var(--color-outline-button-focus) !important;
         outline-offset: var(--outline-offset-button-focus);
@@ -443,12 +443,12 @@
     }
 
     &:focus {
-        /* Override common button outline style set in zulip.css and dark_theme.css */
+        /* Override common button outline style set in zulip.css */
         outline: none;
     }
 
     &:focus-visible {
-        /* Override common button outline style set in zulip.css and dark_theme.css */
+        /* Override common button outline style set in zulip.css */
         outline: var(--outline-width-button-focus) solid
             var(--color-outline-button-focus) !important;
         outline-offset: var(--outline-offset-button-focus);

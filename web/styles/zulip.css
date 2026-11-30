@@ -718,7 +718,8 @@ label.checkbox input[type="checkbox"]:focus ~ .rendered-checkbox,
 i.fa:focus,
 i.zulip-icon:focus-visible,
 [role="button"]:focus {
-    outline: 2px solid var(--color-outline-focus);
+    outline: var(--focus-ring-outline);
+    outline-offset: var(--focus-ring-outline-offset);
     /* TODO: change solid to auto once the Chromium bug #1105822 is fixed */
 }
 

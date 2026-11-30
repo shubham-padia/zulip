@@ -1107,14 +1107,21 @@
         hsl(0deg 0% 0% / 19%),
         hsl(0deg 0% 100% / 19%)
     );
-    --color-outline-focus: hsl(215deg 47% 50%);
-    --focus-ring-width-in-views: 1.5px;
+    /* Accent color of the keyboard focus ring, which every
+       control shares. */
+    --color-outline-focus: light-dark(
+        hsl(223deg 100% 59%),
+        hsl(223deg 100% 72%)
+    );
+    --focus-ring-width-in-views: 2px;
     /* Standard focus ring stroke; used by `:focus-visible`
-       outlines on inbox rows, recent-view rows, action-button
-       wrappers, unread badges, etc. so that a future width or
-       color change touches one place. */
+       outlines on buttons, links, popover items, inbox rows,
+       recent-view rows, unread badges, etc. so that a future
+       width or color change touches one place. */
     --focus-ring-outline: var(--focus-ring-width-in-views) solid
         var(--color-outline-focus);
+    /* Default gap between a control and its focus ring. */
+    --focus-ring-outline-offset: 1px;
     /* Negative-offset paired with `--focus-ring-outline` to pull
        the painted ring inside the element by its own stroke
        width, so the ring sits flush with the element edges (used
@@ -1668,10 +1675,6 @@
     --color-compose-formatting-button-divider: light-dark(
         hsl(0deg 0% 75%),
         hsl(236deg 33% 90% / 25%)
-    );
-    --color-compose-focus-ring: light-dark(
-        var(--color-outline-focus),
-        hsl(0deg 0% 67%)
     );
     --color-compose-scroll-icon: hsl(0deg 0% 50%);
     --gradient-compose-scroll-backward: linear-gradient(
@@ -2707,12 +2710,9 @@
     );
 
     /* Shared button CSS variables */
-    --color-outline-button-focus: light-dark(
-        hsl(0deg 0% 0%),
-        hsl(0deg 0% 100%)
-    );
-    --outline-width-button-focus: 1.5px;
-    --outline-offset-button-focus: 0;
+    --color-outline-button-focus: var(--color-outline-focus);
+    --outline-width-button-focus: var(--focus-ring-width-in-views);
+    --outline-offset-button-focus: var(--focus-ring-outline-offset);
     /* Actions buttons */
     --color-inner-shadow-action-button: light-dark(
         color-mix(in oklch, hsl(0deg 0% 0%) 20%, transparent),

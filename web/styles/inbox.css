@@ -995,7 +995,6 @@
 }
 
 #inbox-view .inbox-container #inbox-pane #inbox-expand-all-button {
-    --color-outline-button-focus: var(--color-outline-focus);
     --outline-offset-button-focus: var(--focus-ring-outline-offset-in-views);
 }
 

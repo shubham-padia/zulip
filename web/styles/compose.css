@@ -793,7 +793,7 @@
     }
 
     &:focus-visible {
-        outline-color: var(--color-compose-focus-ring);
+        outline-color: var(--color-outline-focus);
     }
 }
 
@@ -1599,8 +1599,8 @@ textarea.new_message_textarea {
         &:focus-visible {
             background: var(--color-background-hover-popover-menu);
             border-radius: 4px;
-            outline: 1px solid var(--color-outline-focus) !important;
-            outline-offset: -1px;
+            outline: var(--focus-ring-outline) !important;
+            outline-offset: var(--focus-ring-outline-offset-in-views);
         }
 
         & .enter_sends_choice_radio {
@@ -1772,7 +1772,7 @@ textarea.new_message_textarea {
         }
 
         &:focus-visible {
-            outline-color: var(--color-compose-focus-ring);
+            outline-color: var(--color-outline-focus);
         }
     }
 
@@ -1950,7 +1950,7 @@ textarea.new_message_textarea {
     }
 
     &:focus-visible {
-        outline-color: var(--color-compose-focus-ring);
+        outline-color: var(--color-outline-focus);
     }
 
     &:hover {
@@ -1995,7 +1995,7 @@ textarea.new_message_textarea {
            will handle the dimension change, so there won't
            be any movement of the vdots in this state. */
         outline: 0;
-        border: 2px solid var(--color-compose-focus-ring);
+        border: 2px solid var(--color-outline-focus);
     }
 
     @media ((width >= $sm_min) and (width < $mc_min)) {

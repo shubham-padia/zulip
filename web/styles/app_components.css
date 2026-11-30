@@ -143,7 +143,7 @@ textarea::-webkit-resizer {
         align-items: center;
 
         &:focus-visible {
-            outline: 1px solid var(--color-outline-focus);
+            outline: var(--focus-ring-outline);
             outline-offset: -2px;
         }
 
@@ -1131,6 +1131,11 @@ div.overlay .flex.overlay-content > .overlay-container,
         box-sizing: border-box;
         padding: 3px 7px;
         color: var(--color-text-dropdown-menu);
+
+        &:focus-visible {
+            outline: var(--focus-ring-outline);
+            outline-offset: var(--focus-ring-outline-offset-in-views);
+        }
 
         & .zulip-icon {
             /* Clear inherited position. */

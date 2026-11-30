@@ -162,14 +162,6 @@
         filter: invert(100%);
     }
 
-    & a:not(:active):focus,
-    button:not(.action-button, .icon-button):focus-visible,
-    i.fa:focus,
-    i.zulip-icon:focus,
-    [role="button"]:focus {
-        outline-color: hsl(0deg 0% 67%);
-    }
-
     .color_animated_button {
         .zulip-icon {
             color: hsl(0deg 0% 100%);
