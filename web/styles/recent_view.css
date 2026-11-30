@@ -505,6 +505,7 @@
 
     & tr {
         background-color: var(--color-background-recent-view-row);
+        transition: background-color 150ms ease-out;
 
         /* Avoid annoying, confusing hover-state when scrolling on
            touch devices like iPad that treat a tap-and-hold/swipe

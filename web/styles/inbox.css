@@ -189,6 +189,7 @@
                 user-select: none;
                 display: block;
                 background-color: var(--color-background-inbox-row);
+                transition: background-color 150ms ease-out;
 
                 &:hover {
                     background: var(--color-background-inbox-row-hover);
