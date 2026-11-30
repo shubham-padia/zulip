@@ -207,6 +207,10 @@
            plus 4px of grid gap for 116px here. */
         margin-right: calc(var(--compose-send-controls-width) + 4px);
 
+        @media (width >= $mc_min) {
+            margin-right: 2em;
+        }
+
         .main-view-banner {
             padding-right: 4px;
 
@@ -354,6 +358,20 @@
             "message-content-container message-send-controls-container"
             "message-formatting-controls-container message-send-controls-container";
         gap: 0 4px;
+
+        /* On wider screens, the textarea spans the full width of
+           the compose box, and the send controls sit inside the
+           field at the end of the formatting buttons row, rather
+           than in a separate column that is mostly empty. */
+        @media (width >= $mc_min) {
+            grid-template:
+                minmax(0, 1fr) var(--compose-formatting-buttons-row-height)
+                / minmax(0, 1fr) auto;
+            grid-template-areas:
+                "message-content-container message-content-container"
+                "message-formatting-controls-container message-send-controls-container";
+            gap: 0;
+        }
     }
 
     .message_content {
@@ -527,11 +545,36 @@
     @media (width < $sm_min), ((width >= $sm_min) and (width < $mc_min)) {
         margin-left: 0;
     }
+
+    @media (width >= $mc_min) {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        /* Sit inside the textarea's border, on its surface. */
+        margin: 0 1px 1px 0;
+        padding: 0 3px 0 8px;
+        border-radius: 0 0 9px;
+        background-color: var(--color-compose-message-content-background);
+
+        #compose-drafts-button {
+            align-self: center;
+            margin-left: 0;
+        }
+
+        #compose-send-button {
+            height: calc(var(--compose-formatting-buttons-row-height) - 4px);
+        }
+    }
 }
 
 #message-formatting-controls-container {
     grid-area: message-formatting-controls-container;
     border-radius: 0 0 9px 9px;
+
+    @media (width >= $mc_min) {
+        border-radius: 0 0 0 9px;
+    }
+
     /* The formatting buttons sit on the same surface as the
        textarea, so the two read as one field, and the scroll
        buttons fade into that surface. */
@@ -707,6 +750,11 @@
     /* Align to compose controls; that's 112px width,
        plus 4px of grid gap for 116px here. */
     margin-right: calc(var(--compose-send-controls-width) + 4px);
+
+    @media (width >= $mc_min) {
+        /* Leave room only for the close button. */
+        margin-right: 2em;
+    }
 }
 
 #compose_close {
