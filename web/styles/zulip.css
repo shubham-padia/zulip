@@ -654,15 +654,20 @@ body.has-overlay-scrollbar {
         --color-background: var(--color-background-sidebar);
     }
 
+    /* The sidebars slide and fade in whenever they are shown, both
+       as columns and as overlays: an animation restarts when an
+       element goes from display: none to shown. */
     .column-left .left-sidebar {
         width: var(--left-sidebar-width);
         padding-left: var(--left-sidebar-padding-left);
+        animation: sidebar-slide-in-left 200ms ease-out;
     }
 
     .column-right .right-sidebar {
         box-sizing: border-box;
         padding-left: var(--right-sidebar-left-spacing);
         width: var(--right-sidebar-width);
+        animation: sidebar-slide-in-right 200ms ease-out;
     }
 
     .column-middle {
@@ -1922,6 +1927,90 @@ div.topic_edit_spinner .loading_indicator_spinner {
                 margin-left: var(--middle-column-left-margin-fluid-layout);
             }
         }
+    }
+}
+
+/* When a sidebar is hidden, its column stays shown for as long as it
+   takes to slide and fade out. Browsers without discrete transitions
+   of `display` hide it at once. */
+%sidebar-column-closing {
+    transition: display 200ms allow-discrete; /* stylelint-disable-line plugin/no-low-performance-animation-properties */
+}
+
+.hide-left-sidebar .app-main .column-left:not(.expanded) {
+    @extend %sidebar-column-closing;
+
+    .left-sidebar {
+        animation: sidebar-slide-out-left 200ms ease-out forwards;
+    }
+}
+
+.hide-right-sidebar .app-main .column-right:not(.expanded) {
+    @extend %sidebar-column-closing;
+
+    .right-sidebar {
+        animation: sidebar-slide-out-right 200ms ease-out forwards;
+    }
+}
+
+/* At these widths, the sidebars only show as overlays. */
+@container app (width < $cq_md_min) {
+    .app-main .column-left:not(.expanded) {
+        @extend %sidebar-column-closing;
+
+        .left-sidebar {
+            animation: sidebar-slide-out-left 200ms ease-out forwards;
+        }
+    }
+}
+
+@container app (width < $cq_xl_min) {
+    .app-main .column-right:not(.expanded) {
+        @extend %sidebar-column-closing;
+
+        .right-sidebar {
+            animation: sidebar-slide-out-right 200ms ease-out forwards;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-main .column-left,
+    .app-main .column-right {
+        transition: none !important;
+
+        .left-sidebar,
+        .right-sidebar {
+            animation: none !important;
+        }
+    }
+}
+
+@keyframes sidebar-slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+@keyframes sidebar-slide-out-left {
+    to {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+@keyframes sidebar-slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@keyframes sidebar-slide-out-right {
+    to {
+        opacity: 0;
+        transform: translateX(24px);
     }
 }
 
