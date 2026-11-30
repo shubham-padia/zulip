@@ -1440,8 +1440,8 @@
         color-mix(in srgb, hsl(226deg 68% 72%) 5%, hsl(230deg 12% 13.5%))
     );
     --color-recent-view-unread-bar: light-dark(
-        hsl(226deg 55% 59%),
-        hsl(226deg 68% 72%)
+        hsl(226deg 55% 52% / 50%),
+        hsl(226deg 70% 74% / 50%)
     );
     --color-recent-view-link-unread: light-dark(
         hsl(0deg 0% 5%),

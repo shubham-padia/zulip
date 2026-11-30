@@ -596,7 +596,7 @@
                 top: 0.5em; /* 8px at 16px/1em */
                 bottom: 0.5em;
                 left: 3px;
-                width: 3px;
+                width: 2px;
                 background-color: var(--color-recent-view-unread-bar);
                 border-radius: 99px;
             }
