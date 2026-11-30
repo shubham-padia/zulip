@@ -128,17 +128,16 @@
                 &:not(.inbox-folder) {
                     box-sizing: border-box;
                     /* 38px at 16px/1em: the 30px row plus 4px above
-                       and below, so the tinted header reads as the
-                       top of a card. */
+                       and below, so the header reads as the top of a
+                       card. */
                     height: 2.375em;
                     padding-block: 0.25em;
+                    /* Like recipient headers in the message feed:
+                       a neutral surface with a hairline below. */
+                    background-color: var(--color-background-message-header);
+                    box-shadow: inset 0 -1px 0
+                        var(--color-message-header-contents-border-bottom);
                 }
-            }
-
-            .stream-privacy.filter-icon {
-                /* 0 5px at 16px/1em */
-                padding: 0 0.3125em;
-                margin: 0;
             }
 
             .zulip-icon-user {
@@ -408,16 +407,38 @@
                 font-size: calc(var(--base-font-size-px) * 0.8571);
             }
 
+            /* The channel's identity: its icon on a small rounded
+               swatch of its color, as in the message feed's
+               recipient headers. The margins keep the channel name
+               aligned with the topic names below it. */
             .stream-privacy {
                 display: flex;
                 align-items: center;
-                margin-right: 4px;
-                margin-left: 17px;
+                justify-content: center;
+                flex-shrink: 0;
+                box-sizing: border-box;
+                width: 1.125em; /* 18px at 16px em */
+                height: 1.125em; /* 18px at 16px em */
+                padding: 0;
+                margin: 0 0.25em; /* 0 4px at 16px em */
+                border-radius: 0.3125em; /* 5px at 16px em */
+                color: var(
+                    --color-recipient-bar-swatch,
+                    var(--color-message-header-neutral-icon)
+                );
+                background-color: color-mix(
+                    in srgb,
+                    var(
+                            --color-recipient-bar-swatch,
+                            var(--color-message-header-neutral-icon)
+                        )
+                        15%,
+                    transparent
+                );
 
                 .zulip-icon {
-                    line-height: 0.875em; /* 14px at 16px em */
-                    height: 1em;
-                    width: 1em;
+                    font-size: 0.8125em; /* 13px at 16px em */
+                    line-height: 1;
                 }
             }
 

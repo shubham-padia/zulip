@@ -50,10 +50,7 @@ function update_message_recipient_color(stream_name: string, color: string): voi
 
     if (inbox_util.is_visible()) {
         const stream_id = stream_data.get_stream_id(stream_name);
-        $(`#inbox-stream-header-${stream_id}`).css(
-            "background",
-            stream_color.get_recipient_bar_color(color),
-        );
+        $(`#inbox-stream-header-${stream_id}`).css("--color-recipient-bar-swatch", swatch_color);
     }
 }
 

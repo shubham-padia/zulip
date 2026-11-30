@@ -95,8 +95,7 @@ type StreamContext = {
     stream_name: string;
     pin_to_top: boolean;
     is_muted: boolean;
-    stream_color: string;
-    stream_header_color: string;
+    recipient_bar_swatch_color: string;
     stream_url: string;
     stream_id: number;
     is_hidden: boolean;
@@ -114,8 +113,7 @@ const stream_context_properties: (keyof StreamContext)[] = [
     "stream_name",
     "pin_to_top",
     "is_muted",
-    "stream_color",
-    "stream_header_color",
+    "recipient_bar_swatch_color",
     "stream_url",
     "stream_id",
     "is_hidden",
@@ -598,8 +596,7 @@ function format_stream(stream_id: number): StreamContext {
             folder_id: stream_info.folder_id,
             is_pinned: stream_info.pin_to_top,
         }),
-        stream_color: stream_color.get_stream_privacy_icon_color(stream_info.color),
-        stream_header_color: stream_color.get_recipient_bar_color(stream_info.color),
+        recipient_bar_swatch_color: stream_color.get_recipient_bar_swatch_color(stream_info.color),
         stream_url: hash_util.channel_url_by_user_setting(stream_id),
         stream_id,
         // Will be displayed if any topic is visible.
