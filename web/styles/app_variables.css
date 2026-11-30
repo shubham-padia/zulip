@@ -841,12 +841,12 @@
         hsl(0deg 0% 0% / 33%)
     );
     --color-background-private-message-header: light-dark(
-        hsl(46deg 35% 93%),
-        hsl(46deg 15% 20%)
+        hsl(250deg 45% 94%),
+        hsl(250deg 16% 21%)
     );
     --color-background-private-message-content: light-dark(
-        hsl(45deg 20% 96%),
-        hsl(46deg 7% 16%)
+        hsl(250deg 50% 98.5%),
+        hsl(250deg 10% 15.5%)
     );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
