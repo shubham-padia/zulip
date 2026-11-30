@@ -863,8 +863,8 @@
         hsl(228deg 60% 85% / 4%)
     );
     --color-selected-message-outline: light-dark(
-        hsl(223deg 100% 59% / 22%),
-        hsl(223deg 100% 72% / 30%)
+        hsl(226deg 55% 59% / 22%),
+        hsl(226deg 68% 72% / 30%)
     );
     --color-background-message-actions-pill: light-dark(
         hsl(0deg 0% 100% / 92%),
@@ -875,16 +875,16 @@
         hsl(0deg 0% 100% / 12%)
     );
     --color-background-message-actions-pill-hover: light-dark(
-        hsl(223deg 100% 59% / 10%),
-        hsl(223deg 100% 72% / 14%)
+        hsl(226deg 55% 59% / 10%),
+        hsl(226deg 68% 72% / 14%)
     );
     --color-shadow-message-actions-pill: light-dark(
         hsl(232deg 38% 30% / 13%),
         hsl(0deg 0% 0% / 35%)
     );
     --color-background-selected-message: light-dark(
-        hsl(223deg 100% 59% / 3.5%),
-        hsl(223deg 100% 72% / 5%)
+        hsl(226deg 55% 59% / 3.5%),
+        hsl(226deg 68% 72% / 5%)
     );
     --color-selected-gif-in-grid-picker: light-dark(
         hsl(217deg 75% 59%),
@@ -1020,7 +1020,7 @@
         hsl(240deg 100% 50% / 7%),
         hsl(240deg 100% 75% / 20%)
     );
-    --color-unread-marker: hsl(223deg 90% 62%);
+    --color-unread-marker: hsl(226deg 60% 62%);
     --color-masked-unread-marker: light-dark(
         hsl(0deg 0% 80%),
         hsl(0deg 0% 30%)
@@ -1091,15 +1091,12 @@
     /* The current topic gets a soft accent fill; the channel color
        marks it on the guide line. */
     --color-background-active-topic: light-dark(
-        hsl(223deg 100% 59% / 7%),
-        hsl(223deg 100% 72% / 9%)
+        hsl(226deg 55% 59% / 7%),
+        hsl(226deg 68% 72% / 9%)
     );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
-    --color-outline-focus: light-dark(
-        hsl(223deg 100% 59%),
-        hsl(223deg 100% 72%)
-    );
+    --color-outline-focus: light-dark(hsl(226deg 55% 59%), hsl(226deg 68% 72%));
     --focus-ring-width-in-views: 2px;
     /* Standard focus ring stroke; used by `:focus-visible`
        outlines on buttons, links, popover items, inbox rows,
@@ -1166,19 +1163,19 @@
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 0% / 40%)
     );
-    --color-hotkey-hint: light-dark(hsl(227deg 78% 59%), hsl(225deg 100% 84%));
+    --color-hotkey-hint: light-dark(hsl(226deg 55% 59%), hsl(226deg 68% 84%));
     --color-popover-hotkey-hint: light-dark(hsl(0deg 0% 40%), hsl(0deg 0% 65%));
     --color-border-popover-hotkey-hint: light-dark(
         hsl(0deg 0% 40% / 50%),
         hsl(0deg 0% 65% / 50%)
     );
     --color-background-hover-popover-menu: light-dark(
-        hsl(228deg 80% 50% / 7%),
-        hsl(228deg 80% 85% / 8%)
+        hsl(226deg 55% 50% / 7%),
+        hsl(226deg 68% 85% / 8%)
     );
     --color-background-active-popover-menu: light-dark(
-        hsl(228deg 80% 50% / 11%),
-        hsl(228deg 80% 85% / 12%)
+        hsl(226deg 55% 50% / 11%),
+        hsl(226deg 68% 85% / 12%)
     );
     --color-border-popover-menu: light-dark(
         hsl(228deg 40% 20% / 14%),
@@ -1189,19 +1186,19 @@
         hsl(0deg 0% 100% / 20%)
     );
     --color-background-unread-counter-prominent: light-dark(
-        hsl(223deg 85% 56%),
+        hsl(226deg 55% 56%),
         hsl(223deg 70% 52%)
     );
     --color-background-unread-counter-normal: light-dark(
-        hsl(223deg 100% 59% / 12%),
-        hsl(223deg 100% 72% / 18%)
+        hsl(226deg 55% 59% / 12%),
+        hsl(226deg 68% 72% / 18%)
     );
     --color-background-unread-counter-quiet: transparent;
     --box-shadow-unread-counter-normal: none;
     --color-unread-counter-prominent: hsl(0deg 0% 100%);
     --color-unread-counter-normal: light-dark(
-        hsl(223deg 75% 42%),
-        hsl(223deg 100% 84%)
+        hsl(226deg 55% 42%),
+        hsl(226deg 68% 84%)
     );
     --color-unread-counter-quiet: light-dark(
         hsl(240deg 15% 50%),
@@ -1210,12 +1207,12 @@
     /* The sidebars show unread counts as plain numbers, so these are
        text colors for use without a fill behind them. */
     --color-unread-counter-sidebar-prominent: light-dark(
-        hsl(223deg 100% 50%),
-        hsl(223deg 100% 78%)
+        hsl(226deg 55% 50%),
+        hsl(226deg 68% 78%)
     );
     --color-unread-counter-sidebar-normal: light-dark(
-        hsl(223deg 100% 59%),
-        hsl(223deg 100% 72%)
+        hsl(226deg 55% 59%),
+        hsl(226deg 68% 72%)
     );
     --color-unread-counter-sidebar-quiet: light-dark(
         hsl(226deg 12% 52%),
@@ -1366,12 +1363,12 @@
        opaque row color, rather than layered with alpha, so the
        row's background-color transition still applies. */
     --color-background-recent-view-row-hover: light-dark(
-        color-mix(in srgb, hsl(223deg 100% 59%) 4%, hsl(0deg 0% 100%)),
-        color-mix(in srgb, hsl(223deg 100% 72%) 5%, hsl(230deg 12% 13.5%))
+        color-mix(in srgb, hsl(226deg 55% 59%) 4%, hsl(0deg 0% 100%)),
+        color-mix(in srgb, hsl(226deg 68% 72%) 5%, hsl(230deg 12% 13.5%))
     );
     --color-recent-view-unread-bar: light-dark(
-        hsl(223deg 100% 59%),
-        hsl(223deg 100% 72%)
+        hsl(226deg 55% 59%),
+        hsl(226deg 68% 72%)
     );
     --color-recent-view-link-unread: light-dark(
         hsl(0deg 0% 5%),
@@ -1394,8 +1391,8 @@
         hsl(0deg 0% 0%)
     );
     --color-recent-filters-chip-accent: light-dark(
-        hsl(223deg 100% 59%),
-        hsl(223deg 100% 72%)
+        hsl(226deg 55% 59%),
+        hsl(226deg 68% 72%)
     );
     --color-border-recent-filters-chip: light-dark(
         hsl(222deg 47% 11% / 13%),
@@ -1410,28 +1407,28 @@
         hsl(0deg 0% 100% / 4%)
     );
     --color-background-recent-filters-chip-hover: light-dark(
-        hsl(223deg 100% 59% / 5%),
-        hsl(223deg 100% 72% / 8%)
+        hsl(226deg 55% 59% / 5%),
+        hsl(226deg 68% 72% / 8%)
     );
     --color-background-recent-filters-chip-active: light-dark(
-        hsl(223deg 100% 59% / 8%),
-        hsl(223deg 100% 72% / 12%)
+        hsl(226deg 55% 59% / 8%),
+        hsl(226deg 68% 72% / 12%)
     );
     --color-background-recent-filters-chip-selected: light-dark(
-        hsl(223deg 100% 59% / 10%),
-        hsl(223deg 100% 72% / 10%)
+        hsl(226deg 55% 59% / 10%),
+        hsl(226deg 68% 72% / 10%)
     );
     --color-background-recent-filters-chip-selected-hover: light-dark(
-        hsl(223deg 100% 59% / 14%),
-        hsl(223deg 100% 72% / 15%)
+        hsl(226deg 55% 59% / 14%),
+        hsl(226deg 68% 72% / 15%)
     );
     --color-border-recent-filters-chip-selected: light-dark(
-        hsl(223deg 100% 59% / 50%),
-        hsl(223deg 100% 72% / 50%)
+        hsl(226deg 55% 59% / 50%),
+        hsl(226deg 68% 72% / 50%)
     );
     --color-text-recent-filters-chip-selected: light-dark(
-        hsl(223deg 75% 45%),
-        hsl(223deg 100% 80%)
+        hsl(226deg 55% 45%),
+        hsl(226deg 68% 80%)
     );
     --color-border-recent-filters-checkbox: light-dark(
         hsl(222deg 47% 11% / 35%),
@@ -1484,7 +1481,7 @@
         hsl(230deg 13% 16% / 86%)
     );
     --box-shadow-compose-send-button: 0 2px 8px
-        light-dark(hsl(223deg 90% 50% / 28%), hsl(223deg 90% 30% / 45%));
+        light-dark(hsl(226deg 55% 50% / 28%), hsl(226deg 55% 30% / 45%));
     --box-shadow-compose-box: 0 -6px 24px
         light-dark(hsl(230deg 50% 25% / 8%), hsl(0deg 0% 0% / 30%));
     --color-compose-message-content-background: light-dark(
@@ -1509,12 +1506,12 @@
     );
     --color-compose-send-button-icon-color: hsl(0deg 0% 100%);
     --color-compose-send-button-background: light-dark(
-        hsl(223deg 85% 55%),
-        hsl(223deg 80% 58%)
+        hsl(226deg 55% 55%),
+        hsl(226deg 55% 58%)
     );
     --color-compose-send-button-background-interactive: light-dark(
-        hsl(223deg 85% 49%),
-        hsl(223deg 85% 64%)
+        hsl(226deg 55% 49%),
+        hsl(226deg 60% 64%)
     );
     --color-compose-send-button-focus-border: hsl(232deg 20% 10%);
     --color-compose-send-button-focus-shadow: light-dark(
@@ -1628,20 +1625,20 @@
         hsl(3deg 80% 60%)
     );
     --color-narrow-to-compose-recipients-background: light-dark(
-        hsl(227deg 100% 70% / 25%),
-        hsl(227deg 80% 60% / 25%)
+        hsl(226deg 68% 70% / 25%),
+        hsl(226deg 60% 60% / 25%)
     );
     --color-narrow-to-compose-recipients-background-hover: light-dark(
-        hsl(227deg 100% 70% / 35%),
-        hsl(227deg 80% 60% / 35%)
+        hsl(226deg 68% 70% / 35%),
+        hsl(226deg 60% 60% / 35%)
     );
     --color-narrow-to-compose-recipients: light-dark(
-        hsl(227deg 76% 64%),
+        hsl(226deg 60% 64%),
         hsl(224deg 28% 81%)
     );
     --color-narrow-to-compose-recipients-hover: light-dark(
-        hsl(227deg 78% 59%),
-        hsl(221deg 100% 95%)
+        hsl(226deg 55% 59%),
+        hsl(226deg 68% 95%)
     );
     --color-composebox-button: light-dark(
         hsl(0deg 100% 0% / 55%),
@@ -1744,8 +1741,8 @@
         hsl(0deg 0% 95%)
     );
     --color-text-self-direct-mention: light-dark(
-        hsl(223deg 75% 47%),
-        hsl(223deg 100% 85%)
+        hsl(226deg 55% 47%),
+        hsl(226deg 68% 85%)
     );
     --color-text-self-group-mention: light-dark(
         hsl(183deg 52% 26% / 100%),
@@ -1794,7 +1791,7 @@
     );
     --color-text-sidebar-action-heading: light-dark(
         hsl(223deg 70% 48%),
-        hsl(223deg 90% 74%)
+        hsl(226deg 68% 74%)
     );
     --color-text-sidebar-action-heading-hover: light-dark(
         hsl(240deg 100% 15%),
@@ -2119,10 +2116,7 @@
     );
     --color-text-search-highlight: light-dark(currentcolor, hsl(0deg 0% 0%));
     --color-text-alert-word: light-dark(currentcolor, hsl(0deg 0% 0%));
-    --color-markdown-link: light-dark(
-        hsl(223deg 80% 48%),
-        hsl(223deg 100% 76%)
-    );
+    --color-markdown-link: light-dark(hsl(226deg 55% 48%), hsl(226deg 68% 76%));
     --color-markdown-link-decoration: color-mix(
         in oklch,
         var(--color-markdown-link) 30%,
@@ -2292,16 +2286,16 @@
         hsl(0deg 0% 100% / 14%)
     );
     --color-message-reaction-border-reacted: light-dark(
-        hsl(223deg 100% 59% / 55%),
-        hsl(223deg 100% 72% / 60%)
+        hsl(226deg 55% 59% / 55%),
+        hsl(226deg 68% 72% / 60%)
     );
     --color-message-reaction-background: light-dark(
         hsl(222deg 47% 11% / 2.5%),
         hsl(0deg 0% 100% / 4%)
     );
     --color-message-reaction-background-reacted: light-dark(
-        hsl(223deg 100% 59% / 10%),
-        hsl(223deg 100% 72% / 16%)
+        hsl(226deg 55% 59% / 10%),
+        hsl(226deg 68% 72% / 16%)
     );
     --color-message-reaction-background-hover: light-dark(
         hsl(210deg 30% 96%),
@@ -2313,8 +2307,8 @@
         hsl(0deg 0% 100% / 75%)
     );
     --color-message-reaction-text-reacted: light-dark(
-        hsl(223deg 75% 45%),
-        hsl(223deg 100% 85%)
+        hsl(226deg 55% 45%),
+        hsl(226deg 68% 85%)
     );
     --color-message-reaction-button-text: light-dark(
         hsl(210deg 20% 20% / 60%),
@@ -2398,16 +2392,16 @@
         hsl(180deg 13% 14%)
     );
     --color-background-text-direct-mention: light-dark(
-        hsl(223deg 100% 59% / 10%),
-        hsl(223deg 100% 72% / 16%)
+        hsl(226deg 55% 59% / 10%),
+        hsl(226deg 68% 72% / 16%)
     );
     --color-background-text-self-direct-mention: light-dark(
-        hsl(223deg 100% 59% / 20%),
-        hsl(223deg 100% 72% / 28%)
+        hsl(226deg 55% 59% / 20%),
+        hsl(226deg 68% 72% / 28%)
     );
     --color-background-text-hover-direct-mention: light-dark(
-        hsl(223deg 100% 59% / 24%),
-        hsl(223deg 100% 72% / 34%)
+        hsl(226deg 55% 59% / 24%),
+        hsl(226deg 68% 72% / 34%)
     );
     --color-background-text-group-mention: light-dark(
         hsl(183deg 60% 45% / 18%),
@@ -2836,38 +2830,38 @@
         color-mix(in oklch, hsl(0deg 0% 100%) 85%, transparent)
     );
     --color-background-info-solid-action-button: light-dark(
-        hsl(226deg 100% 62%),
-        hsl(228deg 75% 47%)
+        hsl(226deg 60% 62%),
+        hsl(226deg 55% 47%)
     );
-    --color-background-info-solid-action-button-hover: hsl(226deg 83% 55%);
-    --color-background-info-solid-action-button-active: hsl(228deg 75% 47%);
+    --color-background-info-solid-action-button-hover: hsl(226deg 55% 55%);
+    --color-background-info-solid-action-button-active: hsl(226deg 55% 47%);
     --color-text-info-subtle-action-button: light-dark(
         hsl(231deg 82% 36%),
-        hsl(222deg 98% 79%)
+        hsl(226deg 68% 79%)
     );
     --color-background-info-subtle-action-button: light-dark(
-        color-mix(in oklch, hsl(226deg 100% 62%) 12%, transparent),
-        color-mix(in oklch, hsl(222deg 98% 79%) 12%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 62%) 12%, transparent),
+        color-mix(in oklch, hsl(226deg 68% 79%) 12%, transparent)
     );
     --color-background-info-subtle-action-button-hover: light-dark(
-        color-mix(in oklch, hsl(226deg 100% 62%) 17%, transparent),
-        color-mix(in oklch, hsl(222deg 98% 79%) 17%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 62%) 17%, transparent),
+        color-mix(in oklch, hsl(226deg 68% 79%) 17%, transparent)
     );
     --color-background-info-subtle-action-button-active: light-dark(
-        color-mix(in oklch, hsl(226deg 100% 62%) 22%, transparent),
-        color-mix(in oklch, hsl(222deg 98% 79%) 12%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 62%) 22%, transparent),
+        color-mix(in oklch, hsl(226deg 68% 79%) 12%, transparent)
     );
     --color-text-info-text-action-button: light-dark(
         hsl(227deg 70% 46%),
-        hsl(222deg 97% 75%)
+        hsl(226deg 68% 75%)
     );
     --color-background-info-text-action-button-hover: light-dark(
         color-mix(in oklch, hsl(241deg 95% 25%) 5%, transparent),
-        color-mix(in oklch, hsl(224deg 98% 65%) 12%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 65%) 12%, transparent)
     );
     --color-background-info-text-action-button-active: light-dark(
         color-mix(in oklch, hsl(241deg 95% 25%) 9%, transparent),
-        color-mix(in oklch, hsl(224deg 98% 65%) 17%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 65%) 17%, transparent)
     );
     /* Action buttons -- Success Variant */
     --color-text-success-solid-action-button: light-dark(
@@ -3053,27 +3047,27 @@
     /* Icon buttons -- Info Variant */
     --color-text-info-icon-button: light-dark(
         color-mix(in oklch, hsl(227deg 70% 46%) 70%, transparent),
-        color-mix(in oklch, hsl(222deg 97% 75%) 70%, transparent)
+        color-mix(in oklch, hsl(226deg 68% 75%) 70%, transparent)
     );
     --color-text-info-icon-button-hover: light-dark(
         hsl(227deg 70% 46%),
-        hsl(222deg 97% 75%)
+        hsl(226deg 68% 75%)
     );
     --color-text-info-icon-button-active: light-dark(
         color-mix(in oklch, hsl(227deg 70% 46%) 70%, transparent),
-        color-mix(in oklch, hsl(222deg 97% 75%) 70%, transparent)
+        color-mix(in oklch, hsl(226deg 68% 75%) 70%, transparent)
     );
     --color-text-info-icon-button-square-active: light-dark(
         hsl(227deg 70% 46%),
-        hsl(222deg 97% 75%)
+        hsl(226deg 68% 75%)
     );
     --color-background-info-icon-button-square-hover: light-dark(
         color-mix(in oklch, hsl(241deg 95% 25%) 5%, transparent),
-        color-mix(in oklch, hsl(224deg 98% 65%) 12%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 65%) 12%, transparent)
     );
     --color-background-info-icon-button-square-active: light-dark(
         color-mix(in oklch, hsl(241deg 95% 25%) 9%, transparent),
-        color-mix(in oklch, hsl(224deg 98% 65%) 17%, transparent)
+        color-mix(in oklch, hsl(226deg 60% 65%) 17%, transparent)
     );
     /* Icon buttons -- Success Variant */
     --color-text-success-icon-button: light-dark(
@@ -3186,7 +3180,7 @@
     /* Banners - Info Variant */
     --color-text-info-banner: light-dark(
         hsl(241deg 95% 25%),
-        hsl(221deg 93% 89%)
+        hsl(226deg 68% 89%)
     );
     --color-border-info-banner: light-dark(
         color-mix(in oklch, hsl(204deg 49% 29%) 40%, transparent),
@@ -3279,13 +3273,13 @@
         hsl(228deg 40% 90% / 30%)
     );
     --color-outline-input-focus: light-dark(
-        hsl(223deg 100% 55% / 75%),
-        hsl(223deg 100% 72% / 75%)
+        hsl(226deg 55% 55% / 75%),
+        hsl(226deg 68% 72% / 75%)
     );
     /* Spread out as a soft focus ring around the input. */
     --color-box-shadow-input-focus: light-dark(
-        hsl(223deg 100% 59% / 18%),
-        hsl(223deg 100% 72% / 22%)
+        hsl(226deg 55% 59% / 18%),
+        hsl(226deg 68% 72% / 22%)
     );
     /* A compose field the user must fill in before sending. */
     --color-compose-missing-field-border: light-dark(
