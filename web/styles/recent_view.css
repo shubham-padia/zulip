@@ -199,13 +199,6 @@
         font-size: var(--base-font-size-px);
     }
 
-    .fa-check-square-o,
-    .fa-square-o {
-        width: 0.7142em; /* Legacy 10px size at 14px/1em. */
-        padding-right: 0.3571em; /* Legacy 5px size at 14px/1em. */
-        padding-left: 0.1428em; /* Legacy 2px size at 14px/1em. */
-    }
-
     .table_fix_head {
         padding: 0 !important;
         border: var(--recent-view-header-border-width) solid
@@ -282,9 +275,9 @@
 
     .button-recent-filters {
         color: var(--color-text-default);
-        background-color: var(--color-background-zulip-button);
-        border: 1px solid var(--color-border-zulip-button);
-        border-radius: 40px;
+        background-color: var(--color-background-recent-filters-chip);
+        border: 1px solid var(--color-border-recent-filters-chip);
+        border-radius: 99px;
         /* Matching to the height of the filter search box. */
         height: var(--recent-topics-filters-height);
         /* Legacy 12px at 14px/1em. */
@@ -297,11 +290,50 @@
         font-size: inherit;
 
         &:hover {
-            background-color: var(--color-background-zulip-button-hover);
+            background-color: var(--color-background-recent-filters-chip-hover);
+            border-color: var(--color-border-recent-filters-chip-hover);
         }
 
         &:active {
-            background-color: var(--color-background-zulip-button-active);
+            background-color: var(
+                --color-background-recent-filters-chip-active
+            );
+        }
+
+        /* Draw the check box ourselves, in place of the Font
+           Awesome glyph, so the checked state can be a filled
+           rounded square. */
+        .fa-square-o,
+        .fa-check-square-o {
+            display: inline-grid;
+            place-items: center;
+            box-sizing: border-box;
+            width: 0.8571em; /* 12px at 14px/1em */
+            height: 0.8571em;
+            margin-right: 0.4286em; /* 6px at 14px/1em */
+            border: 1px solid var(--color-border-recent-filters-checkbox);
+            border-radius: 4px;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        .fa-check-square-o {
+            background-color: var(--color-recent-filters-chip-accent);
+            border-color: var(--color-recent-filters-chip-accent);
+
+            &::before {
+                content: "";
+                box-sizing: border-box;
+                width: 0.2857em; /* 4px at 14px/1em */
+                height: 0.5em; /* 7px at 14px/1em */
+                border: solid var(--color-recent-filters-checkbox-check);
+                border-width: 0 1.5px 1.5px 0;
+                /* Rotation pulls the check's visual center down;
+                   lift it back by half a pixel. */
+                transform: translateY(-0.5px) rotate(45deg);
+            }
         }
 
         &:focus-visible {
@@ -327,19 +359,16 @@
     }
 
     .button-recent-selected {
-        color: var(--color-text-brand-subtle-action-button);
-        background-color: var(--color-background-brand-subtle-action-button);
+        color: var(--color-text-recent-filters-chip-selected);
+        background-color: var(--color-background-recent-filters-chip-selected);
+        border-color: var(--color-border-recent-filters-chip-selected);
 
-        &:hover {
-            background-color: var(
-                --color-background-brand-subtle-action-button-hover
-            );
-        }
-
+        &:hover,
         &:active {
             background-color: var(
-                --color-background-brand-subtle-action-button-active
+                --color-background-recent-filters-chip-selected-hover
             );
+            border-color: var(--color-border-recent-filters-chip-selected);
         }
     }
 
@@ -541,37 +570,24 @@
             font-weight: 500;
         }
 
+        .recent-view-conversation-link {
+            font-weight: 600;
+        }
+
         .recent_topic_name {
             position: relative;
 
             &::before {
                 content: "";
                 position: absolute;
-                top: 0;
-                left: 0;
-                width: 2px;
-                height: 100%;
-                background: linear-gradient(
-                    90deg,
-                    var(--color-unread-marker) 30%,
-                    hsl(217deg 64% 59% / 0%)
-                );
-                border-radius: 2px 0 0 2px;
+                top: 0.5em; /* 8px at 16px/1em */
+                bottom: 0.5em;
+                left: 3px;
+                width: 3px;
+                background-color: var(--color-recent-view-unread-bar);
+                border-radius: 99px;
             }
         }
-    }
-
-    /* When consecutive rows are both unread, make the blue
-       marker bar continuous with no gap between them. */
-    .unread_topic + .unread_topic .recent_topic_name::before {
-        border-top-left-radius: 0;
-    }
-
-    /* Also remove the bottom radius on the preceding unread
-       row when followed by another unread row. We use
-       :has() to look ahead at the next sibling. */
-    .unread_topic:has(+ .unread_topic) .recent_topic_name::before {
-        border-bottom-left-radius: 0;
     }
 
     /* Hide the unread marker bar when the "Unread" filter is active,
@@ -994,20 +1010,21 @@
        zoom levels. 2px because 1px can round to 0
        device pixels at certain zoom levels (e.g., 80%). */
     margin-left: 2px;
-    /* 1.5px 6px at 16px/1em */
-    padding: 0 0.375em;
+    /* 12px at 16px/1em, as on the filter chips beside it. */
+    padding: 0 0.75em;
     /* Matching to the height of the filter search box. */
     height: var(--recent-topics-filters-height);
-    /* Matching to the input styles otherwise defined on
-       .input-element in inputs.css */
-    color: var(--color-text-input);
-    background: var(--color-background-input);
+    /* Matching the filter chips beside it. */
+    color: var(--color-text-default);
+    background: var(--color-background-recent-filters-chip);
     border: none;
-    outline: 1px solid var(--color-outline-input);
+    border-radius: 99px;
+    outline: 1px solid var(--color-border-recent-filters-chip);
     outline-offset: -1px;
 
     &:hover {
-        outline-color: var(--color-outline-input-hover);
+        background-color: var(--color-background-recent-filters-chip-hover);
+        outline-color: var(--color-border-recent-filters-chip-hover);
     }
 
     &:focus {

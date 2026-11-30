@@ -1354,8 +1354,16 @@
         --color-border-inbox-folder-component
     );
     --color-background-recent-view-row: var(--color-background-inbox-row);
-    --color-background-recent-view-row-hover: var(
-        --color-background-inbox-row-hover
+    /* A faint accent tint over the row background. Mixed with the
+       opaque row color, rather than layered with alpha, so the
+       row's background-color transition still applies. */
+    --color-background-recent-view-row-hover: light-dark(
+        color-mix(in srgb, hsl(223deg 100% 59%) 4%, hsl(0deg 0% 100%)),
+        color-mix(in srgb, hsl(223deg 100% 72%) 5%, hsl(230deg 12% 13.5%))
+    );
+    --color-recent-view-unread-bar: light-dark(
+        hsl(223deg 100% 59%),
+        hsl(223deg 100% 72%)
     );
     --color-recent-view-link-unread: light-dark(
         hsl(0deg 0% 5%),
@@ -1377,6 +1385,51 @@
         hsl(0deg 0% 80%),
         hsl(0deg 0% 0%)
     );
+    --color-recent-filters-chip-accent: light-dark(
+        hsl(223deg 100% 59%),
+        hsl(223deg 100% 72%)
+    );
+    --color-border-recent-filters-chip: light-dark(
+        hsl(222deg 47% 11% / 13%),
+        hsl(0deg 0% 100% / 14%)
+    );
+    --color-border-recent-filters-chip-hover: light-dark(
+        hsl(222deg 47% 11% / 24%),
+        hsl(0deg 0% 100% / 24%)
+    );
+    --color-background-recent-filters-chip: light-dark(
+        hsl(0deg 0% 100% / 85%),
+        hsl(0deg 0% 100% / 4%)
+    );
+    --color-background-recent-filters-chip-hover: light-dark(
+        hsl(223deg 100% 59% / 5%),
+        hsl(223deg 100% 72% / 8%)
+    );
+    --color-background-recent-filters-chip-active: light-dark(
+        hsl(223deg 100% 59% / 8%),
+        hsl(223deg 100% 72% / 12%)
+    );
+    --color-background-recent-filters-chip-selected: light-dark(
+        hsl(223deg 100% 59% / 10%),
+        hsl(223deg 100% 72% / 10%)
+    );
+    --color-background-recent-filters-chip-selected-hover: light-dark(
+        hsl(223deg 100% 59% / 14%),
+        hsl(223deg 100% 72% / 15%)
+    );
+    --color-border-recent-filters-chip-selected: light-dark(
+        hsl(223deg 100% 59% / 50%),
+        hsl(223deg 100% 72% / 50%)
+    );
+    --color-text-recent-filters-chip-selected: light-dark(
+        hsl(223deg 75% 45%),
+        hsl(223deg 100% 80%)
+    );
+    --color-border-recent-filters-checkbox: light-dark(
+        hsl(222deg 47% 11% / 35%),
+        hsl(0deg 0% 100% / 35%)
+    );
+    --color-recent-filters-checkbox-check: hsl(0deg 0% 100%);
     --color-recent-view-participant-overflow-text: light-dark(
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
