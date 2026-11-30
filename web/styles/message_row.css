@@ -80,9 +80,9 @@
     overflow-wrap: break-word;
     border: none;
     /* The left padding value accounts for a 2px
-      unread marker, ensuring a uniform 5px of
+      unread marker, ensuring a uniform 8px of
       padding on either side of the message box. */
-    padding: 0 5px 0 3px;
+    padding: 0 8px 0 6px;
 
     &:hover .message_controls {
         > .message_control_button {
@@ -121,7 +121,7 @@
     display: grid;
     align-content: baseline;
     padding-left: 10px;
-    border-radius: 8px;
+    border-radius: 10px;
     transition: background-color 150ms ease-out;
     /* Prevent the message column from overflowing the 1fr
        space allotted by specifying `minmax(0,1fr)`, which
@@ -822,6 +822,24 @@
     opacity: 0.8;
     color: var(--color-text-default);
     letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 150ms ease-out;
+
+    /* Later messages in a run from the same sender show
+       their time only on hover, focus or selection. */
+    .message_row:not(.messagebox-includes-sender) & {
+        opacity: 0;
+    }
+
+    .message_row:not(.messagebox-includes-sender):is(
+            .selected_message,
+            :hover,
+            :focus-within
+        )
+        & {
+        opacity: 0.8;
+    }
+
     /* Disable blue link styling for the message timestamp link. */
     &:hover {
         text-decoration: none;

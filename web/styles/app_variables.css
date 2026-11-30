@@ -857,8 +857,12 @@
         hsl(228deg 60% 85% / 4%)
     );
     --color-selected-message-outline: light-dark(
-        hsl(223deg 100% 59% / 55%),
-        hsl(223deg 100% 72% / 60%)
+        hsl(223deg 100% 59% / 22%),
+        hsl(223deg 100% 72% / 30%)
+    );
+    --color-background-selected-message: light-dark(
+        hsl(223deg 100% 59% / 3.5%),
+        hsl(223deg 100% 72% / 5%)
     );
     --color-selected-gif-in-grid-picker: light-dark(
         hsl(217deg 75% 59%),
