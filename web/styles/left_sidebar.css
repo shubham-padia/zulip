@@ -864,6 +864,9 @@
     /* Ensure a border radius on any interactive
        state that might show a highlight. */
     border-radius: 4px;
+    transition:
+        background-color 150ms ease-out,
+        box-shadow 150ms ease-out;
 
     /* Always show the box-shadow outline on hover and
        an open left-sidebar menu (vdots) */
