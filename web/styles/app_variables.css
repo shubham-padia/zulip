@@ -847,6 +847,10 @@
         hsl(0deg 0% 100%),
         hsl(230deg 12% 13.5%)
     );
+    --color-background-message-hover: light-dark(
+        hsl(228deg 60% 50% / 4%),
+        hsl(228deg 60% 85% / 4%)
+    );
     --color-selected-message-outline: light-dark(
         hsl(223deg 100% 59% / 55%),
         hsl(223deg 100% 72% / 60%)

@@ -94,6 +94,12 @@
     &:hover .reveal-hidden-message {
         opacity: 1;
     }
+
+    @media (hover: hover) {
+        &:hover .messagebox-content {
+            background-color: var(--color-background-message-hover);
+        }
+    }
 }
 
 .reveal-hidden-message {
@@ -115,6 +121,8 @@
     display: grid;
     align-content: baseline;
     padding-left: 10px;
+    border-radius: 8px;
+    transition: background-color 150ms ease-out;
     /* Prevent the message column from overflowing the 1fr
        space allotted by specifying `minmax(0,1fr)`, which
        sets 0 as the minimum size, not the grid default of

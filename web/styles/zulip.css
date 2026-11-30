@@ -902,7 +902,6 @@ strong {
            any vertical padding changes, we can have the outline surrounding
            the message without overflowing the boundary of the message in any case. */
         outline: 1px solid var(--color-selected-message-outline);
-        border-radius: 5px;
         outline-offset: -1px;
     }
 }
