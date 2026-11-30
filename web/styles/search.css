@@ -270,6 +270,11 @@
 
         .pill {
             height: var(--length-user-pill-height);
+            /* User pills sit inside the operator's pill, which
+               carries the raised surface for both. */
+            --box-shadow-input-pill: none;
+            --box-shadow-input-pill-focus: none;
+            --backdrop-filter-input-pill: none;
         }
 
         .pill-image {
@@ -482,6 +487,7 @@
             &:focus {
                 background-color: var(--color-background-input-pill-search);
                 outline-color: var(--color-border-input-pill);
+                box-shadow: var(--box-shadow-input-pill);
             }
 
             .exit {

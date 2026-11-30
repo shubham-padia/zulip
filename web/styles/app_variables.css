@@ -2616,6 +2616,7 @@
         hsl(225deg 12% 62%)
     );
     --color-input-pill-close: var(--color-text-input-pill-operator);
+    --color-background-input-pill-exit: transparent;
     --color-background-input-pill-exit-hover: light-dark(
         hsl(228deg 25% 25% / 10%),
         hsl(228deg 30% 92% / 12%)
@@ -2640,6 +2641,9 @@
         hsl(0deg 0% 100%),
         hsl(228deg 14% 15%)
     );
+    --box-shadow-input-pill: none;
+    --box-shadow-input-pill-focus: none;
+    --backdrop-filter-input-pill: none;
     --color-background-pill-container: light-dark(
         hsl(0deg 0% 100%),
         hsl(0deg 0% 0% / 20%)
@@ -3649,6 +3653,72 @@
         hsl(229deg 9% 36% / 7%),
         hsl(229deg 10% 50% / 30%)
     );
+}
+
+/* Glass pills: a translucent raised chip, lit along its top edge,
+   with a hairline and a soft shadow. The close button rests as a
+   faint round button. A focused pill takes a soft accent tint and
+   an accent ring. */
+:root.rs-pills-glass {
+    --color-background-input-pill: light-dark(
+        hsl(0deg 0% 100% / 72%),
+        hsl(228deg 30% 92% / 9%)
+    );
+    --color-background-input-pill-hover: light-dark(
+        hsl(228deg 40% 97% / 92%),
+        hsl(228deg 30% 92% / 14%)
+    );
+    --color-background-input-pill-focus: light-dark(
+        hsl(226deg 55% 52% / 12%),
+        hsl(226deg 70% 74% / 18%)
+    );
+    /* On the tinted row, the chip turns more opaque, so it still
+       reads as raised above the row. */
+    --color-background-input-pill-search-highlighted: light-dark(
+        hsl(0deg 0% 100% / 90%),
+        hsl(228deg 30% 92% / 14%)
+    );
+    --color-border-input-pill: light-dark(
+        hsl(228deg 25% 25% / 14%),
+        hsl(228deg 30% 92% / 12%)
+    );
+    --color-focus-outline-input-pill: light-dark(
+        hsl(226deg 55% 52% / 70%),
+        hsl(226deg 70% 74% / 65%)
+    );
+    /* User pills inside a raised search pill are flat neutral
+       tokens. */
+    --color-background-user-pill: light-dark(
+        hsl(228deg 24% 94%),
+        hsl(228deg 30% 92% / 8%)
+    );
+    --color-background-input-pill-exit: light-dark(
+        hsl(228deg 25% 25% / 6%),
+        hsl(228deg 30% 92% / 8%)
+    );
+    --color-background-input-pill-exit-hover: light-dark(
+        hsl(228deg 25% 25% / 14%),
+        hsl(228deg 30% 92% / 18%)
+    );
+    --color-highlight-input-pill: light-dark(
+        hsl(0deg 0% 100% / 60%),
+        hsl(0deg 0% 100% / 8%)
+    );
+    --color-shadow-input-pill: light-dark(
+        hsl(228deg 30% 20% / 10%),
+        hsl(0deg 0% 0% / 35%)
+    );
+    --color-ring-input-pill-focus: light-dark(
+        hsl(226deg 55% 52% / 18%),
+        hsl(226deg 70% 74% / 22%)
+    );
+    --box-shadow-input-pill:
+        inset 0 1px 0 var(--color-highlight-input-pill),
+        0 1px 2px var(--color-shadow-input-pill);
+    --box-shadow-input-pill-focus:
+        inset 0 1px 0 var(--color-highlight-input-pill),
+        0 0 0 2px var(--color-ring-input-pill-focus);
+    --backdrop-filter-input-pill: blur(8px);
 }
 
 %dark-theme {

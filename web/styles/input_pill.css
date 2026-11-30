@@ -38,6 +38,8 @@
            without changing the pill's size. */
         outline: 1px solid var(--color-border-input-pill);
         outline-offset: -1px;
+        box-shadow: var(--box-shadow-input-pill);
+        backdrop-filter: var(--backdrop-filter-input-pill);
         cursor: pointer;
 
         /* Not focus-visible, because we want to support mouse+backpace to
@@ -45,6 +47,7 @@
         &:focus {
             background-color: var(--color-background-input-pill-focus);
             outline-color: var(--color-focus-outline-input-pill);
+            box-shadow: var(--box-shadow-input-pill-focus);
         }
 
         /* Ensure a hover state on pills that can be clicked
@@ -131,6 +134,7 @@
             justify-content: center;
             margin-right: var(--length-input-pill-exit-margin);
             border-radius: 50%;
+            background-color: var(--color-background-input-pill-exit);
 
             &:hover {
                 background: var(--color-background-input-pill-exit-hover);
@@ -330,6 +334,9 @@
         /* We offset the outline so that pills do not grow in size
            when presented with an outline. */
         outline-offset: -1px;
+        /* Settings tables can list hundreds of these pills, all on
+           opaque surfaces, so skip the cost of a backdrop blur. */
+        backdrop-filter: none;
 
         /* Display `(you)` with the same 5px padding to the right
            as ordinary .pill-value text. */
