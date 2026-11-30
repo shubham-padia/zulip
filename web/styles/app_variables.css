@@ -1836,8 +1836,8 @@
     /* Formatting buttons rest in a secondary ink, and take the
        full text color on a neutral background on hover. */
     --color-compose-control-button: light-dark(
-        hsl(220deg 9% 46%),
-        hsl(220deg 9% 66%)
+        hsl(222deg 12% 41%),
+        hsl(225deg 12% 68%)
     );
     --color-compose-control-button-hover: var(--color-text-default);
     --color-compose-control-button-background-hover: light-dark(
