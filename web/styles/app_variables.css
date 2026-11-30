@@ -1033,8 +1033,8 @@
         0 4px 9px -10px hsl(0deg 0% 0% / 45%),
         0 12px 12px -13px hsl(0deg 0% 0% / 30%);
     --color-sidebar-action: light-dark(
-        hsl(240deg 30% 40%),
-        hsl(240deg 35% 68%)
+        hsl(222deg 24% 32%),
+        hsl(224deg 22% 76%)
     );
     --color-sidebar-action-hover: light-dark(
         hsl(240deg 100% 15%),
@@ -1239,7 +1239,7 @@
         hsl(228deg 25% 25% / 9%),
         hsl(228deg 30% 92% / 8%)
     );
-    --color-search-icons: light-dark(hsl(222deg 12% 46%), hsl(225deg 12% 62%));
+    --color-search-icons: light-dark(hsl(222deg 14% 38%), hsl(225deg 14% 70%));
     --color-background-image-loader: light-dark(
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 10%)
@@ -1948,7 +1948,10 @@
         hsl(222deg 47% 11% / 62%),
         hsl(0deg 0% 100% / 60%)
     );
-    --color-text-search-placeholder: var(--color-search-icons);
+    --color-text-search-placeholder: light-dark(
+        hsl(222deg 12% 46%),
+        hsl(225deg 12% 62%)
+    );
     --color-text-popover-menu: light-dark(
         hsl(222deg 47% 11%),
         hsl(225deg 18% 88%)
@@ -2376,18 +2379,18 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    /* The gray on the filter icons is the same as
-       what's set on ul.filters, but with 70% opacity. */
+    /* Icons are a step lighter than the text ink, and keep well
+       over 3:1 contrast on every canvas option. */
     --color-left-sidebar-navigation-icon: light-dark(
-        hsl(240deg 30% 40%),
-        hsl(240deg 35% 68%)
+        hsl(222deg 30% 26%),
+        hsl(224deg 24% 80%)
     );
     --color-left-sidebar-dm-partners-icon: light-dark(
-        hsl(240deg 30% 60%),
-        hsl(240deg 35% 58%)
+        hsl(226deg 20% 44%),
+        hsl(226deg 20% 62%)
     );
     --color-vdots-hint: light-dark(hsl(240deg 30% 80%), hsl(240deg 35% 38%));
-    --color-vdots-visible: light-dark(hsl(240deg 30% 40%), hsl(240deg 35% 68%));
+    --color-vdots-visible: light-dark(hsl(222deg 24% 32%), hsl(224deg 22% 76%));
     --color-vdots-hover: light-dark(hsl(240deg 100% 15%), hsl(240deg 100% 90%));
     --color-tab-picker-icon: light-dark(hsl(200deg 100% 40%), hsl(0deg 0% 80%));
     --color-user-circle-active: light-dark(#43a35e, #4cdc75);
@@ -2732,7 +2735,7 @@
         0 12.177px 21.4737px 0 hsl(0deg 0% 0% / 11%),
         0 18.7257px 35.4802px 0 hsl(0deg 0% 0% / 15%),
         0 41px 80px 0 hsl(0deg 0% 0% / 20%);
-    --color-navbar-icon: light-dark(hsl(240deg 20% 50%), hsl(240deg 35% 60%));
+    --color-navbar-icon: light-dark(hsl(222deg 30% 26%), hsl(224deg 24% 80%));
     --color-navbar-spectator-low-attention-brand-button-text: light-dark(
         hsl(240deg 40% 50%),
         hsl(240deg 55% 72% / 100%)
