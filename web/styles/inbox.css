@@ -1038,3 +1038,98 @@
 #inbox-animation-extra-content-blocker {
     background: var(--color-background-inbox);
 }
+
+/* Channel header designs matching the recipient header options in
+   the message feed; see message_header.css. */
+:root:is(.rs-header-gradient, .rs-header-tint, .rs-header-band)
+    #inbox-pane
+    #inbox-list
+    .inbox-header:not(.inbox-folder) {
+    --color-recipient-bar-accent: var(
+        --color-recipient-bar-swatch,
+        var(--color-recipient-bar-neutral-swatch)
+    );
+    --color-recipient-bar-name: color-mix(
+        in oklab,
+        var(--color-recipient-bar-accent) 60%,
+        var(--color-recipient-bar-name-mix)
+    );
+
+    .stream-privacy {
+        background-color: transparent;
+    }
+}
+
+:root.rs-header-gradient
+    #inbox-pane
+    #inbox-list
+    .inbox-header:not(.inbox-folder) {
+    background-image: linear-gradient(
+        to right,
+        light-dark(
+            color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 36%,
+                var(--color-background-message-header)
+            ),
+            color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 38%,
+                var(--color-background-message-header)
+            )
+        ),
+        color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 8%,
+                var(--color-background-message-header)
+            )
+            90%
+    );
+    box-shadow:
+        inset 0 1px 0 var(--color-recipient-bar-highlight),
+        inset 0 -1px 0
+            color-mix(
+                in oklab,
+                var(--color-recipient-bar-accent) 20%,
+                var(--color-message-header-contents-border-bottom)
+            );
+
+    .inbox-header-name-text {
+        color: var(--color-recipient-bar-name);
+    }
+}
+
+:root.rs-header-tint #inbox-pane #inbox-list .inbox-header:not(.inbox-folder) {
+    background-color: light-dark(
+        color-mix(
+            in oklab,
+            var(--color-recipient-bar-accent) 22%,
+            var(--color-background-message-header)
+        ),
+        color-mix(
+            in oklab,
+            var(--color-recipient-bar-accent) 26%,
+            var(--color-background-message-header)
+        )
+    );
+    box-shadow: inset 0 -1px 0
+        color-mix(in oklab, var(--color-recipient-bar-accent) 25%, transparent);
+
+    .inbox-header-name-text {
+        color: var(--color-recipient-bar-name);
+    }
+}
+
+:root.rs-header-band #inbox-pane #inbox-list .inbox-header:not(.inbox-folder) {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 3px;
+        inset-block: 0.625em; /* 10px at 16px em */
+        width: 3px;
+        border-radius: 9999px;
+        background-color: var(--color-recipient-bar-accent);
+    }
+}
