@@ -1035,7 +1035,10 @@
         hsl(240deg 100% 50% / 7%),
         hsl(240deg 100% 75% / 20%)
     );
-    --color-unread-marker: hsl(226deg 60% 62%);
+    --color-unread-marker: light-dark(
+        hsl(226deg 55% 52% / 55%),
+        hsl(226deg 70% 74% / 55%)
+    );
     --color-masked-unread-marker: light-dark(
         hsl(0deg 0% 80%),
         hsl(0deg 0% 30%)
