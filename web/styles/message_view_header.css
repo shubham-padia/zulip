@@ -50,7 +50,7 @@
         }
 
         .navbar-icon {
-            margin: 0 6px 0 5px;
+            margin: 0 8px 0 5px;
             /* Align all icons to center. */
             align-self: center;
         }
@@ -58,6 +58,7 @@
 
     .message-header-navbar-title {
         font-weight: 600;
+        letter-spacing: -0.01em;
         /* 16px at 14px em */
         font-size: 1.1429em;
         /* Allow long navbar titles (e.g., stream names) to collapse. */
@@ -79,7 +80,7 @@
            line height for the description. */
         line-height: normal;
         background: none;
-        color: inherit;
+        color: var(--color-text-message-view-header-description);
         font-weight: 400;
         /* Padding to the left separates the description from the
            view label or channel name; padding to the right keeps
@@ -101,6 +102,18 @@
         default that would otherwise run titles under the search box. */
         flex: 1 1 0;
         margin: 0;
+
+        /* A short hairline separates the title from a description;
+           the template leaves an absent description truly empty. */
+        &:not(:empty, .view-description-extended)::before {
+            content: "";
+            display: inline-block;
+            width: 1px;
+            height: 1em;
+            margin-right: 0.7143em; /* 10px at 14px em */
+            vertical-align: -0.15em;
+            background-color: var(--color-message-view-header-divider);
+        }
 
         .help_link_widget,
         .zulip-icon {
@@ -126,8 +139,11 @@
         hyphens: auto;
         overflow: hidden;
         white-space: normal;
-        background-color: var(--color-background-navbar);
-        border-radius: 5px;
+        background-color: var(--color-background-popover-menu);
+        border-radius: 10px;
+        box-shadow:
+            0 0 0 1px var(--color-border-popover-menu),
+            var(--box-shadow-popover-menu);
         animation: expand-extended-description 100ms ease-in both;
 
         &.leaving-extended-view-description {

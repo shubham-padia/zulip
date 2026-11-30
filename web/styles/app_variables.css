@@ -1901,6 +1901,14 @@
         hsl(222deg 47% 11%),
         hsl(0deg 0% 100% / 88%)
     );
+    --color-text-message-view-header-description: light-dark(
+        hsl(222deg 14% 40%),
+        hsl(222deg 12% 70%)
+    );
+    --color-message-view-header-divider: light-dark(
+        hsl(228deg 20% 30% / 22%),
+        hsl(0deg 0% 100% / 18%)
+    );
     --color-text-message-header: light-dark(
         hsl(222deg 47% 11%),
         hsl(0deg 0% 100% / 88%)

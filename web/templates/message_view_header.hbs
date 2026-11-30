@@ -13,15 +13,15 @@
     </div>
 </template>
 <span class="narrow_description rendered_markdown single-line-rendered-markdown">
-    {{#if rendered_narrow_description}}
+    {{~#if rendered_narrow_description~}}
     {{rendered_markdown rendered_narrow_description}}
-    {{else}}
-    {{#if is_admin}}
+    {{~else~}}
+    {{~#if is_admin~}}
     <a href="{{stream_settings_link}}">
         {{t "Add a description"}}
     </a>
-    {{/if}}
-    {{/if}}
+    {{~/if~}}
+    {{~/if~}}
 </span>
 {{else}}
 <span class="navbar_title">
