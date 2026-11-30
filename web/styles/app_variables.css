@@ -1217,13 +1217,19 @@
         hsl(226deg 55% 52% / 12%),
         hsl(226deg 70% 74% / 16%)
     );
+    /* Menu rows highlight on a neutral step; the accent is kept
+       for focus and the current selection. */
     --color-background-hover-popover-menu: light-dark(
-        hsl(226deg 55% 50% / 7%),
-        hsl(226deg 68% 85% / 8%)
+        hsl(228deg 20% 25% / 7%),
+        hsl(228deg 30% 92% / 8%)
     );
     --color-background-active-popover-menu: light-dark(
-        hsl(226deg 55% 50% / 11%),
-        hsl(226deg 68% 85% / 12%)
+        hsl(228deg 20% 25% / 11%),
+        hsl(228deg 30% 92% / 12%)
+    );
+    --color-icon-popover-menu: light-dark(
+        hsl(222deg 12% 46%),
+        hsl(225deg 12% 64%)
     );
     --color-border-popover-menu: light-dark(
         hsl(228deg 40% 20% / 14%),
@@ -1862,8 +1868,8 @@
     );
     --color-text-search-placeholder: var(--color-search-icons);
     --color-text-popover-menu: light-dark(
-        hsl(0deg 0% 15%),
-        hsl(0deg 0% 100% / 80%)
+        hsl(222deg 47% 11%),
+        hsl(225deg 18% 88%)
     );
     --color-text-enter-sends-choices: light-dark(
         hsl(0deg 0% 15%),
