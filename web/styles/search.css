@@ -458,6 +458,9 @@
         .pill {
             align-items: baseline;
             margin: 0;
+            /* Suggestions show pills as tokens; only pills in the
+               search input are fully round. */
+            border-radius: 6px;
 
             /* We remove the close button's column space from the grid template
                for search suggestions, since there's no exit button.
