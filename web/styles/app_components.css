@@ -460,6 +460,49 @@ input.settings_text_input {
     font-weight: 475;
 }
 
+/* In the sidebars (and the views popover that extends the left
+   sidebar), unread counts are plain numbers in a tidy column, with
+   no fill. The attention levels differ in color and weight. */
+:where(#left-sidebar, #right-sidebar, .condensed-views-popover-menu)
+    .unread_count {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--color-unread-counter-sidebar-prominent);
+    font-weight: 700;
+
+    &.normal-count {
+        color: var(--color-unread-counter-sidebar-normal);
+        font-weight: 620;
+    }
+
+    &.quiet-count {
+        color: var(--color-unread-counter-sidebar-quiet);
+        font-weight: 500;
+    }
+}
+
+/* A live change to a sidebar unread count pops the number. The
+   collapsed Views dot is positioned with a transform, which the
+   keyframes keep in place via its offset variable. */
+.unread_count.unread-count-pop {
+    animation: unread-count-pop 500ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes unread-count-pop {
+    0%,
+    100% {
+        transform: translateX(var(--unread-dot-x-offset, 0)) scale(1);
+    }
+
+    40% {
+        transform: translateX(var(--unread-dot-x-offset, 0)) scale(1.4);
+    }
+}
+
 .unread_mention_info:not(:empty) {
     margin-right: 5px;
     margin-left: 2px;

@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 
-const {zrequire} = require("./lib/namespace.cjs");
+const {set_global, zrequire} = require("./lib/namespace.cjs");
 const {run_test} = require("./lib/test.cjs");
 const blueslip = require("./lib/zblueslip.cjs");
 const {$} = require("./lib/zjquery.cjs");
@@ -125,4 +125,90 @@ run_test("replace_emoji_name_with_emoji_unicode", () => {
     $emoji.text(":man_cook:");
     blueslip.expect("error", "Invalid unicode codepoint for emoji");
     assert.equal(ui_util.convert_emoji_element_to_unicode($emoji), ":man_cook:");
+});
+
+function capture_pop_timeouts() {
+    const timeouts = [];
+    set_global("setTimeout", (f, delay) => {
+        assert.equal(delay, 500);
+        timeouts.push(f);
+    });
+    return {
+        // Ends any running pops, and reports whether there were any.
+        finish_pops() {
+            const had_pops = timeouts.length > 0;
+            for (const f of timeouts.splice(0)) {
+                f();
+            }
+            return had_pops;
+        },
+    };
+}
+
+run_test("update_unread_count_in_dom pops live changes", () => {
+    const {finish_pops} = capture_pop_timeouts();
+    const $row = $.create("sidebar-row");
+    const $count = $.create("sidebar-row-count");
+    $row.set_find_results(".unread_count", $count);
+
+    // Setting the count on a freshly rendered element is not a
+    // live change.
+    ui_util.update_unread_count_in_dom($row, 3);
+    assert.equal($count.text(), "3");
+    assert.ok(!$count.hasClass("unread-count-pop"));
+    assert.ok(!finish_pops());
+
+    ui_util.update_unread_count_in_dom($row, 3);
+    assert.ok(!finish_pops());
+
+    ui_util.update_unread_count_in_dom($row, 4);
+    assert.ok($count.hasClass("unread-count-pop"));
+    assert.ok(finish_pops());
+    assert.ok(!$count.hasClass("unread-count-pop"));
+
+    // Going to zero hides the count, with nothing to pop.
+    ui_util.update_unread_count_in_dom($row, 0);
+    assert.ok($count.hasClass("hide"));
+    assert.ok(!finish_pops());
+
+    ui_util.update_unread_count_in_dom($row, 1);
+    assert.ok(!$count.hasClass("hide"));
+    assert.ok(finish_pops());
+});
+
+run_test("pop_changed_unread_counts", () => {
+    const {finish_pops} = capture_pop_timeouts();
+    const $item_b_count = $.create("item-b-count");
+    const $items = $.create("list-items");
+    $items.eq = (i) => {
+        assert.equal(i, 1);
+        const $item = $.create("item-b");
+        $item.set_find_results(".unread_count", $item_b_count);
+        return $item;
+    };
+
+    const get_count = (node) => node.count;
+    const old_nodes = [
+        {key: "a", count: 2},
+        {key: "b", count: 1},
+        {key: "c", count: 5},
+    ];
+    const new_nodes = [
+        // Unchanged.
+        {key: "a", count: 2},
+        // Changed.
+        {key: "b", count: 3},
+        // Read; there's no number left to pop.
+        {key: "c", count: 0},
+        // New to the list.
+        {key: "d", count: 1},
+    ];
+
+    // A first render pops nothing.
+    ui_util.pop_changed_unread_counts($items, new_nodes, undefined, get_count);
+    assert.ok(!finish_pops());
+
+    ui_util.pop_changed_unread_counts($items, new_nodes, old_nodes, get_count);
+    assert.ok($item_b_count.hasClass("unread-count-pop"));
+    assert.ok(finish_pops());
 });

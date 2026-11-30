@@ -1177,6 +1177,17 @@ ul.filters {
         opacity: var(--opacity-left-sidebar-muted);
     }
 
+    /* Unread counts for muted conversations are quiet gray numbers.
+       Muted channels get the same treatment below, unless they have
+       unmuted unreads. */
+    .has-only-muted-unreads,
+    .more_topic_unreads_muted_only {
+        .unread_count {
+            color: var(--color-unread-counter-sidebar-quiet);
+            font-weight: 500;
+        }
+    }
+
     .zulip-icon-follow {
         opacity: 0.5;
 
@@ -1191,6 +1202,11 @@ ul.filters {
         .sidebar-topic-name,
         .unread_count {
             opacity: var(--opacity-left-sidebar-muted);
+        }
+
+        .unread_count {
+            color: var(--color-unread-counter-sidebar-quiet);
+            font-weight: 500;
         }
 
         &:hover {
@@ -1210,6 +1226,11 @@ ul.filters {
         .masked_unread_count,
         .sidebar-menu-icon {
             opacity: var(--opacity-left-sidebar-muted);
+        }
+
+        .unread_count {
+            color: var(--color-unread-counter-sidebar-quiet);
+            font-weight: 500;
         }
 
         .unread_mention_info {
@@ -1232,6 +1253,8 @@ ul.filters {
         .has-unmuted-unreads {
             .unread_count {
                 opacity: 1;
+                color: var(--color-unread-counter-sidebar-normal);
+                font-weight: 620;
             }
         }
 
@@ -1240,6 +1263,8 @@ ul.filters {
 
             .unread_count {
                 opacity: 1;
+                color: var(--color-unread-counter-sidebar-normal);
+                font-weight: 620;
             }
         }
     }

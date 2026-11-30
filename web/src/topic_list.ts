@@ -203,6 +203,17 @@ export function keyed_topic_li(conversation: TopicInfo): ListInfoNode {
     };
 }
 
+function get_unread_count(node: ListInfoNode): number | undefined {
+    switch (node.type) {
+        case "topic":
+            return node.conversation.unread;
+        case "more_items":
+            return node.more_topics_unreads;
+        default:
+            return undefined;
+    }
+}
+
 export function more_li(
     more_topics_unreads: number,
     more_topics_have_unread_mention_messages: boolean,
@@ -440,6 +451,12 @@ export class TopicListWidget {
             ui_util.play_sidebar_reveal_animation(this.$stream_li);
         }
         vdom.update(replace_content, find, new_dom, this.prior_dom);
+        ui_util.pop_changed_unread_counts(
+            find().children(),
+            new_dom.opts.keyed_nodes,
+            this.prior_dom?.opts.keyed_nodes,
+            get_unread_count,
+        );
 
         this.prior_dom = new_dom;
     }

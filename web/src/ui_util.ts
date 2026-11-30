@@ -163,10 +163,33 @@ export function convert_enter_to_click(e: JQuery.KeyDownEvent): void {
     }
 }
 
+// A live change to a sidebar unread count briefly pops the number
+// (see .unread-count-pop in app_components.css).
+export function play_unread_count_pop($unread_count: JQuery): void {
+    $unread_count.addClass("unread-count-pop");
+    setTimeout(() => {
+        $unread_count.removeClass("unread-count-pop");
+    }, 500);
+}
+
+// The count each unread count element was last set to by
+// update_unread_count_in_dom. An element missing here was just
+// rendered, so setting its count is not a live change.
+const last_unread_count_by_element = new WeakMap<HTMLElement, number>();
+
 export function update_unread_count_in_dom($unread_count_elem: JQuery, count: number): void {
     // This function is used to update unread count in top left corner
     // elements.
     const $unread_count_span = $unread_count_elem.find(".unread_count");
+
+    let count_changed = false;
+    for (const element of $unread_count_span) {
+        const last_count = last_unread_count_by_element.get(element);
+        if (last_count !== undefined && last_count !== count) {
+            count_changed = true;
+        }
+        last_unread_count_by_element.set(element, count);
+    }
 
     if (count === 0) {
         $unread_count_span.addClass("hide");
@@ -176,6 +199,36 @@ export function update_unread_count_in_dom($unread_count_elem: JQuery, count: nu
 
     $unread_count_span.removeClass("hide");
     $unread_count_span.text(count);
+    if (count_changed) {
+        play_unread_count_pop($unread_count_span);
+    }
+}
+
+// Pops the unread count of each item in a keyed (vdom) list whose
+// count changed since the list's previous render. Items new to the
+// list, and lists rendered for the first time, don't pop.
+export function pop_changed_unread_counts<Node extends {key: unknown}>(
+    $items: JQuery,
+    new_nodes: Node[],
+    old_nodes: Node[] | undefined,
+    get_unread_count: (node: Node) => number | undefined,
+): void {
+    if (old_nodes === undefined) {
+        return;
+    }
+    const old_counts = new Map(old_nodes.map((node) => [node.key, get_unread_count(node)]));
+    for (const [i, node] of new_nodes.entries()) {
+        const old_count = old_counts.get(node.key);
+        const new_count = get_unread_count(node);
+        if (
+            old_count !== undefined &&
+            new_count !== undefined &&
+            new_count > 0 &&
+            new_count !== old_count
+        ) {
+            play_unread_count_pop($items.eq(i).find(".unread_count"));
+        }
+    }
 }
 
 export function update_unread_mention_info_in_dom(

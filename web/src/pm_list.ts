@@ -154,6 +154,15 @@ function set_dom_to(new_dom: vdom.Tag<PMNode>, for_modal: boolean): void {
     }
 
     vdom.update(replace_content, find, new_dom, prior_dom);
+    ui_util.pop_changed_unread_counts(
+        find().children(),
+        new_dom.opts.keyed_nodes,
+        prior_dom?.opts.keyed_nodes,
+        (node) =>
+            node.type === "conversation"
+                ? node.conversation.unread
+                : node.more_conversations_unread_count,
+    );
     prior_dom = new_dom;
 }
 
