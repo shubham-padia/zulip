@@ -55,15 +55,18 @@
 }
 
 .tippy-box[data-theme="dropdown-widget"] {
-    border-radius: 6px;
-    background-color: var(--color-background-dropdown-widget);
-    border: 1px solid var(--color-border-dropdown-widget);
-    box-shadow:
-        0 7px 13px light-dark(hsl(0deg 0% 0% / 15%), hsl(0deg 0% 0% / 35%)),
-        0 5px 8px light-dark(hsl(0deg 0% 0% / 12%), hsl(0deg 0% 0% / 32%)),
-        0 2px 4px light-dark(hsl(0deg 0% 0% / 10%), hsl(0deg 0% 0% / 20%));
+    border-radius: 10px;
+    background-color: var(--color-background-popover-menu-frosted);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid var(--color-border-popover-menu);
+    box-shadow: var(--box-shadow-popover-menu);
     /* Tippy dropdown widgets scale with the base font-size. */
     font-size: var(--base-font-size-px);
+    animation: popover-menu-enter 160ms var(--easing-reveal);
+
+    @media (prefers-reduced-motion) {
+        animation: none;
+    }
 
     .tippy-content {
         /* We set the font-size here to override the
@@ -75,7 +78,7 @@
     }
 
     > .tippy-arrow {
-        color: var(--color-background-dropdown-widget);
+        color: var(--color-background-popover-menu-frosted);
     }
 }
 
