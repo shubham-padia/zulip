@@ -689,8 +689,8 @@
     --length-input-pill-exit: 1.1429em; /* 16px at 14px/em */
     /* Right margin reserved next to .exit and .expand in input_pill.css.
        Anything aligning to the exit button must include this margin. */
-    --length-input-pill-exit-margin: 2px;
-    --input-pill-side-padding: 0.3571em; /* 5px at 14px/em */
+    --length-input-pill-exit-margin: 3px;
+    --input-pill-side-padding: 0.5em; /* 7px at 14px/em */
     --vertical-spacing-input-pill: 2px;
     --outer-spacing-input-pill-container: var(--vertical-spacing-input-pill);
     --horizontal-spacing-input-pill: 6px;
@@ -2485,39 +2485,45 @@
         hsl(183deg 52% 40% / 30%)
     );
 
-    /* Input pills */
+    /* Input pills: neutral chips with a hairline. Only a focused
+       pill takes the accent, as a soft tint. */
     --color-background-input-pill: light-dark(
-        hsl(237deg 68% 94%),
-        hsl(240deg 65% 60% / 38%)
+        hsl(228deg 24% 94%),
+        hsl(228deg 14% 21%)
     );
-    /* Tuned pill for the search bar in dark mode. */
-    --color-background-input-pill-search: light-dark(
-        hsl(237deg 68% 94%),
-        hsl(240deg 65% 60% / 30%)
-    );
+    --color-background-input-pill-search: var(--color-background-input-pill);
     --color-background-input-pill-hover: light-dark(
-        hsl(240deg 70% 70% / 30%),
-        hsl(240deg 52% 60% / 45%)
+        hsl(228deg 24% 90%),
+        hsl(228deg 14% 25%)
+    );
+    --color-background-input-pill-focus: light-dark(
+        hsl(226deg 60% 93%),
+        hsl(226deg 32% 27%)
+    );
+    --color-border-input-pill: light-dark(
+        hsl(228deg 25% 25% / 12%),
+        hsl(228deg 30% 92% / 10%)
     );
     --color-border-input-pill-image: light-dark(
-        hsl(237deg 68% 94% / 50%),
-        hsl(240deg 65% 60% / 60%)
+        hsl(228deg 25% 25% / 8%),
+        hsl(228deg 30% 92% / 8%)
     );
     --color-outline-low-attention-input-pill: light-dark(
-        hsl(237deg 68% 88%),
-        hsl(240deg 65% 60% / 22%)
+        hsl(228deg 25% 25% / 18%),
+        hsl(228deg 30% 92% / 14%)
     );
     --color-focus-outline-input-pill: light-dark(
-        hsl(240deg 50% 50%),
-        hsl(0deg 0% 100% / 60%)
+        hsl(226deg 55% 52% / 55%),
+        hsl(226deg 70% 74% / 55%)
     );
-    --color-input-pill-close: light-dark(
-        hsl(240deg 60% 65%),
-        hsl(240deg 50% 74%)
+    --color-text-input-pill-operator: light-dark(
+        hsl(222deg 12% 46%),
+        hsl(225deg 12% 62%)
     );
+    --color-input-pill-close: var(--color-text-input-pill-operator);
     --color-background-input-pill-exit-hover: light-dark(
-        hsl(240deg 70% 70% / 15%),
-        hsl(0deg 0% 100% / 7%)
+        hsl(228deg 25% 25% / 10%),
+        hsl(228deg 30% 92% / 12%)
     );
     --color-background-deactivated-user-pill: light-dark(
         hsl(8deg 96% 91%),
@@ -2536,8 +2542,8 @@
         hsl(0deg 0% 100% / 7%)
     );
     --color-background-user-pill: light-dark(
-        hsl(0deg 0% 100% / 85%),
-        hsl(0deg 0% 0% / 40%)
+        hsl(0deg 0% 100%),
+        hsl(228deg 14% 15%)
     );
     --color-background-pill-container: light-dark(
         hsl(0deg 0% 100%),

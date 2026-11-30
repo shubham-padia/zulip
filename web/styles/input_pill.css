@@ -29,26 +29,22 @@
         margin: 0;
 
         color: inherit;
+        font-weight: 500;
 
-        border-radius: 4px;
+        border-radius: 999px;
         background-color: var(--color-background-input-pill);
+        /* The hairline is an outline rather than a border, so that
+           it paints over avatars that reach the edge of the pill
+           without changing the pill's size. */
+        outline: 1px solid var(--color-border-input-pill);
+        outline-offset: -1px;
         cursor: pointer;
 
         /* Not focus-visible, because we want to support mouse+backpace to
            delete pills */
         &:focus {
-            /* Box shadow instead of border, because user pills have avatars
-               that extend all the way to the edge of the pill. */
-            box-shadow: 0 0 0 1px var(--color-focus-outline-input-pill) inset;
-            outline: none;
-
-            /* For user pills with avatars, the avatar covers up the box
-               shadow, so we also have to make a border around the avatar. */
-            .pill-image-border {
-                border-right: none;
-                border-radius: 4px 0 0 4px;
-                border-color: var(--color-focus-outline-input-pill);
-            }
+            background-color: var(--color-background-input-pill-focus);
+            outline-color: var(--color-focus-outline-input-pill);
         }
 
         /* Ensure a hover state on pills that can be clicked
@@ -69,7 +65,7 @@
         .pill-image {
             height: var(--height-input-pill);
             width: var(--height-input-pill);
-            border-radius: 4px;
+            border-radius: 50%;
         }
 
         .pill-image-border {
@@ -78,7 +74,7 @@
             position: absolute;
             box-sizing: border-box;
             border: 1px solid;
-            border-radius: 4px;
+            border-radius: 50%;
             border-color: var(--color-border-input-pill-image);
         }
 
@@ -132,7 +128,7 @@
             display: flex;
             justify-content: center;
             margin-right: var(--length-input-pill-exit-margin);
-            border-radius: 2px;
+            border-radius: 50%;
 
             &:hover {
                 background: var(--color-background-input-pill-exit-hover);
@@ -153,7 +149,7 @@
             opacity: 0.7;
 
             &:focus {
-                border-color: var(--color-focus-outline-deactivated-user-pill);
+                outline-color: var(--color-focus-outline-deactivated-user-pill);
             }
 
             .pill-close-button {

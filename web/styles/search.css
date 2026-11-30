@@ -255,6 +255,8 @@
             width: fit-content;
             /* Replaced by the 5px gap. */
             margin-right: 0;
+            /* The operator reads as a quiet prefix to the users. */
+            color: var(--color-text-input-pill-operator);
         }
 
         .pill {
@@ -301,6 +303,10 @@
             margin: 0;
             min-width: unset;
             background-color: var(--color-background-input-pill-search);
+
+            &:focus {
+                background-color: var(--color-background-input-pill-focus);
+            }
         }
 
         &:not(.focused) {
@@ -328,15 +334,6 @@
                 new lines. */
             height: unset;
 
-            /* Not focus-visible, because we want to support mouse+backpace
-                to delete pills */
-            &:focus {
-                /* Unlike regular `.pill` this multi-user pill has a border,
-                    so we use border instead of box-shadow on focus. */
-                box-shadow: none;
-                border-color: var(--color-focus-outline-input-pill);
-            }
-
             > .pill-label {
                 /* Don't inherit large line-height for user pill labels. */
                 line-height: 1.1;
@@ -344,8 +341,7 @@
 
             .pill {
                 border: none;
-                /* Match border radius to image */
-                border-radius: 4px;
+                border-radius: 999px;
                 max-width: none;
                 /* Set the minimum width on the pill container;
                     this accommodates the avatar, a minimum
@@ -463,18 +459,11 @@
                     1fr
                 );
 
-            /* We don't show a border for focused pills
+            /* We don't show a focus state for pills
                in the search typeahead */
             &:focus {
-                /* Regular pills use box-shadow. */
-                box-shadow: none;
-
-                /* User pills use border */
-                border-color: var(--color-background-input-pill);
-
-                .pill-image-border {
-                    border-color: var(--color-border-input-pill-image);
-                }
+                background-color: var(--color-background-input-pill-search);
+                outline-color: var(--color-border-input-pill);
             }
 
             .exit {

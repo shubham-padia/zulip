@@ -1333,7 +1333,11 @@ textarea.new_message_textarea {
     /* This is necessary to avoid an otherwise unstyled
        flash of outline around pills when focus shifts out
        of the recipient row and transitions are in effect. */
-    outline-color: transparent;
+    outline-color: var(--color-border-input-pill);
+
+    &:focus {
+        outline-color: var(--color-focus-outline-input-pill);
+    }
 }
 
 /* A recipient field that was missing on a failed send. The
@@ -1500,7 +1504,7 @@ textarea.new_message_textarea {
             }
 
             .pill {
-                outline-color: transparent;
+                outline-color: var(--color-border-input-pill);
             }
         }
 
