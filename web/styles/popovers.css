@@ -935,9 +935,11 @@ ul.popover-group-menu-member-list {
 .personal-menu-header {
     display: flex;
     flex-flow: row nowrap;
-    gap: 7px;
+    gap: 10px;
     text-align: left;
-    padding: 4px;
+    /* The avatar is inset from the popover's 12px rounded corner,
+       and lines up with the menu row icons below it. */
+    padding: 12px 14px 6px;
 
     .avatar {
         position: relative;
@@ -949,7 +951,7 @@ ul.popover-group-menu-member-list {
     .avatar-image {
         width: 64px;
         height: 64px;
-        border-radius: 4px;
+        border-radius: 8px;
         background-size: cover;
         background-position: center;
     }
@@ -1149,6 +1151,27 @@ ul.popover-group-menu-member-list {
         .zulip-icon {
             width: 0.933em;
             height: 0.933em;
+        }
+
+        /* The steppers share the segmented track look of the
+           theme switcher above them. */
+        .button-group {
+            border: none;
+            border-radius: 8px;
+            padding: 2px;
+            box-sizing: border-box;
+            background-color: var(--color-background-tab-picker-container);
+
+            .info-density-button-container .info-density-button {
+                border-radius: 6px;
+                background-color: transparent;
+
+                &:hover:not(:disabled) {
+                    background-color: var(
+                        --color-background-tab-picker-tab-option-hover
+                    );
+                }
+            }
         }
     }
 }

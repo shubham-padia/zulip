@@ -1341,17 +1341,31 @@
         hsl(226deg 50% 44%),
         hsl(226deg 70% 80%)
     );
+    /* Segmented controls: a neutral track with a raised thumb
+       for the selected option. */
     --color-background-tab-picker-container: light-dark(
-        hsl(0deg 0% 0% / 7%),
-        hsl(0deg 0% 0% / 30%)
+        hsl(228deg 20% 25% / 7%),
+        hsl(0deg 0% 0% / 25%)
     );
     --color-background-tab-picker-selected-tab: light-dark(
         hsl(0deg 0% 100%),
-        hsl(0deg 0% 100% / 7%)
+        hsl(230deg 10% 30%)
     );
     --color-outline-tab-picker-tab-option: light-dark(
-        hsl(0deg 0% 0% / 30%),
-        hsl(0deg 0% 100% / 12%)
+        hsl(228deg 20% 25% / 10%),
+        hsl(0deg 0% 100% / 8%)
+    );
+    --color-shadow-tab-picker-selected-tab: light-dark(
+        hsl(228deg 30% 20% / 12%),
+        hsl(0deg 0% 0% / 35%)
+    );
+    --color-icon-tab-picker-option: light-dark(
+        hsl(222deg 12% 46%),
+        hsl(225deg 12% 64%)
+    );
+    --color-icon-tab-picker-option-selected: light-dark(
+        hsl(222deg 47% 11%),
+        hsl(225deg 20% 92%)
     );
     --color-background-tab-picker-tab-option-hover: light-dark(
         hsl(0deg 0% 100% / 60%),

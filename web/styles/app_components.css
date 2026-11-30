@@ -1195,10 +1195,10 @@ div.overlay .flex.overlay-content > .overlay-container,
     grid-auto-columns: 1fr;
     gap: var(--grid-gap-tab-picker);
     box-sizing: border-box;
-    border-radius: 5px;
+    border-radius: 8px;
     /* Using max-content ensures equal width tabs. */
     min-width: max-content;
-    padding: 1px;
+    padding: 2px;
     background-color: var(--color-background-tab-picker-container);
     /* 16px at 15px/1em */
     font-size: 1.0666em;
@@ -1214,7 +1214,7 @@ div.overlay .flex.overlay-content > .overlay-container,
         align-items: center;
         /* Avoids layout shift while showing a border when pressed.  */
         border: 1px solid transparent;
-        border-radius: 4px;
+        border-radius: 6px;
         box-sizing: border-box;
         padding: 3px 7px;
         color: var(--color-text-dropdown-menu);
@@ -1227,8 +1227,12 @@ div.overlay .flex.overlay-content > .overlay-container,
         & .zulip-icon {
             /* Clear inherited position. */
             position: static;
-            color: var(--color-icon-purple);
+            color: var(--color-icon-tab-picker-option);
         }
+    }
+
+    .tab-option:checked + .tab-option-content .zulip-icon {
+        color: var(--color-icon-tab-picker-option-selected);
     }
 
     .tab-option:not(:checked) + .tab-option-content {
@@ -1285,9 +1289,11 @@ div.overlay .flex.overlay-content > .overlay-container,
         );
         transition: transform 0.25s cubic-bezier(0.64, 0, 0.78, 0);
         box-sizing: border-box;
-        border: 1px solid var(--color-outline-tab-picker-tab-option);
-        border-radius: 4px;
+        border-radius: 6px;
         background-color: var(--color-background-tab-picker-selected-tab);
+        box-shadow:
+            0 0 0 1px var(--color-outline-tab-picker-tab-option),
+            0 1px 3px var(--color-shadow-tab-picker-selected-tab);
     }
 
     /* Detect if a user has enabled a setting on their device
