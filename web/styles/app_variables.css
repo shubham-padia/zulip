@@ -2340,9 +2340,11 @@
         hsl(180deg 8% 65% / 100%),
         hsl(180deg 5% 50% / 100%)
     );
+    /* Resting message action icons clear 4:1 against the actions
+       pill, while staying well below message text. */
     --color-message-action-visible: light-dark(
-        hsl(216deg 43% 20% / 50%),
-        hsl(217deg 41% 90% / 50%)
+        hsl(216deg 43% 20% / 62%),
+        hsl(217deg 41% 90% / 58%)
     );
     --color-message-action-interactive: light-dark(
         hsl(216deg 43% 20% / 100%),
