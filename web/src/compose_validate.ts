@@ -911,6 +911,9 @@ function validate_stream_message(scheduling_message: boolean, show_banner = true
             $("#compose_select_recipient_widget_wrapper"),
             show_banner,
         );
+        if (show_banner) {
+            mark_missing_field($("#compose_select_recipient_widget_wrapper"));
+        }
         if (is_validating_compose_box) {
             disabled_send_tooltip_message_html = NO_CHANNEL_SELECTED_ERROR_MESSAGE;
         }
@@ -923,6 +926,7 @@ function validate_stream_message(scheduling_message: boolean, show_banner = true
         if (missing_topic) {
             if (show_banner) {
                 compose_banner.topic_missing_error(util.get_final_topic_display_name(""));
+                mark_missing_field($("#compose-channel-recipient"));
             }
             if (is_validating_compose_box) {
                 disabled_send_tooltip_message_html =
@@ -1003,6 +1007,9 @@ export function validate_private_message(show_banner = true): boolean {
             $("#private_message_recipient"),
             show_banner,
         );
+        if (show_banner) {
+            mark_missing_field($("#compose-direct-recipient .pill-container"));
+        }
         if (is_validating_compose_box) {
             disabled_send_tooltip_message_html = NO_PRIVATE_RECIPIENT_ERROR_MESSAGE;
         }
@@ -1173,12 +1180,23 @@ function report_validation_error(
     }
 }
 
+function mark_missing_field($field: JQuery): void {
+    $field.addClass(["compose-missing-field", "compose-missing-field-shake"]);
+    // This must be synchronized with the `compose-missing-field-shake` CSS.
+    setTimeout(() => $field.removeClass("compose-missing-field-shake"), 350);
+}
+
+function clear_missing_field_marks(): void {
+    $(".compose-missing-field").removeClass("compose-missing-field");
+}
+
 export let validate = (scheduling_message: boolean, show_banner = true): boolean => {
     is_validating_compose_box = true;
     disabled_send_tooltip_message_html = "";
     // Clear previous banners from the previous compose state; the
     // validation checks below will re-add any that are still relevant.
     compose_banner.clear_validation_errors();
+    clear_missing_field_marks();
     // Reset compose textarea state; validate_private_message may
     // disable it if the recipient is invalid.
     set_compose_textarea_disabled(false);
@@ -1276,6 +1294,15 @@ export function convert_mentions_to_silent_in_direct_messages(
 }
 
 export function initialize(): void {
+    // A field marked as missing on a failed send loses its error
+    // ring as soon as the user starts typing into it.
+    $("body").on("input", "input#stream_message_recipient_topic", () => {
+        $("#compose-channel-recipient").removeClass("compose-missing-field");
+    });
+    $("body").on("input", "#private_message_recipient", () => {
+        $("#compose-direct-recipient .pill-container").removeClass("compose-missing-field");
+    });
+
     $("body").on(
         "click",
         ".view_user_group_mention",

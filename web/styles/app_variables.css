@@ -3265,6 +3265,15 @@
         hsl(223deg 100% 59% / 18%),
         hsl(223deg 100% 72% / 22%)
     );
+    /* A compose field the user must fill in before sending. */
+    --color-compose-missing-field-border: light-dark(
+        hsl(350deg 70% 51%),
+        hsl(350deg 85% 65%)
+    );
+    --color-compose-missing-field-ring: light-dark(
+        hsl(350deg 70% 51% / 15%),
+        hsl(350deg 85% 65% / 25%)
+    );
 
     /* .main-view-banner colors */
     --color-success-main-view-banner: light-dark(

@@ -1336,6 +1336,49 @@ textarea.new_message_textarea {
     outline-color: transparent;
 }
 
+/* A recipient field that was missing on a failed send. The
+   #compose-recipient prefix outranks the transparent borders of
+   the low-attention recipient row. */
+#compose-recipient #compose-channel-recipient.compose-missing-field,
+#compose-recipient
+    #compose-direct-recipient
+    .pill-container.compose-missing-field,
+#compose-recipient
+    #compose_select_recipient_widget_wrapper.compose-missing-field
+    #compose_select_recipient_widget {
+    border-color: var(--color-compose-missing-field-border);
+}
+
+#compose-recipient #compose-channel-recipient.compose-missing-field,
+#compose-recipient #compose-direct-recipient .pill-container.compose-missing-field,
+/* The wrapper clips its overflow, so it carries the ring
+   for the channel picker inside it. */
+#compose-recipient #compose_select_recipient_widget_wrapper.compose-missing-field {
+    box-shadow: 0 0 0 3px var(--color-compose-missing-field-ring);
+}
+
+#compose_select_recipient_widget_wrapper.compose-missing-field {
+    border-radius: 8px;
+}
+
+.compose-missing-field-shake {
+    animation: compose-missing-field-shake 0.35s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes compose-missing-field-shake {
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
 .compose-box-open {
     #closed-compose-controls {
         display: none;
