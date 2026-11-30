@@ -1516,17 +1516,20 @@
         hsl(0deg 0% 88%),
         hsl(211deg 18% 25%)
     );
-    --color-background-recent-view-table-thead-th: light-dark(
-        hsl(0deg 0% 97%),
-        hsl(0deg 0% 17%)
+    --color-background-recent-view-table-thead-th: var(
+        --color-background-recent-view-row
     );
     --color-background-recent-view-table-thead-sort-header: light-dark(
         hsl(229deg 9% 36% / 7%),
         hsl(230deg 9% 60% / 14%)
     );
     --color-text-recent-view-table-thead-th: light-dark(
-        var(--grey-600),
-        var(--grey-300)
+        hsl(226deg 14% 42%),
+        hsl(226deg 16% 68%)
+    );
+    --color-chevron-recent-view-table-thead-th: light-dark(
+        hsl(226deg 10% 50% / 55%),
+        hsl(226deg 12% 70% / 50%)
     );
     --color-arrow-recent-view-table-thead-th: light-dark(
         hsl(229deg 9% 36% / 50%),

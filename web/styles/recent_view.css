@@ -632,8 +632,7 @@
         background-color: var(--color-background-recent-view-table-thead-th);
         overflow: hidden;
         color: var(--color-text-recent-view-table-thead-th);
-        text-transform: uppercase;
-        font-weight: 600;
+        font-weight: 500;
         line-height: 1.25em; /* 20px at 16px/1em */
         z-index: 1;
 
@@ -679,7 +678,7 @@
         .zulip-icon-chevron-right {
             font-size: 0.9375em; /* 15px at 16px/1em */
             align-self: center;
-            color: hsl(0deg 0% 60%);
+            color: var(--color-chevron-recent-view-table-thead-th);
             padding: 0 0.125em; /* 2px at 16px/1em */
         }
     }
