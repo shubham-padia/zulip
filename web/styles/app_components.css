@@ -438,7 +438,10 @@ input.settings_text_input {
     font-variant-numeric: tabular-nums;
     border-radius: 1em;
     background-color: var(--color-background-unread-counter);
-    color: hsl(0deg 0% 100%);
+    color: var(--color-text-unread-count-card);
+    box-shadow:
+        0 0 0 1px var(--color-border-unread-count-card),
+        var(--box-shadow-unread-count-card);
 }
 
 /* Unread-count attention levels. */
@@ -457,6 +460,7 @@ input.settings_text_input {
 .quiet-count {
     background-color: var(--color-background-unread-counter-quiet);
     color: var(--color-unread-counter-quiet);
+    box-shadow: none;
     font-weight: 475;
 }
 
