@@ -20,8 +20,6 @@ import * as rows from "./rows.ts";
 import {message_edit_history_visibility_policy_values} from "./settings_config.ts";
 import * as spectators from "./spectators.ts";
 import {realm} from "./state_data.ts";
-import {get_recipient_bar_color} from "./stream_color.ts";
-import {get_color} from "./stream_data.ts";
 import * as sub_store from "./sub_store.ts";
 import * as submessage from "./submessage.ts";
 import * as timerender from "./timerender.ts";
@@ -34,7 +32,6 @@ type EditHistoryEntry = {
     edited_by_notice: string;
     timestamp: number; // require to set data-message-id for overlay message row
     is_stream: boolean;
-    recipient_bar_color: string | undefined;
     body_to_render: string | undefined;
     topic_edited: boolean | undefined;
     prev_topic_display_name: string | undefined;
@@ -231,7 +228,6 @@ export function fetch_and_render_message_history(message: Message): void {
                     edited_by_notice,
                     timestamp: msg.timestamp,
                     is_stream: message.is_stream,
-                    recipient_bar_color: undefined,
                     body_to_render,
                     topic_edited,
                     prev_topic_display_name,
@@ -255,27 +251,21 @@ export function fetch_and_render_message_history(message: Message): void {
                 prev_stream_item.new_stream = get_display_stream_name(message.stream_id);
             }
 
-            // In order to correctly compute the recipient_bar_color
-            // values, it is convenient to iterate through the array of edit history
+            // In order to find the message's original channel, it is
+            // convenient to iterate through the array of edit history
             // entries in reverse chronological order.
             if (message.is_stream) {
                 // Start with the message's current location.
                 let stream_display_name: string = get_display_stream_name(message.stream_id);
-                let stream_color: string = get_color(message.stream_id);
-                let recipient_bar_color: string = get_recipient_bar_color(stream_color);
                 for (const edit_history_entry of content_edit_history.toReversed()) {
-                    // The stream following this move is the one whose color we already have.
-                    edit_history_entry.recipient_bar_color = recipient_bar_color;
                     if (edit_history_entry.stream_changed) {
                         // If this event moved the message, then immediately
                         // prior to this event, the message must have been in
-                        // edit_history_event.prev_stream_id; fetch its color.
+                        // edit_history_event.prev_stream_id.
                         assert(edit_history_entry.prev_stream_id !== undefined);
                         stream_display_name = get_display_stream_name(
                             edit_history_entry.prev_stream_id,
                         );
-                        stream_color = get_color(edit_history_entry.prev_stream_id);
-                        recipient_bar_color = get_recipient_bar_color(stream_color);
                     }
                 }
                 if (move_history_only) {

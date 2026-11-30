@@ -23,10 +23,9 @@ type ScheduledMessageRenderContext = ScheduledMessage &
         | {
               is_stream: true;
               formatted_send_at_time: string;
-              recipient_bar_color: string;
+              recipient_bar_swatch_color: string;
               stream_id: number;
               stream_name: string | undefined;
-              stream_privacy_icon_color: string;
               topic_display_name: string;
               is_empty_string_topic: boolean;
           }
@@ -101,16 +100,14 @@ function format(scheduled_messages: ScheduledMessage[]): ScheduledMessageRenderC
                 stream_name = sub_store.maybe_get_stream_name(stream_id);
             }
             const color = stream_data.get_color(stream_id);
-            const recipient_bar_color = stream_color.get_recipient_bar_color(color);
-            const stream_privacy_icon_color = stream_color.get_stream_privacy_icon_color(color);
+            const recipient_bar_swatch_color = stream_color.get_recipient_bar_swatch_color(color);
 
             scheduled_msg_render_context = {
                 ...scheduled_msg,
                 is_stream: true as const,
                 stream_id,
                 stream_name,
-                recipient_bar_color,
-                stream_privacy_icon_color,
+                recipient_bar_swatch_color,
                 formatted_send_at_time,
                 topic_display_name: util.get_final_topic_display_name(scheduled_msg.topic),
                 is_empty_string_topic: scheduled_msg.topic === "",

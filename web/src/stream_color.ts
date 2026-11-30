@@ -16,17 +16,9 @@ export function update_stream_recipient_color($stream_header: JQuery, color?: st
             return;
         }
         const stream_color = color ?? stream_data.get_color(stream_id);
-        const recipient_bar_color = get_recipient_bar_color(stream_color);
-
-        const $stream_privacy_icon = $stream_header.find(".stream-privacy");
-        if ($stream_privacy_icon.length > 0) {
-            $stream_privacy_icon.css("color", get_stream_privacy_icon_color(stream_color));
-        }
-
-        $stream_header.find(".message-header-contents").css({
-            "background-color": recipient_bar_color,
-            "--color-recipient-bar-channel": get_recipient_bar_text_color(stream_color),
-        });
+        $stream_header
+            .find(".message-header-contents")
+            .css("--color-recipient-bar-swatch", get_recipient_bar_swatch_color(stream_color));
     }
 }
 
@@ -78,14 +70,21 @@ export function get_recipient_bar_color(color: string): string {
     }).toHex();
 }
 
-export function get_recipient_bar_text_color(color: string): string {
-    // A deeper (light theme) or brighter (dark theme) shade of the
-    // channel's color, readable on its recipient bar tint.
+export function get_recipient_bar_swatch_color(color: string): string {
+    // Recipient bars are neutral, and show the channel color only as
+    // a small swatch behind the channel icon. Stored channel colors
+    // range from pastels to near-blacks, so we keep only the hue, and
+    // set a lightness and a chroma that read well on the bar in the
+    // current theme. This makes every channel's swatch equally
+    // prominent. Near-gray channel colors stay gray.
     const using_dark_theme = settings_data.using_dark_theme();
     const lch = colord(color).toLch();
+    const min_chroma = 30;
+    const max_chroma = using_dark_theme ? 42 : 50;
+    const chroma = lch.c < 8 ? lch.c : Math.min(Math.max(lch.c, min_chroma), max_chroma);
     return colord({
-        l: using_dark_theme ? 82 : 36,
-        c: Math.min(lch.c * 0.8, using_dark_theme ? 40 : 55),
+        l: using_dark_theme ? 72 : 52,
+        c: chroma,
         h: lch.h,
     }).toHex();
 }

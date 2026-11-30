@@ -846,17 +846,34 @@
         hsl(0deg 0% 100% / 33%),
         hsl(0deg 0% 0% / 33%)
     );
-    --color-background-private-message-header: light-dark(
-        hsl(250deg 45% 94%),
-        hsl(236deg 18% 21%)
+    /* Recipient headers are one neutral step off the message sheet,
+       for channels and direct messages alike. Only the swatch behind
+       the channel icon carries the channel's color. */
+    --color-background-message-header: light-dark(
+        hsl(228deg 33% 97.5%),
+        hsl(230deg 12% 16.5%)
     );
-    --color-background-private-message-content: light-dark(
-        hsl(250deg 50% 98.5%),
-        hsl(236deg 13% 15.5%)
+    --color-background-private-message-header: var(
+        --color-background-message-header
     );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
         hsl(230deg 12% 13.5%)
+    );
+    --color-background-private-message-content: var(
+        --color-background-stream-message-content
+    );
+    --color-background-message-header-neutral-icon: light-dark(
+        hsl(228deg 30% 20% / 7%),
+        hsl(228deg 30% 90% / 9%)
+    );
+    --color-message-header-neutral-icon: light-dark(
+        hsl(222deg 20% 11% / 65%),
+        hsl(0deg 0% 100% / 65%)
+    );
+    --color-message-header-separator: light-dark(
+        hsl(228deg 30% 20% / 22%),
+        hsl(0deg 0% 100% / 20%)
     );
     --color-background-message-hover: light-dark(
         hsl(228deg 60% 50% / 4%),
@@ -899,20 +916,18 @@
         hsl(0deg 0% 0% / 40%)
     );
     --color-message-header-contents-border: light-dark(
-        hsl(0deg 0% 0% / 10%),
-        hsl(0deg 0% 0% / 60%)
-    );
-    --color-private-message-header-border: light-dark(
-        hsl(0deg 0% 0% / 10%),
-        hsl(0deg 0% 0% / 48%)
-    );
-    --color-message-header-contents-border-bottom: light-dark(
-        hsl(0deg 0% 0% / 5%),
+        hsl(228deg 40% 20% / 11%),
         hsl(0deg 0% 0% / 50%)
     );
-    --color-private-message-header-border-bottom: light-dark(
-        hsl(0deg 0% 0% / 7%),
-        hsl(0deg 0% 0% / 37%)
+    --color-private-message-header-border: var(
+        --color-message-header-contents-border
+    );
+    --color-message-header-contents-border-bottom: light-dark(
+        hsl(228deg 40% 20% / 8%),
+        hsl(0deg 0% 0% / 40%)
+    );
+    --color-private-message-header-border-bottom: var(
+        --color-message-header-contents-border-bottom
     );
     --color-message-header-icon-non-interactive: light-dark(
         hsl(0deg 0% 0% / 30%),

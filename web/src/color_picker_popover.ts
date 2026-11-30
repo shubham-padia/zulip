@@ -135,8 +135,7 @@ export function toggle_color_picker_popover(
 
             const stream_name = stream_data.get_stream_name_from_id(stream_id);
             const color = stream_data.get_color(stream_id);
-            const recipient_bar_color = stream_color.get_recipient_bar_color(color);
-            const stream_privacy_icon_color = stream_color.get_stream_privacy_icon_color(color);
+            const recipient_bar_swatch_color = stream_color.get_recipient_bar_swatch_color(color);
             const invite_only = stream_data.is_invite_only_by_stream_id(stream_id);
             const is_web_public = stream_data.is_web_public(stream_id);
             const stream_color_palette = stream_color.stream_color_palette;
@@ -147,8 +146,7 @@ export function toggle_color_picker_popover(
                         stream_id,
                         stream_name,
                         stream_color: color,
-                        recipient_bar_color,
-                        stream_privacy_icon_color,
+                        recipient_bar_swatch_color,
                         invite_only,
                         is_web_public,
                         stream_color_palette,

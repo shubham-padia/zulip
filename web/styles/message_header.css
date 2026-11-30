@@ -21,6 +21,7 @@
         border: 1px solid var(--color-message-header-contents-border);
         border-bottom-color: var(--color-message-header-contents-border-bottom);
         border-radius: 7px 7px 0 0;
+        background-color: var(--color-background-message-header);
     }
 
     &.message_header_stream {
@@ -37,15 +38,6 @@
                hold variable-width content and stay auto/1fr. */
             grid-template-columns: auto 1em auto 1fr auto auto;
             align-items: stretch;
-            border-bottom-color: color-mix(
-                in srgb,
-                var(
-                        --color-recipient-bar-channel,
-                        var(--color-message-header-contents-border-bottom)
-                    )
-                    22%,
-                transparent
-            );
         }
 
         & .message_label_clickable {
@@ -72,7 +64,7 @@
             position: relative;
             top: 0.5px;
 
-            /* A thin divider in the channel's color replaces the chevron. */
+            /* A thin neutral divider replaces the chevron. */
             .zulip-icon {
                 display: none;
             }
@@ -80,12 +72,8 @@
             &::before {
                 content: "";
                 width: 1px;
-                height: 1.05em;
-                background-color: color-mix(
-                    in srgb,
-                    var(--color-recipient-bar-channel, currentcolor) 45%,
-                    transparent
-                );
+                height: 1em;
+                background-color: var(--color-message-header-separator);
             }
         }
 
@@ -102,6 +90,7 @@
             .message_label_clickable.narrows_by_topic {
                 overflow: hidden;
                 text-overflow: ellipsis;
+                font-weight: 500;
 
                 span.stream-topic-inner {
                     white-space: pre;
@@ -110,7 +99,7 @@
         }
 
         .stream-privacy i {
-            font-size: 1.0714em; /* 15px at 14px em */
+            font-size: 0.8666em; /* 13px at 15px em */
 
             &.zulip-icon-globe,
             &.zulip-icon-hashtag {
@@ -189,11 +178,19 @@
         }
 
         .private_message_header_icon {
-            font-size: 1.0714em; /* 15px at 14px em */
-            position: relative;
-            top: 1px;
-            width: 1.0666em; /* 16px at 15px em */
-            height: 1.0666em; /* 16px at 15px em */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            align-self: center;
+            font-size: 0.8666em; /* 13px at 15px em */
+            width: 1.3846em; /* 18px at 13px em */
+            height: 1.3846em; /* 18px at 13px em */
+            border-radius: 0.3846em; /* 5px at 13px em */
+            color: var(--color-message-header-neutral-icon);
+            background-color: var(
+                --color-background-message-header-neutral-icon
+            );
         }
 
         .private_message_header_name {
@@ -269,7 +266,7 @@
     grid-area: stream-label;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     padding: 5px 2px 5px 10px;
     position: relative;
     top: 0.5px;
@@ -286,13 +283,30 @@
         text-decoration: none;
     }
 
+    /* The channel's identity: its icon on a small rounded swatch of
+       its color. */
     .stream-privacy {
         min-width: unset;
-        width: 1.1428em; /* 16px at 14px em */
-        height: 1.1428em; /* 16px at 14px em */
+        width: 1.2em; /* 18px at 15px em */
+        height: 1.2em; /* 18px at 15px em */
         display: flex;
         justify-content: center;
         align-items: center;
+        flex-shrink: 0;
+        border-radius: 0.3333em; /* 5px at 15px em */
+        color: var(
+            --color-recipient-bar-swatch,
+            var(--color-message-header-neutral-icon)
+        );
+        background-color: color-mix(
+            in srgb,
+            var(
+                    --color-recipient-bar-swatch,
+                    var(--color-message-header-neutral-icon)
+                )
+                15%,
+            transparent
+        );
 
         .hashtag {
             padding-right: 0;
@@ -306,7 +320,6 @@
     .message-header-stream-name {
         overflow: hidden;
         text-overflow: ellipsis;
-        color: var(--color-recipient-bar-channel, inherit);
     }
 
     .message-header-stream-archived {
@@ -346,17 +359,9 @@
     display: flex;
     align-items: center;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 17px; /* identical to box height, or 131% */
     padding-top: 1px;
-
-    .message_header_stream & {
-        color: color-mix(
-            in srgb,
-            var(--color-recipient-bar-channel, var(--color-date)) 55%,
-            var(--color-date)
-        );
-    }
 
     /* Display the date when unchanged only for sticky headers. */
     &.recipient_row_date_unchanged {

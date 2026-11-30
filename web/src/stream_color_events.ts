@@ -12,17 +12,15 @@ import type {StreamSubscription} from "./sub_store.ts";
 function update_table_message_recipient_stream_color(
     table: JQuery,
     stream_name: string,
-    recipient_bar_color: string,
-    recipient_bar_text_color: string,
+    recipient_bar_swatch_color: string,
 ): void {
     const $stream_labels = table.find(".stream_label");
     for (const label of $stream_labels) {
         const $label = $(label);
         if ($label.text().trim() === stream_name) {
-            $label.closest(".message_header_stream .message-header-contents").css({
-                background: recipient_bar_color,
-                "--color-recipient-bar-channel": recipient_bar_text_color,
-            });
+            $label
+                .closest(".message_header_stream .message-header-contents")
+                .css("--color-recipient-bar-swatch", recipient_bar_swatch_color);
         }
     }
 }
@@ -33,20 +31,12 @@ function update_stream_privacy_color(id: string, color: string): void {
     $(`.narrow-filter[data-stream-id='${CSS.escape(id)}']`).css("--color-sidebar-channel", color);
     color = stream_color.get_stream_privacy_icon_color(color);
     $(`a.stream[data-stream-id='${CSS.escape(id)}']`).css("--color-channel-link", color);
-    // `modified-color` is only used in recipient bars.
-    $(`.stream-privacy-modified-color-${CSS.escape(id)}`).css("color", color);
 }
 
 function update_message_recipient_color(stream_name: string, color: string): void {
-    const recipient_color = stream_color.get_recipient_bar_color(color);
-    const recipient_text_color = stream_color.get_recipient_bar_text_color(color);
+    const swatch_color = stream_color.get_recipient_bar_swatch_color(color);
     for (const msg_list of message_lists.all_rendered_message_lists()) {
-        update_table_message_recipient_stream_color(
-            msg_list.view.$list,
-            stream_name,
-            recipient_color,
-            recipient_text_color,
-        );
+        update_table_message_recipient_stream_color(msg_list.view.$list, stream_name, swatch_color);
     }
 
     // Update color for drafts if open.
@@ -54,14 +44,16 @@ function update_message_recipient_color(stream_name: string, color: string): voi
         update_table_message_recipient_stream_color(
             $(".drafts-container"),
             stream_name,
-            recipient_color,
-            recipient_text_color,
+            swatch_color,
         );
     }
 
     if (inbox_util.is_visible()) {
         const stream_id = stream_data.get_stream_id(stream_name);
-        $(`#inbox-stream-header-${stream_id}`).css("background", recipient_color);
+        $(`#inbox-stream-header-${stream_id}`).css(
+            "background",
+            stream_color.get_recipient_bar_color(color),
+        );
     }
 }
 

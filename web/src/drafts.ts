@@ -634,8 +634,7 @@ export type FormattedDraft =
           is_sending_saving: boolean;
           draft_id: string;
           stream_name?: string | undefined;
-          recipient_bar_color: string;
-          stream_privacy_icon_color: string;
+          recipient_bar_swatch_color: string;
           topic_display_name: string;
           is_empty_string_topic: boolean;
           raw_content: string;
@@ -723,9 +722,8 @@ export function format_draft(draft: LocalStorageDraftWithId): FormattedDraft | u
             is_stream: true,
             is_sending_saving: draft.is_sending_saving,
             stream_name,
-            recipient_bar_color: stream_color.get_recipient_bar_color(draft_stream_color),
-            stream_privacy_icon_color:
-                stream_color.get_stream_privacy_icon_color(draft_stream_color),
+            recipient_bar_swatch_color:
+                stream_color.get_recipient_bar_swatch_color(draft_stream_color),
             topic_display_name: draft_topic_display_name,
             is_empty_string_topic,
             raw_content: draft.content,
