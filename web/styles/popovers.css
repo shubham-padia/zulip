@@ -1353,18 +1353,19 @@ ul.popover-menu-list {
     > .popover-menu-hotkey-hint {
         box-sizing: border-box;
         color: var(--color-popover-hotkey-hint);
+        background-color: var(--color-background-popover-hotkey-hint);
         text-align: center;
-        /* 14px at 15px/1em */
-        font-size: 0.9333em;
+        /* 11px at 15px/1em */
+        font-size: 0.7333em;
         font-style: normal;
         font-weight: 500;
-        /* 14px at 14px/1em */
-        line-height: 1em;
-        /* 20px at 14px/1em */
-        min-width: 1.4285em;
-        padding: 2px 4px;
-        border-radius: 3px;
-        border: 1px solid var(--color-border-popover-hotkey-hint);
+        /* 16px at 11px/1em */
+        line-height: 1.4545em;
+        /* 18px at 11px/1em */
+        min-width: 1.6364em;
+        /* 5px at 11px/1em */
+        padding: 1px 0.4545em;
+        border-radius: 4px;
     }
 }
 

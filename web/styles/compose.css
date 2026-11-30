@@ -1662,8 +1662,10 @@ textarea.new_message_textarea {
             &:checked
                 + .enter_sends_choice_text_container
                 .popover-menu-hotkey-hint {
-                color: hsl(217deg 100% 60%);
-                border: 1px solid hsl(217deg 100% 60% / 50%);
+                color: var(--color-popover-hotkey-hint-selected);
+                background-color: var(
+                    --color-background-popover-hotkey-hint-selected
+                );
             }
         }
     }

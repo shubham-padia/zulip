@@ -123,14 +123,14 @@
         /* 18px at 11px/1em, so a single key is a square keycap
            as tall as one line of tooltip text. */
         min-width: 1.6364em;
-        border: 1px solid var(--color-border-tooltip-hotkey-hint);
         border-radius: 4px;
         background-color: var(--color-background-tooltip-hotkey-hint);
         color: var(--color-text-tooltip-hotkey-hint);
         /* 4px at 11px/1em */
-        padding: 0 0.3636em;
+        padding: 1px 0.3636em;
         /* 11px at 13px/1em */
         font-size: 0.8462em;
+        font-weight: 500;
         /* 16px at 11px/1em */
         line-height: 1.4545em;
         font-variant-numeric: tabular-nums;

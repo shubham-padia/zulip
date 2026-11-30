@@ -1200,10 +1200,22 @@
         hsl(0deg 0% 0% / 40%)
     );
     --color-hotkey-hint: light-dark(hsl(226deg 55% 59%), hsl(226deg 68% 84%));
-    --color-popover-hotkey-hint: light-dark(hsl(0deg 0% 40%), hsl(0deg 0% 65%));
-    --color-border-popover-hotkey-hint: light-dark(
-        hsl(0deg 0% 40% / 50%),
-        hsl(0deg 0% 65% / 50%)
+    /* Keycaps are borderless neutral chips in secondary ink. */
+    --color-popover-hotkey-hint: light-dark(
+        hsl(222deg 12% 42%),
+        hsl(225deg 12% 68%)
+    );
+    --color-background-popover-hotkey-hint: light-dark(
+        hsl(228deg 20% 25% / 8%),
+        hsl(228deg 30% 92% / 10%)
+    );
+    --color-popover-hotkey-hint-selected: light-dark(
+        hsl(226deg 55% 45%),
+        hsl(226deg 70% 80%)
+    );
+    --color-background-popover-hotkey-hint-selected: light-dark(
+        hsl(226deg 55% 52% / 12%),
+        hsl(226deg 70% 74% / 16%)
     );
     --color-background-hover-popover-menu: light-dark(
         hsl(226deg 55% 50% / 7%),
@@ -1987,8 +1999,7 @@
     --color-text-tippy-box: hsl(0deg 0% 100%);
     --color-text-tippy-box-secondary: hsl(0deg 0% 100% / 70%);
     --color-text-tooltip-hotkey-hint: hsl(0deg 0% 100% / 85%);
-    --color-border-tooltip-hotkey-hint: hsl(0deg 0% 100% / 20%);
-    --color-background-tooltip-hotkey-hint: hsl(0deg 0% 100% / 8%);
+    --color-background-tooltip-hotkey-hint: hsl(0deg 0% 100% / 14%);
 
     /* Widgets colors */
     --color-background-dropdown-widget: light-dark(
