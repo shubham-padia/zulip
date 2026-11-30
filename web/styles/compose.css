@@ -14,7 +14,7 @@
            adjacent buttons. */
         min-width: inherit;
         padding: 3px 10px;
-        border-radius: 4px;
+        border-radius: 8px;
         outline: none;
         /* This is ugly, but necessary to use the
            text + for the compose button. An icon
@@ -54,7 +54,7 @@
         min-width: 0;
 
         /* Button-like styling */
-        border-radius: 4px;
+        border-radius: 8px;
         background-color: var(
             --color-compose-collapsed-reply-button-area-background
         );
@@ -83,7 +83,7 @@
             border: none;
             color: var(--color-text-default);
             background: var(--color-compose-embedded-button-background);
-            border-radius: 3px;
+            border-radius: 6px;
             line-height: var(--line-height-compose-buttons);
         }
 
@@ -154,7 +154,7 @@
         min-width: inherit;
         line-height: var(--line-height-compose-buttons);
         padding: 3px 10px;
-        border-radius: 4px;
+        border-radius: 8px;
         outline: none;
         color: var(--color-text-default);
         background-color: var(--color-background-compose-new-message-button);

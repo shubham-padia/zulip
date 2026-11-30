@@ -12,7 +12,7 @@
     padding: 0.25em 0.625em;
     color: var(--color-text-neutral-subtle-action-button);
     background-color: var(--color-background-neutral-subtle-action-button);
-    border-radius: 4px;
+    border-radius: 6px;
     white-space: nowrap;
     user-select: none;
     border: none;
@@ -427,7 +427,7 @@
     padding: var(--icon-button-padding);
     cursor: pointer;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     clip-path: inset(-1px);
     transition: 0.05s ease-in;
     transition-property: background-color, clip-path;
