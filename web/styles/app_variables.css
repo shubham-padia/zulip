@@ -1195,6 +1195,22 @@
         hsl(228deg 25% 40% / 10%),
         hsl(228deg 30% 90% / 9%)
     );
+    --color-background-sidebar-panel: light-dark(
+        hsl(0deg 0% 100% / 58%),
+        hsl(232deg 14% 15% / 55%)
+    );
+    --color-background-sidebar-panel-sticky: light-dark(
+        hsl(0deg 0% 100% / 80%),
+        hsl(232deg 14% 15% / 85%)
+    );
+    --color-border-sidebar-panel: light-dark(
+        hsl(228deg 30% 30% / 9%),
+        hsl(228deg 30% 90% / 9%)
+    );
+    --color-shadow-sidebar-panel: light-dark(
+        hsl(228deg 30% 25% / 8%),
+        hsl(0deg 0% 0% / 35%)
+    );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
     --color-background-restyle-switcher: light-dark(

@@ -202,3 +202,61 @@
         }
     }
 }
+
+/* Each sidebar is a rounded glass panel, inset from the window
+   edges. The panel is drawn behind the sidebar's content, so the
+   sidebar keeps its size and layout. */
+:root.rs-sidebar-floating {
+    #left-sidebar,
+    #right-sidebar {
+        --color-background-sidebar-sticky: var(
+            --color-background-sidebar-panel-sticky
+        );
+    }
+
+    .app-main .column-left .left-sidebar::before,
+    .app-main .column-right .right-sidebar::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: calc(
+            var(--navbar-fixed-height) + var(--header-padding-bottom) - 8px
+        );
+        bottom: 8px;
+        border: 1px solid var(--color-border-sidebar-panel);
+        border-radius: 14px;
+        background-color: var(--color-background-sidebar-panel);
+        box-shadow: 0 8px 24px -8px var(--color-shadow-sidebar-panel);
+        backdrop-filter: blur(20px) saturate(1.5);
+        pointer-events: none;
+    }
+
+    /* The content starts 8px into the left sidebar and stops
+       --left-sidebar-right-margin short of its right edge; the
+       panel adds 4px of room on each side. */
+    .app-main .column-left .left-sidebar::before {
+        left: 4px;
+        right: calc(var(--left-sidebar-right-margin) - 4px);
+    }
+
+    /* The right gutter holds the scrollbar. */
+    .app-main .column-right .right-sidebar::before {
+        left: 3px;
+        right: 8px;
+    }
+
+    /* The zoomed-in topic and conversation lists show on the panel
+       itself, rather than on a sheet of their own. */
+    #left-sidebar-modal {
+        --color-background: transparent;
+        --color-left-sidebar-inner-box-shadow: transparent;
+        --color-left-sidebar-middle-box-shadow: transparent;
+        --color-left-sidebar-outer-box-shadow: transparent;
+    }
+
+    /* The buddy list runs to the bottom of the window; clip it to
+       the bottom of the panel. */
+    #buddy_list_wrapper {
+        clip-path: inset(0 0 9px);
+    }
+}
