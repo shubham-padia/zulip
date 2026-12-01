@@ -24,6 +24,10 @@
         --opacity-sidebar-heading-icon: 0.45;
         --left-sidebar-icon-column-width: 1.1429em; /* 16px at 14px/1em */
         --left-sidebar-direct-messages-bottom-divider-padding: 0.25em;
+        /* One gap sets every section apart, so that each section
+           header sits the same distance below the end of the section
+           above it, expanded or collapsed. */
+        --left-sidebar-sections-vertical-gutter: 0.5714em; /* 8px at 14px/1em */
         --sidebar-filter-bottom-spacing: 6px;
         --color-shadow-sidebar-row-hover: transparent;
         --color-background-hover-narrow-filter: var(
@@ -132,24 +136,28 @@
 
     /* Sections are set apart by space alone. */
     #left-sidebar-navigation-list {
-        margin-bottom: 0.5714em; /* 8px at 14px/1em */
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
     }
 
     #views-label-container {
         grid-template-rows: var(--line-height-sidebar-row-prominent);
     }
 
+    /* The divider below the direct messages takes no room; the
+       folder header below it carries the gap, as every folder
+       header does. */
     .direct-message-section-bottom-divider-container {
         position: static;
+        padding: 0;
         background: none;
     }
 
     .direct-message-section-bottom-divider {
-        border-color: transparent;
+        border-width: 0;
     }
 
     .stream-list-subsection-header {
-        margin-top: 0.7143em; /* 10px at 14px/1em */
+        margin-top: var(--left-sidebar-sections-vertical-gutter);
         /* The divider below the direct messages is no longer sticky,
            so folder headers pin right under the direct messages
            header. */
@@ -299,7 +307,7 @@
     #left-sidebar .stream-list-section-container,
     #right-sidebar .buddy-list-section-container {
         padding: 0 4px 4px;
-        margin-bottom: 0.5714em; /* 8px at 14px/1em */
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
         border-radius: 12px;
         background-color: var(--color-background-sidebar-card);
     }
@@ -359,6 +367,7 @@
             #direct-messages-section-header
         ) {
         padding: 0 4px 4px;
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
         border-radius: 0 0 12px 12px;
         background-color: var(--color-background-sidebar-card);
 
