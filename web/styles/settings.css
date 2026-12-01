@@ -2243,6 +2243,56 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Pill inputs (group permission settings, user profile fields, and
+   the add subscribers and add members forms) keep Zulip's pill
+   component, with the container taking the input look. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .pill-container.person_picker {
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(
+                .invalid,
+                .not-editable-by-user,
+                .group_setting_disabled *
+            ) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-within {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+    }
+
+    .group_setting_disabled .pill-container.person_picker,
+    .pill-container.person_picker.not-editable-by-user {
+        background-color: var(--color-background-pill-container-input-disabled);
+    }
+
+    /* Keep input_pill.css's invalid state over the colours above. */
+    .pill-container.person_picker.invalid {
+        border-color: var(--color-invalid-input-border);
+        box-shadow: var(--invalid-input-box-shadow);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .pill-container.person_picker {
+            transition: none;
+        }
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
