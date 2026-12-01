@@ -1705,6 +1705,7 @@
     --color-text-settings-table-empty: light-dark(
         hsl(0deg 0% 40%),
         hsl(0deg 0% 64%)
+    );
     /* Settings restyle: channel and group settings overlays */
     --color-background-two-pane-settings: light-dark(
         hsl(0deg 0% 100%),
@@ -1741,6 +1742,7 @@
     --color-border-two-pane-settings-swatch: light-dark(
         hsl(0deg 0% 0% / 15%),
         hsl(0deg 0% 100% / 15%)
+    );
     /* Settings restyle: form controls */
     --color-border-settings-radio-divider: light-dark(
         hsl(0deg 0% 0% / 8%),
