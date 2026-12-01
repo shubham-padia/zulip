@@ -6,6 +6,9 @@
     min-height: 100vh;
 
     #inbox-pane {
+        /* Two 30px action buttons. */
+        --width-inbox-row-actions: 3.75em;
+
         max-width: 100%;
         display: flex;
         flex-direction: column;
@@ -40,7 +43,6 @@
         #inbox-filters {
             .inbox-search-wrapper {
                 flex-grow: 1;
-                max-width: var(--width-inbox-search);
             }
         }
 
@@ -453,7 +455,15 @@
 
             .inbox-left-part-wrapper {
                 display: flex;
-                width: 80%;
+                flex: 1 1 auto;
+                min-width: 0;
+
+                /* Rows with no action buttons, like direct messages
+                   and folders, keep the buttons' space empty, so
+                   that every count lines up in one column. */
+                &:only-child {
+                    padding-right: var(--width-inbox-row-actions);
+                }
             }
 
             .inbox-left-part {
@@ -514,17 +524,16 @@
             }
         }
 
+        /* The action buttons sit at the row's right end, in a
+           column as wide as the two buttons a row can have, so the
+           counts left of them line up on every row. */
         .inbox-right-part-wrapper {
-            flex-grow: 1;
+            flex: none;
+            width: var(--width-inbox-row-actions);
 
             .inbox-right-part {
                 display: flex;
-                justify-content: space-between;
-                flex-grow: 1;
-
-                > .inbox-action-button:first-child {
-                    margin-left: auto;
-                }
+                justify-content: flex-end;
             }
         }
 
