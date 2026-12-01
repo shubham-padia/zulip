@@ -712,7 +712,7 @@
 }
 
 #inbox-filter_widget {
-    margin-right: 0.3571em; /* 5px / 14px em */
+    margin-right: 0.5em; /* 8px at 16px/1em */
     max-width: var(--width-inbox-filters-dropdown);
     border: 1px solid var(--color-border-inbox-search);
     background-color: var(--color-background-inbox-search);
