@@ -76,7 +76,7 @@
     li.top-left-active-filter,
     li.active-sub-filter,
     #views-label-container,
-    #direct-messages-section-header:not(.active-direct-messages-section),
+    #direct-messages-section-header,
     .stream-list-subsection-header,
     .buddy-list-subsection-header,
     .buddy-list-section li,
@@ -91,13 +91,34 @@
         }
     }
 
-    .active-direct-messages-section {
-        &#direct-messages-section-header {
-            border-radius: 6px 6px 0 0;
+    /* Only the row that names the current view is selected, as in a
+       source list. The topics of the current channel, and the
+       conversations under the direct messages header, stay on the
+       canvas, so the current topic or conversation below them reads
+       as its own selection. */
+    .direct-messages-container.active-direct-messages-section:not(
+            #direct-messages-section-header
+        ) {
+        background-color: transparent;
+    }
+
+    #stream_filters li.narrow-filter.active-filter {
+        &,
+        &:hover {
+            background-color: transparent;
         }
 
-        #direct-messages-list {
-            border-radius: 0 0 6px 6px;
+        > .bottom_left_row {
+            &,
+            &:hover {
+                background-color: var(--color-background-active-narrow-filter);
+            }
+        }
+
+        &:has(a.subscription_block:focus-visible)
+            .topic-list
+            .bottom_left_row:not(:hover) {
+            background-color: transparent;
         }
     }
 
@@ -380,13 +401,6 @@
         margin-bottom: var(--left-sidebar-sections-vertical-gutter);
         border-radius: 0 0 12px 12px;
         background-color: var(--color-background-sidebar-card);
-
-        &.active-direct-messages-section {
-            background-image: linear-gradient(
-                var(--color-background-active-narrow-filter),
-                var(--color-background-active-narrow-filter)
-            );
-        }
     }
 
     /* When the left sidebar filter hides the direct messages header,
