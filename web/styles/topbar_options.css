@@ -440,15 +440,31 @@
         .narrow_description::before {
             display: none;
         }
+
+        /* The description is a chip too: a solid surface, so that
+           it reads on any canvas. It is only as wide as its text,
+           and a long description ends in an ellipsis within the
+           chip. */
+        .narrow_description:not(:empty, .view-description-extended) {
+            max-width: max-content;
+            margin-left: 0.4286em; /* 6px at 14px/1em */
+            padding: 0.3571em 0.8571em; /* 5px and 12px at 14px/1em */
+            border-radius: 999px;
+            background-color: var(--color-topbar-search-raised);
+            box-shadow: inset 0 0 0 1px var(--color-topbar-search-raised-border);
+            text-overflow: ellipsis;
+            mask-image: none;
+        }
     }
 
+    /* The search field is a solid pill with an edge that stands out
+       from the canvas. */
     #searchbox .navbar-search:not(.expanded) {
-        background-color: var(--color-topbar-chip);
-        outline-color: transparent;
+        background-color: var(--color-topbar-search-raised);
+        outline-color: var(--color-topbar-search-boundary);
 
         &:hover {
-            background-color: var(--color-topbar-chip-hover);
-            outline-color: transparent;
+            outline-color: var(--color-topbar-search-boundary-hover);
         }
     }
 

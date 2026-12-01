@@ -1383,21 +1383,26 @@
         hsl(228deg 40% 25% / 12%),
         hsl(0deg 0% 0% / 45%)
     );
+    /* The edge of a search field on the canvas, at 3:1 contrast
+       with the canvas, as for any input boundary. */
+    --color-topbar-search-boundary: light-dark(
+        hsl(228deg 12% 54%),
+        hsl(228deg 10% 44%)
+    );
+    --color-topbar-search-boundary-hover: light-dark(
+        hsl(228deg 14% 42%),
+        hsl(228deg 10% 56%)
+    );
     /* The neutral tile or chip behind a view or conversation icon
        in the title; channels use a tint of their own color. */
     --color-topbar-icon-tile: light-dark(
         hsl(228deg 30% 30% / 7%),
         hsl(0deg 0% 100% / 8%)
     );
-    /* A filled chip on the canvas, for the title and the search
-       field. */
+    /* A filled chip on the canvas, for the title. */
     --color-topbar-chip: light-dark(
         hsl(228deg 30% 30% / 8%),
         hsl(0deg 0% 100% / 9%)
-    );
-    --color-topbar-chip-hover: light-dark(
-        hsl(228deg 30% 30% / 12%),
-        hsl(0deg 0% 100% / 13%)
     );
     --color-background-image-loader: light-dark(
         hsl(0deg 0% 0% / 10%),
