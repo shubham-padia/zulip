@@ -10,6 +10,7 @@
 :root:is(
     .rs-sections-title,
     .rs-sections-card,
+    .rs-sections-chip,
     .rs-sections-divider,
     .rs-sections-icon
 ) {
@@ -110,7 +111,12 @@
 
 /* The card option's "on hover" section toggle shares the title
    option's chevron after the title. */
-:root:is(.rs-sections-title, .rs-sections-card.rs-chevron-hover) #left-sidebar {
+:root:is(
+        .rs-sections-title,
+        .rs-sections-card.rs-chevron-hover,
+        .rs-sections-chip
+    )
+    #left-sidebar {
     /* The toggle keeps its column, so that the title stays lined up
        with the row icons, and stays focusable; the chevron after the
        title stands in for it. */
@@ -182,12 +188,13 @@
    card of a single row. The cards sidebar option already draws such
    cards on its own surface, so there this option only sets the
    headers. */
-:root.rs-sections-card #left-sidebar {
+:root:is(.rs-sections-card, .rs-sections-chip) #left-sidebar {
     --font-size-sidebar-heading: 0.9375em; /* 15px at 16px/1em */
     --left-sidebar-sections-vertical-gutter: 0.5em; /* 8px at 16px/1em */
 }
 
-:root.rs-sections-card:not(.rs-sidebar-cards) #left-sidebar {
+:root:is(.rs-sections-card, .rs-sections-chip):not(.rs-sidebar-cards)
+    #left-sidebar {
     #left-sidebar-navigation-area,
     .stream-list-section-container {
         padding: 0 4px 4px;
@@ -325,7 +332,7 @@
    move 4px too, to stay in the columns of the row icons and names:
    the icon is centered in the row icons' column. The filter's menu
    button ends at the cards' right edge. */
-:root.rs-sections-card:is(
+:root:is(.rs-sections-card, .rs-sections-chip):is(
         .rs-sidebar-native,
         .rs-sidebar-floating,
         .rs-sidebar-cards
@@ -337,11 +344,12 @@
     );
 }
 
-:root.rs-sections-card.rs-sidebar-source #left-sidebar-search {
+:root:is(.rs-sections-card, .rs-sections-chip).rs-sidebar-source
+    #left-sidebar-search {
     --input-icon-starting-offset: calc(0.5625em + 4px);
 }
 
-:root.rs-sections-card:not(.rs-sidebar-classic)
+:root:is(.rs-sections-card, .rs-sections-chip):not(.rs-sidebar-classic)
     #left-sidebar-search
     .channel-folders-sidebar-menu-icon {
     margin-right: 0;
@@ -349,7 +357,7 @@
 
 /* The card option's section toggles are chevrons in the ink of the
    row icons. */
-:root.rs-sections-card #left-sidebar {
+:root:is(.rs-sections-card, .rs-sections-chip) #left-sidebar {
     --scale-sidebar-heading-icon: 1;
     --opacity-sidebar-heading-icon: 1;
     --opacity-sidebar-heading-hover: 1;
@@ -425,7 +433,8 @@
    and into the rows below it (the body). The head colors run from
    the top of the title row to its bottom, and the body colors from
    the top of the first row to 4em below it. */
-:root.rs-sections-card:not(.rs-sidebar-cards) #left-sidebar {
+:root:is(.rs-sections-card:not(.rs-sidebar-cards), .rs-sections-chip)
+    #left-sidebar {
     #left-sidebar-navigation-area {
         --color-sidebar-section-hue: var(--color-sidebar-section-hue-views);
     }
@@ -476,7 +485,7 @@
 }
 
 /* Tint: the whole card takes a soft wash of its hue. */
-:root.rs-sections-card.rs-sectiontint-tint
+:root:is(.rs-sections-card, .rs-sections-chip).rs-sectiontint-tint
     #left-sidebar
     :is(
         #left-sidebar-navigation-area,
@@ -494,7 +503,7 @@
 
 /* Band: only the title row takes its hue, a step stronger, as the
    recipient headers of the message feed do. */
-:root.rs-sections-card.rs-sectiontint-band
+:root:is(.rs-sections-card, .rs-sections-chip).rs-sectiontint-band
     #left-sidebar
     :is(
         #left-sidebar-navigation-area,
@@ -512,7 +521,7 @@
 
 /* Glow: the hue is strongest at the top of the card, and fades out
    over its first rows. */
-:root.rs-sections-card.rs-sectiontint-glow
+:root:is(.rs-sections-card, .rs-sections-chip).rs-sectiontint-glow
     #left-sidebar
     :is(
         #left-sidebar-navigation-area,
@@ -531,7 +540,10 @@
     --color-sidebar-section-body-end: transparent;
 }
 
-:root.rs-sections-card:not(.rs-sidebar-cards, .rs-sectiontint-plain)
+:root:is(.rs-sections-card, .rs-sections-chip):not(
+        .rs-sidebar-cards,
+        .rs-sectiontint-plain
+    )
     #left-sidebar {
     /* Header counts take the row icons' darker ink, so that they
        keep AA contrast on the colored title rows. */
@@ -653,6 +665,7 @@
 :root:is(
         .rs-sections-divider,
         .rs-sections-icon,
+        .rs-sections-chip,
         .rs-sections-card:is(.rs-chevron-column, .rs-chevron-disc)
     )
     #left-sidebar {
@@ -793,8 +806,99 @@
     }
 }
 
+/* Icon chip: the card option, where each header leads with a small
+   tile in its section's hue, holding the section's icon, as in the
+   sidebars of note apps. The tile sits in the column of the row
+   icons, and the chevron follows the title, as in the "On hover"
+   toggle of the card option. */
+:root.rs-sections-chip #left-sidebar {
+    --height-sidebar-section-header: 2.5em; /* 40px at 16px/1em */
+    --font-weight-sidebar-heading: 700;
+    --size-sidebar-title-chevron: 1em;
+    --color-sidebar-title-chevron: var(--color-icon-sidebar-row);
+
+    :is(
+        #views-label-container,
+        #direct-messages-section-header,
+        .stream-list-subsection-header
+    ) {
+        &::before,
+        &::after {
+            content: "";
+            grid-row: 1;
+            place-self: center;
+            pointer-events: none;
+        }
+
+        &::before {
+            width: 1.5em; /* 24px at 16px/1em */
+            height: 1.5em;
+            border-radius: 0.4375em; /* 7px at 16px/1em */
+            background-color: light-dark(
+                color-mix(
+                    in oklab,
+                    var(--color-sidebar-section-hue) 17%,
+                    transparent
+                ),
+                color-mix(
+                    in oklab,
+                    var(--color-sidebar-section-hue) 30%,
+                    transparent
+                )
+            );
+        }
+
+        &::after {
+            width: 0.875em; /* 14px at 16px/1em */
+            height: 0.875em;
+            background-color: color-mix(
+                in oklab,
+                var(--color-sidebar-section-hue) 72%,
+                var(--color-text-sidebar-row)
+            );
+            mask: var(--mask-sidebar-section-icon) center / contain no-repeat;
+        }
+    }
+
+    #views-label-container {
+        --mask-sidebar-section-icon: url("../icons/house.svg");
+    }
+
+    #direct-messages-section-header {
+        --mask-sidebar-section-icon: url("../icons/message-square.svg");
+    }
+
+    :is(#views-label-container, #direct-messages-section-header) {
+        &::before,
+        &::after {
+            grid-column: 2;
+        }
+    }
+
+    .stream-list-subsection-header {
+        --mask-sidebar-section-icon: url("../icons/folder.svg");
+
+        &::before,
+        &::after {
+            grid-area: arrow;
+        }
+    }
+
+    #stream-list-pinned-streams-container .stream-list-subsection-header {
+        --mask-sidebar-section-icon: url("../icons/pin.svg");
+    }
+
+    #stream-list-normal-streams-container .stream-list-subsection-header {
+        --mask-sidebar-section-icon: url("../icons/hash.svg");
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    :root:is(.rs-sections-title, .rs-sections-card.rs-chevron-hover)
+    :root:is(
+            .rs-sections-title,
+            .rs-sections-card.rs-chevron-hover,
+            .rs-sections-chip
+        )
         #left-sidebar
         .left-sidebar-title::after,
     :root.rs-sections-icon
