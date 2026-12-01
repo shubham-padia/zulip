@@ -1352,6 +1352,25 @@
         hsl(228deg 30% 92% / 8%)
     );
     --color-search-icons: light-dark(hsl(222deg 14% 38%), hsl(225deg 14% 70%));
+    /* Top bar options. The hairline under the title row when the
+       title sits in the message card. */
+    --color-topbar-divider: light-dark(
+        hsl(228deg 25% 25% / 10%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    /* A search field inside the message card: one neutral step
+       off the sheet, with a hairline. */
+    --color-topbar-field: light-dark(hsl(228deg 33% 96%), hsl(230deg 12% 17%));
+    --color-topbar-field-hover: light-dark(
+        hsl(228deg 30% 94%),
+        hsl(230deg 12% 19%)
+    );
+    /* The neutral tile or chip behind a view or conversation icon
+       in the title; channels use a tint of their own color. */
+    --color-topbar-icon-tile: light-dark(
+        hsl(228deg 30% 30% / 7%),
+        hsl(0deg 0% 100% / 8%)
+    );
     --color-background-image-loader: light-dark(
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 10%)

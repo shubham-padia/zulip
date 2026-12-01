@@ -62,6 +62,14 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "topbar",
+        label: "Top bar",
+        options: [
+            ["attached", "Attached"],
+            ["current", "Current"],
+        ],
+    },
+    {
         key: "pills",
         label: "Pills",
         options: [

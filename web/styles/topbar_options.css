@@ -1,0 +1,253 @@
+/* Design options for the top bar: the view title, the search box
+   and the controls beside them, chosen with the restyle switcher.
+   Each option is scoped to a root class. The current option keeps
+   the styles in zulip.css, message_view_header.css and search.css
+   as they are. */
+
+/* Shared by the redesigned options. */
+:root.rs-topbar-attached {
+    /* A description too long for its room fades out, rather than
+       ending in an ellipsis after a cut word. The box runs to the
+       search box, so a short description never reaches the fade. */
+    #message_view_header .narrow_description:not(.view-description-extended) {
+        text-overflow: clip;
+        mask-image: linear-gradient(
+            to right,
+            hsl(0deg 0% 0%) calc(100% - 2.5em),
+            transparent
+        );
+    }
+
+    /* The open search box is a popover: rounder, with a little room
+       above and below the suggestions, and taller rows. */
+    @media (width >= $sm_min) {
+        #searchbox .navbar-search.expanded {
+            border-radius: 14px;
+        }
+
+        #searchbox .typeahead.dropdown-menu {
+            border-radius: 0 0 14px 14px;
+        }
+    }
+
+    #searchbox .typeahead.dropdown-menu {
+        padding-block: 0.375em; /* 6px at 16px/1em */
+    }
+
+    #searchbox .typeahead-menu .simplebar-content > li > a {
+        padding-block: 0.4375em; /* 7px at 16px/1em */
+        border-radius: 8px;
+    }
+}
+
+/* Icons in the title sit on a small rounded tile: neutral for views
+   and conversations, a tint of the channel color for channels. */
+:root.rs-topbar-attached #message_view_header {
+    .message-header-stream-settings-button,
+    .navbar_title {
+        /* Room after the title, for the hover fill below. */
+        padding-right: 0.5714em; /* 8px at 14px/1em */
+
+        .navbar-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 1.7143em; /* 24px at 14px/1em */
+            height: 1.7143em;
+            /* Keeps the icon centered over the recipient bar's icon
+               below it: the tile is 10px wider than the icon. */
+            margin: 0 0.5714em 0 0.1429em; /* 8px and 2px at 14px/1em */
+            line-height: 1;
+            border-radius: 6px;
+            background-color: var(--color-topbar-icon-tile);
+        }
+    }
+
+    /* The channel color is often light, so the icon mixes it with
+       the title ink to stay legible in both themes. */
+    .message-header-stream-settings-button .navbar-icon {
+        color: color-mix(
+            in oklab,
+            var(--color-navbar-channel) 72%,
+            var(--color-text-message-view-header)
+        );
+        background-color: color-mix(
+            in oklab,
+            var(--color-navbar-channel) 18%,
+            transparent
+        );
+    }
+
+    /* The channel title is a link to the channel's settings, so it
+       gets a rounded hover fill, inset from the top and bottom of
+       the bar. The fill is drawn behind the title, so that the
+       title keeps its line height and baseline. */
+    .message-header-stream-settings-button {
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0.4286em 0; /* 6px at 14px/1em */
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+        &:hover::before {
+            background-color: var(--color-header-button-hover);
+        }
+    }
+}
+
+/* Attached: the title row is the top of the message card. The card
+   starts a little below the top of the window, holds the title,
+   the description and the search box, and has a hairline under
+   them. The logo and the controls stay on the canvas beside it. */
+:root.rs-topbar-attached {
+    /* The canvas above the card. */
+    --topbar-inset: 8px;
+    --navbar-fixed-height: calc(
+        var(--header-height) + var(--navbar-alerts-wrapper-height) +
+            var(--topbar-inset)
+    );
+
+    /* The navbar paints nothing: the canvas shows on the body around
+       the card, and the card's top shows through over the message
+       column, where the strip below paints it. */
+    .header {
+        padding-top: var(--topbar-inset);
+        background: none;
+        box-shadow: none;
+    }
+
+    /* The strip at the top of the message column paints the card's
+       top under the navbar: the canvas above it and outside its
+       rounded corners, the sheet with its hairline edge, and the
+       divider under the title row. It is opaque, so messages that
+       scroll up under the navbar are hidden. Corners have a 12px
+       radius, drawn as in the strip in zulip.css. */
+    .app-main .column-middle::before {
+        --height-topbar-card-top: calc(
+            var(--navbar-fixed-height) - var(--navbar-alerts-wrapper-height) +
+                1px
+        );
+
+        top: var(--navbar-alerts-wrapper-height);
+        height: var(--height-topbar-card-top);
+        margin-bottom: calc(-1 * var(--height-topbar-card-top));
+        background-color: var(--color-background-canvas);
+        background-image:
+            linear-gradient(
+                var(--color-topbar-divider),
+                var(--color-topbar-divider)
+            ),
+            radial-gradient(
+                circle at 100% 100%,
+                var(--color-background) 11.5px,
+                var(--color-message-sheet-edge) 12px,
+                var(--color-message-sheet-edge) 13px,
+                transparent 13.5px
+            ),
+            radial-gradient(
+                circle at 0 100%,
+                var(--color-background) 11.5px,
+                var(--color-message-sheet-edge) 12px,
+                var(--color-message-sheet-edge) 13px,
+                transparent 13.5px
+            ),
+            linear-gradient(
+                var(--color-message-sheet-edge),
+                var(--color-message-sheet-edge)
+            ),
+            linear-gradient(var(--color-background), var(--color-background)),
+            linear-gradient(var(--color-background), var(--color-background)),
+            linear-gradient(
+                var(--color-message-sheet-edge),
+                var(--color-message-sheet-edge)
+            ),
+            var(--background-image-canvas);
+        background-position:
+            1px 100%,
+            left 0 top var(--topbar-inset),
+            right 0 top var(--topbar-inset),
+            13px var(--topbar-inset),
+            13px calc(var(--topbar-inset) + 1px),
+            1px calc(var(--topbar-inset) + 13px),
+            0 calc(var(--topbar-inset) + 13px),
+            0 0;
+        background-size:
+            calc(100% - 2px) 1px,
+            13px 13px,
+            13px 13px,
+            calc(100% - 26px) 1px,
+            calc(100% - 26px) 12px,
+            calc(100% - 2px) 100%,
+            100% 100%,
+            auto;
+        background-repeat: no-repeat;
+        background-attachment:
+            scroll, scroll, scroll, scroll, scroll, scroll, scroll, fixed;
+        mask-image: none;
+    }
+
+    /* Where a sidebar is hidden, or shows only as an overlay, the
+       card runs under the navbar's side columns: pull the logo and
+       the controls inside the card's edges. */
+    .hide-right-sidebar .header-main .column-right {
+        right: var(--width-middle-column-gutter);
+    }
+
+    .hide-left-sidebar .header-main .column-left {
+        left: var(--width-middle-column-gutter);
+    }
+
+    @container header-container (width < $cq_xl_min) {
+        .header-main .column-right {
+            right: var(--width-middle-column-gutter);
+        }
+    }
+
+    @container header-container (width > $cq_md_min) {
+        .hide-left-sidebar #navbar-middle {
+            margin-left: calc(
+                var(--middle-column-left-margin-fluid-layout) +
+                    var(--width-middle-column-gutter)
+            );
+        }
+    }
+
+    @container header-container (width < $cq_md_min) {
+        #navbar-middle {
+            margin-left: var(--width-middle-column-gutter);
+        }
+    }
+
+    /* The search box sits inside the card's right edge. */
+    .top-navbar-container {
+        margin-right: calc(
+            var(--search-box-width) + var(--navbar-content-righthand-offset) +
+                8px
+        );
+    }
+
+    #searchbox .navbar-search:not(.expanded) {
+        right: 8px;
+        /* A field on the sheet: one neutral step off it, with a
+           hairline. */
+        background-color: var(--color-topbar-field);
+
+        &:hover {
+            background-color: var(--color-topbar-field-hover);
+        }
+    }
+
+    /* Opened, the search box grows to the left from where it was,
+       up to a readable width, rather than across the whole card. */
+    @media (width >= $md_min) {
+        #searchbox .navbar-search.expanded {
+            left: auto;
+            right: 8px;
+            width: min(calc(100% - 16px), 45em);
+        }
+    }
+}
