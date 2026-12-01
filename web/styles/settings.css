@@ -1715,23 +1715,33 @@ label.preferences-radio-choice-label {
 }
 
 /* -- new settings overlay -- */
-/* The overlay frame: a white surface with a hairline ring and a soft
-   drop shadow. The extra ID raises specificity above the shared
-   overlay `box-shadow` rule in app_components.css, which is `none` in
-   the light theme. */
+/* The overlay frame: a white surface with a hairline ring and a
+   layered shadow (a tight contact shadow under a wide, soft one).
+   The extra ID raises specificity above the shared overlay
+   `box-shadow` rule in app_components.css, which is `none` in the
+   light theme. */
 #settings_overlay_container #settings_page {
     box-shadow:
         0 0 0 1px var(--color-outline-settings-overlay),
-        0 12px 40px var(--color-shadow-settings-overlay);
+        0 2px 6px var(--color-shadow-settings-overlay-contact),
+        0 24px 64px -12px var(--color-shadow-settings-overlay);
 }
 
 #settings_page {
-    height: 95vh;
+    /* A compact frame: 960px wide and at most 820px tall at
+       16px/1em, centred in the viewport. The sidebar and header
+       sizes are scoped here so the channel and group overlays,
+       which share these variables, are not affected. */
+    --settings-sidebar-width: 15em; /* 240px at 16px/1em */
+    --settings-overlay-header-height: 3em; /* 48px at 16px/1em */
+    --settings-overlay-frame-height: min(88vh, 51.25em);
+
+    height: var(--settings-overlay-frame-height);
     width: 97vw;
-    max-width: 73.1429em; /* 1024px at 14px em */
-    margin: 2.5vh auto;
+    max-width: 60em; /* 960px at 16px/1em */
+    margin: calc((100vh - var(--settings-overlay-frame-height)) / 2) auto 0;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     /* The ID selector overrides the grey `.overlay .overlay-container`
        background from app_components.css. */
     background-color: var(--color-background-settings-overlay);
@@ -1752,8 +1762,9 @@ label.preferences-radio-choice-label {
         margin: 10px 0;
     }
 
-    /* The settings navigation column is styled like the app's left
-       sidebar: the app's grey background, with borderless rows. */
+    /* The settings navigation column sits on the app's grey
+       background, like the left sidebar, separated from the
+       content by a hairline. */
     .sidebar-wrapper {
         float: left;
         position: relative;
@@ -1768,18 +1779,19 @@ label.preferences-radio-choice-label {
             height: var(--settings-overlay-header-height);
             display: flex;
             align-items: center;
-            /* 8px at 15px/1em */
-            padding: 0 0.5333em;
+            /* 0 12px at 16px/1em */
+            padding: 0 0.75em;
 
             /* The Personal / Organization switch, styled like
-               Zulip's tab picker component (.tab-picker). */
+               Zulip's tab picker component (.tab-picker), with the
+               selected tab's label in the brand colour. */
             .tab-switcher {
                 flex: 1 1 auto;
                 display: flex;
-                gap: var(--grid-gap-tab-picker);
+                gap: 2px;
                 margin: 0;
-                padding: 1px;
-                border-radius: 5px;
+                padding: 2px;
+                border-radius: 7px;
                 background-color: var(--color-background-tab-picker-container);
 
                 .ind-tab {
@@ -1787,14 +1799,18 @@ label.preferences-radio-choice-label {
                     width: auto;
                     min-width: 0;
                     margin: 0;
-                    padding: 0.2em 0.4667em; /* 3px 7px at 15px/1em */
-                    line-height: 1.25;
-                    border: 1px solid transparent;
-                    border-radius: 4px;
+                    /* 28px tall: 4px 8px at 15px/1em, 20px line */
+                    padding: 0.2667em 0.5333em;
+                    font-size: 0.9375em; /* 15px at 16px/1em */
+                    font-weight: 500;
+                    line-height: 1.3333;
+                    border: none;
+                    border-radius: 5px;
                     background-color: transparent;
-                    color: var(--color-text-default);
+                    color: var(--color-text-settings-secondary);
 
                     &:not(.selected):hover {
+                        color: var(--color-text-default);
                         background-color: var(
                             --color-background-tab-picker-tab-option-hover
                         );
@@ -1810,10 +1826,11 @@ label.preferences-radio-choice-label {
                         background-color: var(
                             --color-background-tab-picker-selected-tab
                         );
-                        border-color: var(
-                            --color-outline-tab-picker-tab-option
-                        );
-                        color: var(--color-text-default);
+                        box-shadow:
+                            0 0 0 1px var(--color-outline-tab-picker-tab-option),
+                            0 1px 2px
+                                var(--color-shadow-settings-overlay-contact);
+                        color: var(--color-text-settings-nav-current-row);
                     }
                 }
             }
@@ -1842,25 +1859,26 @@ label.preferences-radio-choice-label {
         }
 
         /* Rows look like the left sidebar's navigation rows:
-           borderless, rounded, with a tinted hover and the current
-           row raised on a white chip with a hairline ring. */
+           borderless and rounded, with a tinted hover. */
         .sidebar-list {
-            /* 4px 8px 24px at 15px/1em */
-            padding: 0.2667em 0.5333em 1.6em;
+            /* 4px 8px 24px at 16px/1em */
+            padding: 0.25em 0.5em 1.5em;
         }
 
         .sidebar-item {
+            position: relative;
             display: grid;
             grid-template:
                 "starting-anchor-element row-content ending-anchor-element" auto /
                 1.25em minmax(0, 1fr) auto;
             align-items: center;
-            column-gap: 0.5em;
+            column-gap: 0.6667em;
             margin-bottom: 1px;
-            /* 5px 8px at 15px/1em */
-            padding: 0.3333em 0.5333em;
-            border-radius: 5px;
-            line-height: 1.25;
+            /* 32px rows: 6px 10px at 15px/1em around a 20px line */
+            padding: 0.4em 0.6667em;
+            font-size: 0.9375em; /* 15px at 16px/1em */
+            line-height: 1.3333;
+            border-radius: 6px;
             color: var(--color-text-sidebar-row);
             outline: none;
             cursor: pointer;
@@ -1869,22 +1887,43 @@ label.preferences-radio-choice-label {
                 background-color: var(--color-background-navigation-item-hover);
             }
 
+            /* The current row: a quiet brand tint, a brand icon, and
+               a short brand accent bar on its leading edge, so the
+               active section reads at a glance. */
             &.active {
-                background-color: var(--color-background-active-narrow-filter);
-                box-shadow: 0 0 0 1px
-                    var(--color-outline-settings-nav-current-row);
-                color: var(--color-text-active-narrow-filter);
+                background-color: var(
+                    --color-background-settings-nav-current-row
+                );
+                color: var(--color-text-settings-nav-current-row);
+                font-weight: 500;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0.4667em;
+                    bottom: 0.4667em;
+                    width: 3px;
+                    border-radius: 0 3px 3px 0;
+                    background-color: var(
+                        --color-accent-settings-nav-current-row
+                    );
+                }
 
                 &:hover {
                     background-color: var(
-                        --color-background-hover-narrow-filter
+                        --color-background-settings-nav-current-row-hover
                     );
+                }
+
+                .sidebar-item-icon {
+                    color: var(--color-accent-settings-nav-current-row);
                 }
             }
 
             &:focus-visible {
-                outline: 1px solid var(--color-outline-focus);
-                outline-offset: -1px;
+                outline: 2px solid var(--color-outline-focus);
+                outline-offset: -2px;
             }
 
             .sidebar-item-icon {
@@ -1899,9 +1938,9 @@ label.preferences-radio-choice-label {
             }
 
             .locked {
-                font-size: 0.9333em; /* 14px at 15px/1em */
+                font-size: 0.8667em; /* 13px at 15px/1em */
                 text-align: center;
-                color: var(--color-text-settings-field-hint);
+                color: var(--color-text-settings-secondary);
             }
         }
 
@@ -1950,10 +1989,10 @@ label.preferences-radio-choice-label {
             min-width: 0;
             margin: 0;
             text-align: center;
-            /* 16px at 15px/1em */
-            font-size: 1.0667em;
+            font-size: 1em;
             font-weight: 600;
             line-height: 1.25;
+            letter-spacing: -0.005em;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1963,7 +2002,7 @@ label.preferences-radio-choice-label {
            breadcrumb after the "Personal settings" prefix. */
         & h1 .section {
             font-weight: 400;
-            color: var(--color-text-settings-header-crumb);
+            color: var(--color-text-settings-secondary);
         }
 
         /* Close button, styled like Zulip's neutral square icon
@@ -1973,10 +2012,10 @@ label.preferences-radio-choice-label {
             display: flex;
             align-items: center;
             justify-content: center;
-            /* 32px at 15px/1em */
-            width: 2.1333em;
-            height: 2.1333em;
-            border-radius: 4px;
+            /* 32px at 16px/1em */
+            width: 2em;
+            height: 2em;
+            border-radius: 6px;
             color: var(--color-text-neutral-icon-button);
             cursor: pointer;
 
@@ -1996,7 +2035,7 @@ label.preferences-radio-choice-label {
         }
 
         .exit-sign {
-            font-size: 1.5em;
+            font-size: 1.375em;
             font-weight: 400;
             line-height: 1;
             cursor: pointer;
@@ -2016,8 +2055,9 @@ label.preferences-radio-choice-label {
             box-sizing: border-box;
             justify-content: flex-start;
             gap: 0.5em;
-            /* 0 8px 0 18px at 15px/1em */
-            padding: 0 0.5333em 0 1.2em;
+            /* 0 8px 0 32px at 16px/1em, so the title lines up with
+               the section content below. */
+            padding: 0 0.5em 0 2em;
             border-bottom: 1px solid var(--color-border-settings-overlay);
 
             & h1 {

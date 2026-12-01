@@ -1672,13 +1672,48 @@
         hsl(0deg 0% 0% / 22%),
         hsl(0deg 0% 0% / 55%)
     );
-    --color-outline-settings-nav-current-row: light-dark(
-        hsl(0deg 0% 0% / 6%),
-        hsl(0deg 0% 100% / 6%)
+    /* A tighter contact shadow under the wide, soft one, so the
+       frame reads as a layered surface. */
+    --color-shadow-settings-overlay-contact: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 0% / 35%)
     );
-    --color-text-settings-header-crumb: light-dark(
-        hsl(0deg 0% 40%),
-        hsl(0deg 0% 64%)
+    /* The current settings nav row: a quiet tint of Zulip's brand
+       purple, with a solid brand accent bar and brand icon. */
+    --color-background-settings-nav-current-row: light-dark(
+        hsl(254deg 99% 68% / 12%),
+        hsl(246deg 96% 79% / 13%)
+    );
+    --color-background-settings-nav-current-row-hover: light-dark(
+        hsl(254deg 99% 68% / 17%),
+        hsl(246deg 96% 79% / 18%)
+    );
+    --color-accent-settings-nav-current-row: light-dark(
+        hsl(254deg 99% 68%),
+        hsl(246deg 96% 79%)
+    );
+    --color-text-settings-nav-current-row: light-dark(
+        hsl(264deg 95% 34%),
+        hsl(244deg 96% 88%)
+    );
+    /* Secondary text in settings: section lead paragraphs,
+       help icons and the header breadcrumb. */
+    --color-text-settings-secondary: light-dark(
+        hsl(240deg 4% 42%),
+        hsl(240deg 5% 66%)
+    );
+    /* Hairline rings that give quiet action buttons a crisp edge. */
+    --color-border-settings-button-neutral: light-dark(
+        hsl(0deg 0% 0% / 13%),
+        hsl(0deg 0% 100% / 13%)
+    );
+    --color-border-settings-button-brand: light-dark(
+        hsl(254deg 99% 68% / 38%),
+        hsl(246deg 96% 79% / 30%)
+    );
+    --color-border-settings-button-danger: light-dark(
+        hsl(4deg 75% 53% / 32%),
+        hsl(5deg 98% 65% / 30%)
     );
     --color-border-settings-subsection-divider: light-dark(
         hsl(0deg 0% 0% / 8%),
