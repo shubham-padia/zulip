@@ -555,4 +555,14 @@
     .stream_topic_separator {
         display: none;
     }
+
+    /* Close the separator's column, and space the icon from the
+       topic as it is spaced from the channel name elsewhere. */
+    .message-header-contents {
+        grid-template-columns: auto 0 auto 1fr auto auto;
+    }
+
+    .stream_topic {
+        padding-left: 4px;
+    }
 }
