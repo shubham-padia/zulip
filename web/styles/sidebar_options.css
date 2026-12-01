@@ -39,6 +39,9 @@
         --color-background-sidebar-action-heading-hover: var(
             --color-background-sidebar-row-hover-glass
         );
+        --color-background-navigation-item-hover: var(
+            --color-background-sidebar-row-hover-glass
+        );
         --color-background-sidebar-action-hover: var(
             --color-background-sidebar-icon-button-hover
         );
@@ -88,11 +91,22 @@
     .invite-user-shortcut,
     #subscribe-to-more-streams,
     .left-sidebar-topic-search-hint-link,
-    .zoomed-new-topic {
+    .zoomed-new-topic,
+    #stream_filters .narrow-filter,
+    .stream-list-toggle-inactive-or-muted-channels,
+    .left-sidebar-navigation-condensed-item {
         &,
         &:hover {
             border-radius: 6px;
         }
+    }
+
+    /* The section toggles' focus rings follow the rounded shapes
+       around them. */
+    #toggle-top-left-navigation-area-icon,
+    #toggle-direct-messages-section-icon,
+    .stream-list-section-toggle {
+        border-radius: 4px;
     }
 
     /* Only the row that names the current view is selected, as in a
