@@ -2071,6 +2071,50 @@ label.preferences-radio-choice-label {
         }
     }
 }
+/* Dropdown widget buttons share the input look, so that they line
+   up with the selects and text inputs around them. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .dropdown-widget-button {
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-visible {
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+
+        &:disabled {
+            background-color: var(
+                --color-background-disabled-dropdown-widget-button
+            );
+        }
+
+        .zulip-icon-chevron-down {
+            color: var(--color-text-neutral-icon-button);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .dropdown-widget-button {
+            transition: none;
+        }
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
