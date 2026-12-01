@@ -708,11 +708,17 @@
 
             &:hover,
             &:focus-visible {
-                outline: 0;
                 color: var(--color-message-action-interactive);
                 background-color: var(
                     --color-background-message-actions-pill-hover
                 );
+            }
+
+            /* The hover tint alone is too faint to find keyboard
+               focus by, so keyboard focus also gets a ring. */
+            &:focus-visible {
+                outline: 2px solid var(--color-outline-focus);
+                outline-offset: -2px;
             }
 
             /* Separate hover colors for stars */
