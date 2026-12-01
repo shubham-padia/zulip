@@ -836,6 +836,14 @@
         font-weight: var(--font-weight-sidebar-name);
         letter-spacing: var(--letter-spacing-sidebar-name, normal);
     }
+
+    /* The current row is one step heavier than its neighbors, as
+       topics with unread messages are: its fill and accent ink
+       already mark it, and a semibold label reads as too heavy. */
+    #left-sidebar
+        :is(li.active-filter, li.top-left-active-filter, li.active-sub-filter) {
+        font-weight: calc(var(--font-weight-sidebar-name) + 50) !important;
+    }
 }
 
 /* Unread count options for both sidebars. With quiet counts, every
