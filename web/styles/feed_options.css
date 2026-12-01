@@ -314,6 +314,15 @@
     --feed-first-row-gap: 1px;
     --feed-last-row-gap: 1px;
 
+    /* A stuck header's contents start below the gutter, so the
+       gutter can cover headers instead of passing under them. A
+       header pushed out by the next one then slides under the
+       column's top edge, instead of showing as a loose sliver in
+       the gap above the next header. */
+    #top-of-feed-gutter {
+        z-index: 5;
+    }
+
     .message-feed {
         /* Raised recipient headers, and message tiles a step off the
            column. Data previews inside a tile fade into its color. */
@@ -328,10 +337,16 @@
             --color-background-feed-tile
         );
 
-        /* The header floats over the column, aligned with the tiles;
-           the strip below it covers tiles scrolling under it. */
+        /* The header floats over the column, aligned with the tiles.
+           Below its top gap, its box paints the column, so that the
+           strip beside and below the header covers tiles scrolling
+           under it. */
         .message_header {
             padding: var(--feed-group-gap) 8px 0.25em;
+            background: linear-gradient(
+                transparent var(--feed-group-gap),
+                var(--color-background) var(--feed-group-gap)
+            );
 
             .message-header-contents {
                 border: 1px solid var(--color-border-feed);
