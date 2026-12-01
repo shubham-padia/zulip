@@ -1966,6 +1966,14 @@
             /* 12px 12px 0 at 16px/1em */
             padding: 0.75em 0.75em 0;
             gap: 0.375em;
+            /* Keep the tabs, sort toggle and + button on one row. */
+            flex-wrap: nowrap;
+
+            > .tab-switcher:first-child .ind-tab {
+                min-width: 0;
+                /* 10px at 16px/1em */
+                padding: 0 0.625em;
+            }
         }
     }
 

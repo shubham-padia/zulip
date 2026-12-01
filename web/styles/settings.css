@@ -2187,8 +2187,12 @@ label.preferences-radio-choice-label {
                 }
             }
 
-            &:focus-visible {
-                outline: 2px solid var(--color-outline-focus);
+            /* Zulip moves focus to the current row when the section
+               changes, so a ring there would be shown all the time;
+               the brand tint already marks it. Other rows get a
+               brand ring for keyboard focus. */
+            &:focus-visible:not(.active) {
+                outline: 2px solid var(--color-outline-settings-input-focus);
                 outline-offset: -2px;
             }
 
