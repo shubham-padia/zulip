@@ -2326,6 +2326,24 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Legacy `.tip` boxes take the colours and shape of Zulip's info
+   banner, at the base font size, so they match the banners shown
+   elsewhere in settings. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .tip {
+        /* 6px 10px at 16px/1em */
+        padding: 0.375em 0.625em;
+        font-size: 1em;
+        line-height: 1.4;
+        color: var(--color-text-info-banner);
+        background-color: var(--color-background-info-banner);
+        border-color: var(--color-border-info-banner);
+        border-radius: 6px;
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
