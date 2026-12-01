@@ -1991,28 +1991,28 @@ div.topic_edit_spinner .loading_indicator_spinner {
 @keyframes sidebar-slide-in-left {
     from {
         opacity: 0;
-        transform: translateX(-24px);
+        transform: translateX(-12px);
     }
 }
 
 @keyframes sidebar-slide-out-left {
     to {
         opacity: 0;
-        transform: translateX(-24px);
+        transform: translateX(-12px);
     }
 }
 
 @keyframes sidebar-slide-in-right {
     from {
         opacity: 0;
-        transform: translateX(24px);
+        transform: translateX(12px);
     }
 }
 
 @keyframes sidebar-slide-out-right {
     to {
         opacity: 0;
-        transform: translateX(24px);
+        transform: translateX(12px);
     }
 }
 
