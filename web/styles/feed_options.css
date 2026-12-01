@@ -137,6 +137,48 @@
         .bookend {
             margin-inline: 8px;
         }
+
+        /* A recipient header's text starts where the sender names
+           start, and its icon is centered over the avatars. The
+           offsets run from the inside of the header's border:
+           `--feed-header-shift` is how far the messages' rows start
+           right of that, then 18px reach the avatar (the 2px marker
+           column and 6px padding before the message fill, and the
+           fill's 10px padding). The header's text is 1.0714em of the
+           message font size, so the message box's em sizes are
+           scaled back to it. */
+        --feed-header-shift: 0px;
+
+        .message_header .message-header-contents {
+            /* Half of the 1.05em channel and DM icons. */
+            --feed-header-icon-half: 0.525em;
+            --feed-header-avatar-center: calc(
+                var(--feed-header-shift) + 18px +
+                    var(--message-box-avatar-width) / 2 / 1.0714
+            );
+            --feed-header-text-start: calc(
+                var(--feed-header-shift) + 18px +
+                    var(--message-box-avatar-column-width) / 1.0714
+            );
+            --feed-header-icon-gap: calc(
+                var(--feed-header-text-start) -
+                    var(--feed-header-avatar-center) -
+                    var(--feed-header-icon-half)
+            );
+        }
+
+        .message_header .stream_label {
+            padding-left: calc(
+                var(--feed-header-avatar-center) - var(--feed-header-icon-half)
+            );
+            gap: var(--feed-header-icon-gap);
+        }
+
+        /* In a channel or topic narrow, the topic follows the icon;
+           the channel label's 2px right padding is part of the gap. */
+        .channel-narrow-message-list .message_header_stream .stream_topic {
+            padding-left: calc(var(--feed-header-icon-gap) - 2px);
+        }
     }
 }
 
@@ -435,6 +477,10 @@
         --color-background-private-message-content: var(
             --color-background-feed-tile
         );
+
+        /* The rows start at the column's edge, left of the header's
+           8px inset and 1px border. */
+        --feed-header-shift: -9px;
 
         /* The header floats over the column, aligned with the tiles.
            Below its top gap, its box paints the column, so that the
