@@ -1095,6 +1095,58 @@ input[type="checkbox"] {
     max-height: calc(95vh - 280px);
 }
 
+/* Tidy settings tables: a single hairline-bordered container with a lightly
+   tinted header row, hairline row dividers instead of stripes, and the
+   app's navigation hover colour on rows. */
+#settings_page .progressive-table-wrapper {
+    box-sizing: border-box;
+    margin-bottom: 1.25em;
+    border: 1px solid var(--color-border-settings-table);
+    border-radius: 6px;
+
+    .table-striped {
+        margin-bottom: 0;
+
+        & thead {
+            background-color: var(--color-background-settings-table-header);
+        }
+
+        & thead th {
+            /* Override the !important borders in app_components.css. */
+            border-top: 0 !important;
+            border-bottom: 1px solid var(--color-border-settings-table) !important;
+            padding: 0.4375em 0.75em;
+            font-weight: 600;
+            background-color: var(--color-background-settings-table-header);
+
+            &[data-sort]:hover {
+                background-color: var(
+                    --color-background-settings-table-header-sortable-hover
+                );
+            }
+        }
+
+        & td {
+            padding: 0.3125em 0.75em;
+            border-top: 1px solid var(--color-border-settings-table-row);
+            vertical-align: middle;
+        }
+
+        tbody > tr:nth-child(odd) td,
+        tbody > tr:nth-child(even) td {
+            background-color: transparent;
+        }
+
+        tbody > tr:hover > td:not(.empty-table-message) {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        th.actions {
+            padding-right: 0.75em;
+        }
+    }
+}
+
 #admin-default-channels-list .pill {
     &:hover {
         background-color: var(--color-background-input-pill-hover);
