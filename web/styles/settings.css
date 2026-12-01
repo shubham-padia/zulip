@@ -5607,14 +5607,15 @@ input.settings_text_input:disabled {
 }
 
 /* TEMPORARY: settings nav background colour switcher for design
-   review (see settings_overlay.hbs). Ten radio swatches at the foot
+   review (see settings_overlay.hbs). Thirteen radio swatches at the foot
    of the nav list each pick a small theme: the nav column's
    background (some are gradients), its text, icon, row hover and
    current-row chip, the Personal / Organization switch and, for
    some options, the settings accent (selected tab text, current
-   nav icon, focus rings and links) and a header tint. A to D, G
-   and I reuse existing Zulip colour variables; J reuses Zulip's
-   navy values; E, F and H are new colours. Values that are not
+   nav icon, focus rings and links) and a header tint. A to D and
+   I reuse existing Zulip colour variables; G, K and M mix Zulip's
+   brand purple into its surfaces; J reuses Zulip's navy values;
+   E, F, H and L are new colours. Values that are not
    existing variables live in the TEMPORARY
    --color-settings-nav-temp-* variables. Remove this
    whole block, the template block and those variables once an
@@ -5637,12 +5638,33 @@ input.settings_text_input:disabled {
         var(--color-settings-nav-temp-f-top) 0%,
         var(--color-settings-nav-temp-f-bottom) 100%
     );
-    --settings-nav-temp-g: var(
-        --color-background-brand-solid-action-button-active
+    /* G, K and M are brand purple mixed into Zulip's own
+       surfaces, so each theme gets a matching tint: a pale lavender
+       in the light theme and a purple-tinted dark surface in the
+       dark theme (the dark brand colour is a deep purple). */
+    --settings-nav-temp-g: color-mix(
+        in oklch,
+        var(--color-background-brand-solid-action-button) 12%,
+        var(--color-background-settings-overlay)
     );
     --settings-nav-temp-h: var(--color-settings-nav-temp-h-background);
     --settings-nav-temp-i: var(--color-background-direct-mention);
     --settings-nav-temp-j: var(--color-settings-nav-temp-j-background);
+    --settings-nav-temp-k: color-mix(
+        in oklch,
+        var(--color-background-brand-solid-action-button) 18%,
+        var(--color-background)
+    );
+    --settings-nav-temp-l: var(--color-settings-nav-temp-l-background);
+    /* The translucent brand subtle tint fading out over the app
+       grey; the grey is the final (colour) background layer. */
+    --settings-nav-temp-m:
+        linear-gradient(
+            180deg,
+            var(--color-background-brand-subtle-action-button) 0%,
+            transparent 75%
+        ),
+        var(--color-background);
 
     /* B: the content surface (white / overlay grey), so the nav
        and content read as one sheet split by the hairline. A white
@@ -5673,15 +5695,18 @@ input.settings_text_input:disabled {
         --settings-nav-background-end: var(--settings-nav-temp-d);
     }
 
-    /* C, D, E, H and I are tinted, so in the dark theme the opaque
+    /* C, D, E, G, H, I, K and M are tinted, so in the dark theme the opaque
        "active narrow" chip would match the column; raise the
        current row on a translucent white layer instead. */
     &:has(
             #settings-nav-bg-temp-c:checked,
             #settings-nav-bg-temp-d:checked,
             #settings-nav-bg-temp-e:checked,
+            #settings-nav-bg-temp-g:checked,
             #settings-nav-bg-temp-h:checked,
-            #settings-nav-bg-temp-i:checked
+            #settings-nav-bg-temp-i:checked,
+            #settings-nav-bg-temp-k:checked,
+            #settings-nav-bg-temp-m:checked
         ) {
         --settings-nav-row-current: var(
             --color-background-settings-nav-current-row-raised
@@ -5699,14 +5724,14 @@ input.settings_text_input:disabled {
         --settings-header-background: var(--color-settings-nav-temp-e-header);
     }
 
-    /* F, Ink, G, Brand purple and J, Heading navy: dark navs with
+    /* F, Ink, J, Heading navy and L, Dusk purple: dark navs with
        light text in both themes. Rows, chip and switch are
        translucent white layers; the nav hairline is dropped since
        the contrast separates the columns. */
     &:has(
             #settings-nav-bg-temp-f:checked,
-            #settings-nav-bg-temp-g:checked,
-            #settings-nav-bg-temp-j:checked
+            #settings-nav-bg-temp-j:checked,
+            #settings-nav-bg-temp-l:checked
         ) {
         --settings-nav-row-hover: var(--color-settings-nav-temp-on-dark-hover);
         --settings-nav-row-current: var(
@@ -5751,8 +5776,8 @@ input.settings_text_input:disabled {
        themes (it is black in the light theme otherwise). */
     &:has(
             #settings-nav-bg-temp-f:checked,
-            #settings-nav-bg-temp-g:checked,
-            #settings-nav-bg-temp-j:checked
+            #settings-nav-bg-temp-j:checked,
+            #settings-nav-bg-temp-l:checked
         )
         .sidebar-wrapper {
         --color-background-simplebar-scrollbar: var(
@@ -5780,29 +5805,12 @@ input.settings_text_input:disabled {
         );
     }
 
-    /* G, Brand purple: the deep brand purple of Zulip's solid
-       brand buttons (their pressed state in the light theme, the
-       button itself in the dark theme), with white text. */
+    /* G, Soft purple: a pale brand tint over the content surface
+       (see --settings-nav-temp-g), with normal text, the raised
+       chip and the brand accent. */
     &:has(#settings-nav-bg-temp-g:checked) {
         --settings-nav-background: var(--settings-nav-temp-g);
         --settings-nav-background-end: var(--settings-nav-temp-g);
-        --settings-nav-text: var(--color-text-brand-solid-action-button);
-        --settings-nav-icon: var(--color-settings-nav-temp-on-dark-icon);
-        --settings-nav-muted: var(--color-settings-nav-temp-on-dark-muted);
-        --settings-nav-tab-text: var(--color-settings-nav-temp-on-dark-text);
-        --settings-nav-row-current-icon: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --settings-nav-row-current-shadow: var(
-            --color-settings-nav-temp-on-dark-shadow
-        );
-        --settings-nav-focus: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --settings-nav-link: var(--color-settings-nav-temp-on-dark-text-strong);
-        --settings-nav-link-hover: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
     }
 
     /* H, Sand: warm cream with a terracotta accent, and a
@@ -5865,6 +5873,45 @@ input.settings_text_input:disabled {
         );
     }
 
+    /* K, Muted mauve: a dustier, deeper brand tint over the app
+       grey. Normal text, raised chip, brand accent. */
+    &:has(#settings-nav-bg-temp-k:checked) {
+        --settings-nav-background: var(--settings-nav-temp-k);
+        --settings-nav-background-end: var(--settings-nav-temp-k);
+    }
+
+    /* L, Dusk purple: a calm, desaturated mid-dark purple with
+       light text, about as soft as Ink. Icons stay quiet white;
+       the current row, links and focus use the dark theme's brand
+       lavender. */
+    &:has(#settings-nav-bg-temp-l:checked) {
+        --settings-nav-background: var(--settings-nav-temp-l);
+        --settings-nav-background-end: var(--settings-nav-temp-l);
+        --settings-nav-text: var(--color-settings-nav-temp-on-dark-text);
+        --settings-nav-icon: var(--color-settings-nav-temp-on-dark-icon);
+        --settings-nav-muted: var(--color-settings-nav-temp-on-dark-muted);
+        --settings-nav-tab-text: var(--color-settings-nav-temp-on-dark-muted);
+        --settings-nav-row-current-icon: var(
+            --color-settings-nav-temp-f-accent
+        );
+        --settings-nav-row-current-shadow: var(
+            --color-settings-nav-temp-on-dark-shadow
+        );
+        --settings-nav-focus: var(--color-settings-nav-temp-f-accent);
+        --settings-nav-link: var(--color-settings-nav-temp-f-accent);
+        --settings-nav-link-hover: var(
+            --color-settings-nav-temp-f-accent-hover
+        );
+    }
+
+    /* M, Lavender wash: the brand subtle tint fading into the app
+       grey down the column. Normal text, raised chip, brand
+       accent. */
+    &:has(#settings-nav-bg-temp-m:checked) {
+        --settings-nav-background: var(--settings-nav-temp-m);
+        --settings-nav-background-end: var(--color-background);
+    }
+
     /* Pinned to the foot of the scrolling nav list, on a solid
        colour matching the foot of the nav so rows scroll under
        it. */
@@ -5888,7 +5935,7 @@ input.settings_text_input:disabled {
         color: var(--settings-nav-muted);
     }
 
-    /* Two rows of five. */
+    /* Rows of five (three rows for the thirteen options). */
     .settings-nav-bg-temp-options {
         display: grid;
         grid-template-columns: repeat(5, auto);
@@ -5974,6 +6021,18 @@ input.settings_text_input:disabled {
 
     #settings-nav-bg-temp-j + .settings-nav-bg-temp-swatch {
         background: var(--settings-nav-temp-j);
+    }
+
+    #settings-nav-bg-temp-k + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-k);
+    }
+
+    #settings-nav-bg-temp-l + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-l);
+    }
+
+    #settings-nav-bg-temp-m + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-m);
     }
 
     .settings-nav-bg-temp-option:hover .settings-nav-bg-temp-swatch {

@@ -1786,8 +1786,8 @@
     --color-settings-nav-temp-f-muted: hsl(230deg 12% 64%);
     --color-settings-nav-temp-f-accent: hsl(246deg 96% 79%);
     --color-settings-nav-temp-f-accent-hover: hsl(246deg 100% 88%);
-    /* Translucent layers shared by the dark navs (F, G, J). G and
-       J take their text, icon and muted colours from these too. */
+    /* Translucent layers shared by the dark navs (F, J, L). J and
+       L take their text, icon and muted colours from these too. */
     --color-settings-nav-temp-on-dark-text: hsl(0deg 0% 100% / 92%);
     --color-settings-nav-temp-on-dark-icon: hsl(0deg 0% 100% / 72%);
     --color-settings-nav-temp-on-dark-muted: hsl(0deg 0% 100% / 70%);
@@ -1845,6 +1845,12 @@
         hsl(211deg 29% 14%)
     );
     --color-settings-nav-temp-j-icon: hsl(216deg 50% 75%);
+    /* L, Dusk purple: a desaturated mid-dark brand-hue purple
+       with light text, in both themes. */
+    --color-settings-nav-temp-l-background: light-dark(
+        hsl(255deg 22% 30%),
+        hsl(255deg 18% 19%)
+    );
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(
         hsl(229deg 12% 88%),
