@@ -238,6 +238,17 @@
         --color-background-stream-message-content: var(--color-background);
         --color-background-private-message-content: var(--color-background);
 
+        /* The space under a group's last message is a margin outside
+           the group, not padding in its last row. A sticky header
+           stays only as long as its group, so it then leaves with
+           the group's last message, instead of lingering over empty
+           padding and stacking on the next header. */
+        --feed-last-row-gap: 0px;
+
+        .recipient_row {
+            margin-bottom: 0.5em; /* 8px at 16px/1em */
+        }
+
         .message_header .message-header-contents {
             border-inline-width: 0;
             border-top-color: var(--color-border-feed);
