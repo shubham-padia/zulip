@@ -38,6 +38,13 @@
     overflow: hidden;
 }
 
+/* The unread dot needs a wider gutter than the bar: the dot, then
+   7px of space before the channel icon. The filters and the column
+   headers follow the same padding, so they stay lined up. */
+:root.rs-unread-dot #recent_view {
+    --recent-view-row-left-padding: 1.125em; /* 18px at 16px/1em */
+}
+
 #recent_view {
     --recent-view-header-channel-column-adjustment: calc(
         var(--recent-view-row-left-padding) +
@@ -597,10 +604,10 @@
         :root.rs-unread-dot & .recent_topic_name::before {
             content: "";
             position: absolute;
-            top: calc(50% - 3px);
-            left: 3px;
-            width: 6px;
-            height: 6px;
+            top: calc(50% - 3.5px);
+            left: 4px;
+            width: 7px;
+            height: 7px;
             background-color: var(--color-unread-dot);
             border-radius: 50%;
         }
