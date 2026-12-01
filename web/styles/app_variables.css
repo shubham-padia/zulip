@@ -1872,6 +1872,30 @@
         hsl(229deg 8% 43%),
         hsl(229deg 8% 66%)
     );
+    /* TEMPORARY: settings table style switcher (see the
+       .settings-table-style-temp block at the end of settings.css).
+       Remove these once a table style is picked; move the chosen
+       style's colours into the tables block above.
+       Style 3: a grey-blue header in the spirit of a channel
+       recipient bar, opaque because the header row is sticky. */
+    --color-background-settings-table-temp-recipient-bar: light-dark(
+        hsl(218deg 30% 91%),
+        hsl(218deg 14% 23%)
+    );
+    --color-background-settings-table-temp-recipient-bar-hover: light-dark(
+        hsl(218deg 30% 87%),
+        hsl(218deg 14% 27%)
+    );
+    /* Style 4: the soft zebra tint for even rows, and the header's
+       slightly stronger bottom border. */
+    --color-background-settings-table-temp-zebra: light-dark(
+        hsl(230deg 25% 97.5%),
+        hsl(0deg 0% 100% / 3%)
+    );
+    --color-border-settings-table-temp-header-strong: light-dark(
+        hsl(229deg 12% 80%),
+        hsl(0deg 0% 100% / 16%)
+    );
     /* Settings restyle: channel and group settings overlays */
     --color-background-two-pane-settings: light-dark(
         hsl(0deg 0% 100%),
