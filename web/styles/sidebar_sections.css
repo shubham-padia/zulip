@@ -287,6 +287,25 @@
     }
 }
 
+/* The card option's section toggles are chevrons at the size and
+   stroke weight of the row icons, in their ink. A chevron pointing
+   down has its ink half a pixel below the middle of its box, which
+   puts it on the middle of the title's lowercase letters. */
+:root.rs-sections-card #left-sidebar {
+    --scale-sidebar-heading-icon: 1;
+    --opacity-sidebar-heading-icon: 1;
+    --opacity-sidebar-heading-hover: 1;
+
+    :is(
+        #toggle-top-left-navigation-area-icon,
+        #toggle-direct-messages-section-icon,
+        .stream-list-section-toggle
+    ) {
+        font-size: var(--left-sidebar-icon-column-width);
+        color: var(--color-icon-sidebar-row);
+    }
+}
+
 /* Divider: a hairline runs above each section after the first,
    and the header starts where the rows start: the chevron sits in
    the column of the row icons, and the title in the column of the
@@ -344,9 +363,10 @@
     }
 }
 
-/* The divider and icon options line every header up with the rows
-   below it, as the source sidebar option does. */
-:root:is(.rs-sections-divider, .rs-sections-icon) #left-sidebar {
+/* The divider, icon and card options line every header up with
+   the rows below it, as the source sidebar option does. */
+:root:is(.rs-sections-divider, .rs-sections-icon, .rs-sections-card)
+    #left-sidebar {
     #views-label-container {
         grid-template-columns:
             var(--left-sidebar-toggle-width-offset)
