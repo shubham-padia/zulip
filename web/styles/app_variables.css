@@ -1796,6 +1796,60 @@
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 10%)
     );
+    /* Focus: a brand border with a soft brand ring. */
+    --color-outline-settings-input-focus: light-dark(
+        hsl(254deg 99% 68%),
+        hsl(246deg 96% 79%)
+    );
+    --color-focus-ring-settings-input: light-dark(
+        hsl(254deg 99% 68% / 22%),
+        hsl(246deg 96% 79% / 28%)
+    );
+    /* Disabled controls: a quiet tint, a lighter hairline and muted
+       text, instead of a grey box at half opacity. */
+    --color-background-settings-input-disabled: light-dark(
+        hsl(240deg 10% 97%),
+        hsl(0deg 0% 100% / 3%)
+    );
+    --color-border-settings-input-disabled: light-dark(
+        hsl(240deg 8% 90%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    --color-text-settings-input-disabled: light-dark(
+        hsl(240deg 4% 55%),
+        hsl(240deg 4% 58%)
+    );
+    --color-text-settings-label-disabled: light-dark(
+        hsl(240deg 4% 46%),
+        hsl(240deg 4% 62%)
+    );
+    --color-border-settings-checkbox-disabled: light-dark(
+        hsl(240deg 6% 82%),
+        hsl(0deg 0% 100% / 16%)
+    );
+    --color-background-settings-checkbox-checked-disabled: light-dark(
+        hsl(254deg 99% 68% / 40%),
+        hsl(246deg 96% 79% / 35%)
+    );
+    --color-background-settings-pill-disabled: light-dark(
+        hsl(240deg 10% 92%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    /* Field hints and descriptions. */
+    --color-text-settings-field-description: light-dark(
+        hsl(240deg 4% 45%),
+        hsl(240deg 5% 65%)
+    );
+    /* The chosen row of a radio group. */
+    --color-background-settings-radio-selected: light-dark(
+        hsl(254deg 99% 68% / 6%),
+        hsl(246deg 96% 79% / 7%)
+    );
+    /* Image upload widgets: these sit over a photo or logo, so they
+       are the same dark scrim in both themes. */
+    --color-background-settings-image-upload-hover: hsl(0deg 0% 0% / 45%);
+    --color-background-settings-image-upload-chip: hsl(0deg 0% 0% / 50%);
+    --color-background-settings-image-upload-chip-hover: hsl(0deg 0% 0% / 70%);
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)

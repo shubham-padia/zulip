@@ -2748,13 +2748,23 @@ label.preferences-radio-choice-label {
 
    Inside the three settings overlays (personal and organization
    settings, and the right-hand detail pane of the channel and group
-   overlays), form controls take the look of Zulip's modern
-   `.input-element` (see inputs.css). We keep a 1px border, rather
-   than switching to an outline, so that the many existing width
-   calculations that subtract the border width still hold. */
+   overlays), form controls share one modern look: a 32px control
+   height, 6px corners, a hairline border, and a crisp focus ring in
+   the brand colour. We keep a 1px border, rather than switching to
+   an outline, so that the many existing width calculations that
+   subtract the border width still hold.
+
+   Disabled controls are calm rather than greyed out: a quiet tinted
+   surface, a lighter hairline, muted (not faded) text and no
+   `opacity`, so that a disabled setting still reads clearly. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
+    /* 32px at 15px/1em. Custom properties keep their em units until
+       they are used, so this scales with each control's font size. */
+    --settings-control-height: 2.1333em;
+    --settings-control-radius: 6px;
+
     .settings_text_input,
     .settings_url_input,
     .settings-textarea,
@@ -2766,35 +2776,66 @@ label.preferences-radio-choice-label {
         color: var(--color-text-input);
         background-color: var(--color-background-input);
         border: var(--input-border-width) solid var(--color-outline-input);
-        border-radius: 4px;
+        border-radius: var(--settings-control-radius);
         box-shadow: none;
         transition: 0.1s linear;
         transition-property: border-color, box-shadow;
 
-        &:hover:not(:disabled) {
+        &:hover:not(:disabled, :focus) {
             border-color: var(--color-outline-input-hover);
         }
 
         &:focus {
             background-color: var(--color-background-input-focus);
-            border-color: var(--color-outline-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
             outline: none;
-            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+
+        &:disabled {
+            color: var(--color-text-settings-input-disabled);
+            /* Safari fades disabled text on its own; keep our colour. */
+            -webkit-text-fill-color: var(--color-text-settings-input-disabled);
+            background-color: var(--color-background-settings-input-disabled);
+            border-color: var(--color-border-settings-input-disabled);
+            opacity: 1;
+            cursor: not-allowed;
         }
     }
 
-    input:is(
-            .settings_text_input,
-            .settings_url_input,
-            .time-limit-custom-input,
-            .realm_jitsi_server_url_custom_input
-        ):disabled,
-    select:is(.settings_select, .list_select):disabled {
-        background-color: var(--color-background-disabled-settings-select);
+    /* Single-line text inputs are content-box sized, so their height
+       is the control height minus padding and border. */
+    .settings_text_input,
+    .settings_url_input,
+    .time-limit-custom-input,
+    .realm_jitsi_server_url_custom_input,
+    .filter_text_input {
+        box-sizing: content-box;
+        height: calc(
+            var(--settings-control-height) - 2 *
+                var(--input-vertical-padding) - 2 *
+                var(--input-border-width)
+        );
+        /* Only the block padding: the side padding stays with each
+           input's own rule (the filter inputs reserve room on the
+           right for their clear button). */
+        padding-block: var(--input-vertical-padding);
+        font-family: inherit;
     }
 
-    .settings-textarea:disabled {
-        background-color: var(--background-color-disabled-textarea);
+    /* Settings selects are also content-box sized (see the comment on
+       `.settings_select` above); only their height changes here. */
+    .settings_select {
+        height: calc(
+            var(--settings-control-height) - 2 *
+                var(--input-vertical-padding) - 2 *
+                var(--input-border-width)
+        );
+        background-position: right 0.5em center;
+    }
+
+    .list_select {
+        background-position: right 0.5em center;
     }
 
     /* Keep the "approaching limit" warning outline on an empty
@@ -2823,38 +2864,64 @@ label.preferences-radio-choice-label {
         }
     }
 }
-/* Dropdown widget buttons share the input look, so that they line
-   up with the selects and text inputs around them. */
+
+/* Dropdown widget buttons share the input look and height, so that
+   they line up with the selects and text inputs around them. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
     .dropdown-widget-button {
+        box-sizing: border-box;
+        min-height: var(--settings-control-height);
+        /* 0 8px at 15px/1em */
+        padding: 0 0.5333em;
+        gap: 0.5em;
         color: var(--color-text-input);
         background-color: var(--color-background-input);
         border-color: var(--color-outline-input);
+        border-radius: var(--settings-control-radius);
         transition: 0.1s linear;
         transition-property: border-color, box-shadow;
 
-        &:hover:not(:disabled) {
+        &:hover:not(:disabled, :focus-visible) {
             border-color: var(--color-outline-input-hover);
         }
 
         &:focus-visible {
-            border-color: var(--color-outline-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
             outline: none;
-            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
         }
 
         &:disabled {
-            background-color: var(
-                --color-background-disabled-dropdown-widget-button
-            );
+            color: var(--color-text-settings-input-disabled);
+            background-color: var(--color-background-settings-input-disabled);
+            border-color: var(--color-border-settings-input-disabled);
+            opacity: 1;
+            cursor: not-allowed;
+
+            .zulip-icon-chevron-down {
+                opacity: 0.5;
+            }
         }
 
         .zulip-icon-chevron-down {
             color: var(--color-text-neutral-icon-button);
         }
     }
+
+    .dropdown-widget-disabled-for-spectators .dropdown-widget-button {
+        opacity: 1;
+    }
+}
+
+/* The dark theme fades these two pages' disabled dropdowns to half
+   opacity with a more specific selector; match it to keep the calm
+   disabled look above. */
+#settings_page
+    :is(#organization-permissions, #organization-settings)
+    .dropdown-widget-button:disabled {
+    opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2867,10 +2934,64 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Field rhythm: 6px from a label to its control, and labels at a
+   crisp medium weight a step below body text. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .settings-field-label,
+    .group-setting-label {
+        /* 6px at 15px/1em */
+        margin-bottom: 0.4em;
+        /* 14px at 15px/1em */
+        font-size: 0.9375em;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--color-text-default);
+    }
+
+    .settings-profile-user-field-hint,
+    .settings-field-hint {
+        max-width: 62ch;
+        color: var(--color-text-settings-field-description);
+        /* 13px at 15px/1em */
+        font-size: 0.875em;
+        line-height: 1.45;
+    }
+
+    /* A profile field's hint sits 2px under its label, and the
+       field's own top margin spaces the control below. */
+    .custom-user-field-label-wrapper .settings-field-label {
+        margin-bottom: 0;
+    }
+
+    .settings-profile-user-field-hint {
+        /* 2px at 13px/1em */
+        margin: 0.1538em 0 0;
+    }
+
+    /* Disabled settings keep a readable, muted label instead of
+       the legacy flat grey. */
+    .control-label-disabled,
+    .group_setting_disabled .group-setting-label {
+        color: var(--color-text-settings-label-disabled);
+    }
+}
+
+#settings_page {
+    /* A run of checkboxes reads as one list, a little tighter than
+       separate fields. 12px at 15px/1em */
+    .settings-checkbox-wrapper:has(+ .settings-checkbox-wrapper) {
+        margin-bottom: 0.8em;
+    }
+}
+
 /* Checkboxes in the style of the todo widget's checkbox: an input
    coloured box with a soft border that fills with the brand colour
-   and a white tick when checked. Keyboard focus keeps a clear
-   focus ring, but a mouse click no longer leaves one behind. */
+   and a white tick when checked. Keyboard focus shows a brand focus
+   ring, but a mouse click no longer leaves one behind. Disabled
+   boxes keep their shape with a lighter border, and a checked
+   disabled box is a soft brand tint rather than half-faded. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
@@ -2879,7 +3000,7 @@ label.preferences-radio-choice-label {
             background-color: var(--color-background-input);
             border-color: var(--color-outline-input-hover);
             transition: 0.1s linear;
-            transition-property: background-color, border-color;
+            transition-property: background-color, border-color, box-shadow;
         }
 
         &:checked ~ .rendered-checkbox {
@@ -2894,15 +3015,29 @@ label.preferences-radio-choice-label {
         }
 
         &:focus-visible ~ .rendered-checkbox {
-            outline: 2px solid var(--color-outline-focus);
-            outline-offset: 1px;
+            border-color: var(--color-outline-settings-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+
+        &:disabled ~ .rendered-checkbox {
+            background-color: var(--color-background-settings-input-disabled);
+            border-color: var(--color-border-settings-checkbox-disabled);
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        &:checked:disabled ~ .rendered-checkbox {
+            background-color: var(
+                --color-background-settings-checkbox-checked-disabled
+            );
+            border-color: transparent;
         }
     }
 
     :is(label.checkbox, .settings-checkbox-wrapper):hover
         input[type="checkbox"]:not(:disabled) {
         &:not(:checked) ~ .rendered-checkbox {
-            border-color: var(--color-outline-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
         }
 
         &:checked ~ .rendered-checkbox {
@@ -2913,6 +3048,10 @@ label.preferences-radio-choice-label {
                 --color-background-brand-solid-action-button-hover
             );
         }
+    }
+
+    .control-label-disabled label.checkbox + label {
+        cursor: not-allowed;
     }
 }
 
@@ -2928,7 +3067,8 @@ label.preferences-radio-choice-label {
 
 /* Radio groups (emoji theme, user list style and default avatar)
    become one input-like box: rows separated by hairlines, a row
-   hover like a sidebar row, and radios in the brand colour. */
+   hover like a sidebar row, the chosen row in a soft brand tint,
+   and radios in the brand colour. */
 #settings_page {
     .settings-highlight-box:is(
         .emojiset_choices,
@@ -2941,12 +3081,13 @@ label.preferences-radio-choice-label {
         overflow: hidden;
         background-color: var(--color-background-input);
         border-color: var(--color-outline-input);
-        border-radius: 4px;
+        border-radius: 8px;
     }
 
     label.preferences-radio-choice-label {
-        /* 7px 10px at 16px/1em */
-        padding: 0.4375em 0.625em;
+        align-items: center;
+        /* 8px 12px at 15px/1em */
+        padding: 0.5333em 0.8em;
         border-bottom-color: var(--color-border-settings-radio-divider);
         cursor: pointer;
 
@@ -2954,11 +3095,26 @@ label.preferences-radio-choice-label {
             background-color: var(--color-background-navigation-item-hover);
         }
 
+        &:has(input:checked) {
+            background-color: var(--color-background-settings-radio-selected);
+        }
+
+        &:has(input:disabled) {
+            color: var(--color-text-settings-label-disabled);
+            cursor: not-allowed;
+        }
+
         & input[type="radio"] {
+            top: 0;
             accent-color: var(--color-background-brand-solid-action-button);
 
             &:focus:not(:focus-visible) {
                 outline: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--color-outline-settings-input-focus);
+                outline-offset: 2px;
             }
         }
     }
@@ -2968,13 +3124,46 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* The theme picker in Preferences: Zulip's tab picker at the
+   control height, with 6px corners and brand icons. */
+#settings_page .tab-picker {
+    /* 32px at 16px/1em, the tab picker's own font size */
+    height: 2em;
+    padding: 2px;
+    border-radius: var(--settings-control-radius);
+
+    .tab-option-content {
+        padding-block: 0;
+        border-radius: 4px;
+
+        & .zulip-icon {
+            color: var(--color-text-settings-field-description);
+        }
+    }
+
+    .tab-option:checked + .tab-option-content .zulip-icon {
+        color: var(--color-background-brand-solid-action-button);
+    }
+
+    .tab-option-content:focus-visible {
+        outline: 2px solid var(--color-outline-settings-input-focus);
+        outline-offset: -2px;
+    }
+
+    .slider {
+        border-radius: 4px;
+    }
+}
+
 /* The font size and line spacing steppers read as one input-like
-   control with square neutral buttons, matching the other inputs. */
+   control at the control height, with square neutral buttons. */
 #settings_page .info-density-controls .button-group {
+    box-sizing: border-box;
+    height: var(--settings-control-height);
     overflow: hidden;
     background-color: var(--color-background-input);
     border-color: var(--color-outline-input);
-    border-radius: 4px;
+    border-radius: var(--settings-control-radius);
 
     .info-density-button-container:is(:first-of-type, :last-of-type)
         .info-density-button {
@@ -2982,11 +3171,21 @@ label.preferences-radio-choice-label {
     }
 
     .info-density-button {
+        height: 100%;
         background-color: transparent;
 
         &:focus-visible {
-            outline: 2px solid var(--color-outline-focus);
+            outline: 2px solid var(--color-outline-settings-input-focus);
             outline-offset: -2px;
+        }
+
+        &:disabled {
+            opacity: 1;
+            cursor: not-allowed;
+
+            .zulip-icon {
+                opacity: 0.35;
+            }
         }
     }
 
@@ -2997,37 +3196,79 @@ label.preferences-radio-choice-label {
     }
 }
 
+#settings_page .information-density-settings.disabled-setting {
+    .button-group {
+        background-color: var(--color-background-settings-input-disabled);
+        border-color: var(--color-border-settings-input-disabled);
+    }
+
+    .display-value {
+        color: var(--color-text-settings-input-disabled);
+        opacity: 1;
+    }
+}
+
 /* Pill inputs (group permission settings, user profile fields, and
    the add subscribers and add members forms) keep Zulip's pill
-   component, with the container taking the input look. */
+   component, with the container taking the input look and height. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
     .pill-container.person_picker {
+        min-height: calc(
+            var(--settings-control-height) - 2 *
+                var(--outer-spacing-input-pill-container) - 2 *
+                var(--input-border-width)
+        );
         background-color: var(--color-background-input);
         border-color: var(--color-outline-input);
+        border-radius: var(--settings-control-radius);
         transition: 0.1s linear;
         transition-property: border-color, box-shadow;
 
         &:hover:not(
                 .invalid,
                 .not-editable-by-user,
-                .group_setting_disabled *
+                .group_setting_disabled *,
+                :focus-within
             ) {
             border-color: var(--color-outline-input-hover);
         }
 
         &:focus-within {
             background-color: var(--color-background-input-focus);
-            border-color: var(--color-outline-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
             outline: none;
-            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
         }
     }
 
+    /* Disabled pickers: a quiet tinted surface and lighter hairline,
+       with the pills kept in shape but muted, and no remove button. */
     .group_setting_disabled .pill-container.person_picker,
     .pill-container.person_picker.not-editable-by-user {
-        background-color: var(--color-background-pill-container-input-disabled);
+        background-color: var(--color-background-settings-input-disabled);
+        border-color: var(--color-border-settings-input-disabled);
+        opacity: 1;
+
+        .pill {
+            color: var(--color-text-settings-input-disabled);
+            background-color: var(--color-background-settings-pill-disabled);
+            cursor: not-allowed;
+
+            .exit {
+                display: none;
+            }
+
+            .pill-image {
+                opacity: 0.7;
+            }
+        }
+
+        .input:first-child:empty::before {
+            color: var(--color-text-settings-input-disabled);
+            opacity: 1;
+        }
     }
 
     /* Keep input_pill.css's invalid state over the colours above. */
@@ -3065,36 +3306,23 @@ label.preferences-radio-choice-label {
     }
 }
 
-/* Field hints sit a step smaller than their labels, in the muted
-   hint colour, so a label, its hint and its input read as one
-   group. */
-#settings_page,
-#subscription_overlay .right,
-#groups_overlay .right {
-    .settings-profile-user-field-hint,
-    .settings-field-hint {
-        color: var(--color-text-settings-field-hint);
-        /* 15px at 16px/1em */
-        font-size: 0.9375em;
-        line-height: 1.3;
-    }
-}
-
 /* Legacy `.tip` boxes take the colours and shape of Zulip's info
-   banner, at the base font size, so they match the banners shown
-   elsewhere in settings. */
+   banner, a step smaller than body text, so they match the banners
+   shown elsewhere in settings. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
     .tip {
-        /* 6px 10px at 16px/1em */
-        padding: 0.375em 0.625em;
-        font-size: 1em;
-        line-height: 1.4;
+        max-width: 62ch;
+        /* 8px 12px at 15px/1em */
+        padding: 0.5333em 0.8em;
+        /* 14px at 15px/1em */
+        font-size: 0.9333em;
+        line-height: 1.45;
         color: var(--color-text-info-banner);
         background-color: var(--color-background-info-banner);
         border-color: var(--color-border-info-banner);
-        border-radius: 6px;
+        border-radius: 8px;
     }
 }
 
