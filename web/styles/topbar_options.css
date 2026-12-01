@@ -66,13 +66,15 @@
 
     /* A description too long for its room fades out, rather than
        ending in an ellipsis after a cut word. The box runs to the
-       search box, so a short description never reaches the fade. */
+       search box, so a short description never reaches the fade.
+       The fade ends a little before the box does, so that the last
+       faint letters keep clear of the search box. */
     #message_view_header .narrow_description:not(.view-description-extended) {
         text-overflow: clip;
         mask-image: linear-gradient(
             to right,
-            hsl(0deg 0% 0%) calc(100% - 2.5em),
-            transparent
+            hsl(0deg 0% 0%) calc(100% - 3em),
+            transparent calc(100% - 0.5em)
         );
     }
 
