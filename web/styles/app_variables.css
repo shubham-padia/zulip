@@ -1759,6 +1759,161 @@
         hsl(0deg 0% 0% / 18%),
         hsl(0deg 0% 100% / 22%)
     );
+    /* E, Aurora: lavender fading to a soft teal. */
+    --color-settings-nav-temp-e-top: light-dark(
+        hsl(252deg 80% 95%),
+        hsl(252deg 28% 19%)
+    );
+    --color-settings-nav-temp-e-bottom: light-dark(
+        hsl(172deg 45% 91%),
+        hsl(178deg 24% 14%)
+    );
+    --color-settings-nav-temp-e-header: light-dark(
+        hsl(252deg 80% 98%),
+        hsl(252deg 18% 17%)
+    );
+    /* F, Ink: a dark nav with light text in both themes. */
+    --color-settings-nav-temp-f-top: light-dark(
+        hsl(228deg 22% 17%),
+        hsl(228deg 18% 11%)
+    );
+    --color-settings-nav-temp-f-bottom: light-dark(
+        hsl(230deg 22% 12%),
+        hsl(230deg 20% 8%)
+    );
+    --color-settings-nav-temp-f-text: hsl(228deg 20% 88%);
+    --color-settings-nav-temp-f-icon: hsl(230deg 22% 70%);
+    --color-settings-nav-temp-f-muted: hsl(230deg 12% 64%);
+    --color-settings-nav-temp-f-accent: hsl(246deg 96% 79%);
+    --color-settings-nav-temp-f-accent-hover: hsl(246deg 100% 88%);
+    /* G, Grape: Zulip brand purple with white text, like a
+       Slack sidebar, in both themes. */
+    --color-settings-nav-temp-g-top: light-dark(
+        hsl(256deg 60% 44%),
+        hsl(258deg 42% 27%)
+    );
+    --color-settings-nav-temp-g-bottom: light-dark(
+        hsl(264deg 56% 34%),
+        hsl(264deg 42% 19%)
+    );
+    --color-settings-nav-temp-g-text: hsl(0deg 0% 100% / 92%);
+    --color-settings-nav-temp-g-icon: hsl(250deg 100% 90% / 78%);
+    --color-settings-nav-temp-g-muted: hsl(250deg 60% 92% / 72%);
+    --color-settings-nav-temp-g-accent: hsl(250deg 100% 90%);
+    --color-settings-nav-temp-g-shadow: hsl(264deg 60% 10% / 30%);
+    /* Translucent layers shared by the dark navs (F, G). */
+    --color-settings-nav-temp-on-dark-hover: hsl(0deg 0% 100% / 8%);
+    --color-settings-nav-temp-on-dark-current: hsl(0deg 0% 100% / 14%);
+    --color-settings-nav-temp-on-dark-current-hover: hsl(0deg 0% 100% / 18%);
+    --color-settings-nav-temp-on-dark-ring: hsl(0deg 0% 100% / 10%);
+    --color-settings-nav-temp-on-dark-track: hsl(230deg 40% 4% / 30%);
+    --color-settings-nav-temp-on-dark-tab-active: hsl(0deg 0% 100% / 5%);
+    --color-settings-nav-temp-on-dark-divider: hsl(0deg 0% 100% / 10%);
+    --color-settings-nav-temp-on-dark-swatch-ring: hsl(0deg 0% 100% / 32%);
+    --color-settings-nav-temp-on-dark-text-strong: hsl(0deg 0% 100%);
+    /* H, Sand: warm cream with a terracotta accent. */
+    --color-settings-nav-temp-h-background: light-dark(
+        hsl(38deg 42% 93%),
+        hsl(32deg 14% 14%)
+    );
+    --color-settings-nav-temp-h-header: light-dark(
+        hsl(38deg 42% 97%),
+        hsl(32deg 10% 16%)
+    );
+    --color-settings-nav-temp-h-icon: light-dark(
+        hsl(28deg 28% 44%),
+        hsl(34deg 26% 64%)
+    );
+    --color-settings-nav-temp-h-hover: light-dark(
+        hsl(28deg 60% 35% / 8%),
+        hsl(34deg 60% 75% / 9%)
+    );
+    --color-settings-nav-temp-h-accent: light-dark(
+        hsl(20deg 72% 50%),
+        hsl(24deg 80% 66%)
+    );
+    --color-settings-nav-temp-h-accent-text: light-dark(
+        hsl(18deg 72% 34%),
+        hsl(28deg 85% 78%)
+    );
+    --color-settings-nav-temp-h-accent-text-hover: light-dark(
+        hsl(18deg 72% 26%),
+        hsl(30deg 90% 86%)
+    );
+    --color-settings-nav-temp-h-focus-ring: light-dark(
+        hsl(20deg 72% 50% / 22%),
+        hsl(24deg 80% 66% / 28%)
+    );
+    /* I, Sage: soft mint green with a green accent. */
+    --color-settings-nav-temp-i-background: light-dark(
+        hsl(140deg 18% 92%),
+        hsl(150deg 12% 13%)
+    );
+    --color-settings-nav-temp-i-header: light-dark(
+        hsl(140deg 18% 97%),
+        hsl(150deg 8% 16%)
+    );
+    --color-settings-nav-temp-i-icon: light-dark(
+        hsl(152deg 22% 38%),
+        hsl(148deg 20% 62%)
+    );
+    --color-settings-nav-temp-i-hover: light-dark(
+        hsl(152deg 40% 25% / 8%),
+        hsl(148deg 40% 75% / 9%)
+    );
+    --color-settings-nav-temp-i-accent: light-dark(
+        hsl(158deg 60% 33%),
+        hsl(150deg 45% 60%)
+    );
+    --color-settings-nav-temp-i-accent-text: light-dark(
+        hsl(160deg 65% 24%),
+        hsl(145deg 50% 78%)
+    );
+    --color-settings-nav-temp-i-accent-text-hover: light-dark(
+        hsl(160deg 70% 17%),
+        hsl(145deg 60% 86%)
+    );
+    --color-settings-nav-temp-i-focus-ring: light-dark(
+        hsl(158deg 60% 33% / 22%),
+        hsl(150deg 45% 60% / 28%)
+    );
+    /* J, Sunset: peach fading to rose, with a rose accent. */
+    --color-settings-nav-temp-j-top: light-dark(
+        hsl(30deg 92% 92%),
+        hsl(24deg 30% 17%)
+    );
+    --color-settings-nav-temp-j-bottom: light-dark(
+        hsl(345deg 72% 93%),
+        hsl(338deg 24% 15%)
+    );
+    --color-settings-nav-temp-j-header: light-dark(
+        hsl(30deg 92% 97%),
+        hsl(24deg 18% 16%)
+    );
+    --color-settings-nav-temp-j-icon: light-dark(
+        hsl(352deg 38% 48%),
+        hsl(350deg 40% 70%)
+    );
+    --color-settings-nav-temp-j-hover: light-dark(
+        hsl(350deg 70% 40% / 8%),
+        hsl(350deg 70% 80% / 10%)
+    );
+    --color-settings-nav-temp-j-accent: light-dark(
+        hsl(345deg 72% 52%),
+        hsl(345deg 85% 74%)
+    );
+    --color-settings-nav-temp-j-accent-text: light-dark(
+        hsl(345deg 70% 36%),
+        hsl(345deg 90% 84%)
+    );
+    --color-settings-nav-temp-j-accent-text-hover: light-dark(
+        hsl(345deg 75% 27%),
+        hsl(345deg 95% 90%)
+    );
+    --color-settings-nav-temp-j-focus-ring: light-dark(
+        hsl(345deg 72% 52% / 22%),
+        hsl(345deg 85% 74% / 28%)
+    );
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(
         hsl(229deg 12% 88%),
