@@ -289,7 +289,7 @@
             body:not(.hide-left-sidebar)
             .header-main
             .column-left {
-            padding-left: 4px;
+            padding-left: 8px;
         }
     }
 
