@@ -4,7 +4,8 @@ import * as util from "./util.ts";
 // container while the container is scrolled and the header is pinned at
 // its sticky top. The shadow is suppressed once the header's top has been
 // pushed above the pin line by the next section arriving from below, to
-// avoid a visible border at their junction.
+// avoid a visible border at their junction. Such a pushed header gets
+// `sidebar-header-pushed` instead, since content still scrolls under it.
 
 export function initialize($scroll_container: JQuery, header_selector: string): void {
     const scroll_container = util.the($scroll_container);
@@ -17,6 +18,10 @@ export function initialize($scroll_container: JQuery, header_selector: string): 
                 container_top + sticky_top - header.getBoundingClientRect().top;
             const is_stuck = has_scrolled && pushed_past_pin_line > -1 && pushed_past_pin_line <= 2;
             header.classList.toggle("sidebar-header-drop-shadow", is_stuck);
+            header.classList.toggle(
+                "sidebar-header-pushed",
+                has_scrolled && pushed_past_pin_line > 2,
+            );
         }
     }
     // eslint-disable-next-line unicorn/prefer-observer-apis

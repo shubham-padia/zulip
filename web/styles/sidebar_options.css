@@ -246,9 +246,9 @@
     }
 
     /* Sticky headers sit on the canvas, and fill in only while
-       content scrolls under them. A stuck header ends in a short fade
-       rather than a hard edge, so that a row cut off below it fades
-       out instead of showing as a sliver of text. */
+       content scrolls under them. A stuck header is opaque and ends
+       in a hairline, so that a row scrolling under it is cut off
+       cleanly rather than showing through. */
     #direct-messages-section-header,
     .stream-list-subsection-header,
     .buddy-list-subsection-header {
@@ -273,31 +273,16 @@
                     var(--color-background-hover-narrow-filter)
                 );
             }
-
-            &::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                /* Below the 1px hairline of the drop shadow. */
-                top: calc(100% + 1px);
-                height: 1.25em;
-                background-image: linear-gradient(
-                    var(--color-background-sidebar-sticky),
-                    transparent
-                );
-                pointer-events: none;
-            }
         }
     }
 
-    /* A folder header stuck right under the direct messages header
-       would sit under that header's fade. */
-    #left_sidebar_scroll_container:has(
-            .stream-list-subsection-header.sidebar-header-drop-shadow
-        )
-        #direct-messages-section-header::after {
-        display: none;
+    /* The end of a channel section pushes its stuck header up and
+       out. Rows still scroll under it then, so it stays opaque. */
+    .stream-list-subsection-header.sidebar-header-pushed:not(
+            :hover,
+            :has(.left_sidebar_menu_icon_visible)
+        ) {
+        background-color: var(--color-background-sidebar-sticky);
     }
 
     #direct-messages-section-header.active-direct-messages-section {
@@ -580,6 +565,18 @@
         &.sidebar-header-drop-shadow {
             background-color: var(--color-background-sidebar-sticky);
         }
+    }
+
+    /* A pushed channel section header shows its card's fill over
+       the solid sidebar surface. */
+    .stream-list-subsection-header.sidebar-header-pushed:not(
+            :hover,
+            :has(.left_sidebar_menu_icon_visible)
+        ) {
+        background-image: linear-gradient(
+            var(--color-background-sidebar-card),
+            var(--color-background-sidebar-card)
+        );
     }
 
     /* Simplebar wraps the scroll container's children, so this is a
