@@ -1931,6 +1931,16 @@
     }
 }
 
+@media (width < $md_min) {
+    /* On narrow screens the detail pane is the full overlay width,
+       so let the General/Personal/Subscribers/Permissions tabs size
+       to their labels instead of overflowing the pane. */
+    :is(#subscription_overlay, #groups_overlay) .right .tab-container .ind-tab {
+        min-width: 0;
+        padding: 0 0.5em;
+    }
+}
+
 :is(#subscription_overlay, #groups_overlay) .left {
     /* The list pane header (tabs, sort toggle, create button) and the
        filter row read as one block, with a single divider under the
@@ -2048,6 +2058,14 @@
         .settings-empty-option-text {
             color: var(--color-text-two-pane-settings-secondary);
         }
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) .right {
+    /* Inset the intro banner to the 18px content margin, so it sits
+       as a card under the pane title instead of touching the edges. */
+    .stream-info-banner .banner {
+        margin: 0 1.125em;
     }
 }
 
