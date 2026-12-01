@@ -545,3 +545,14 @@
         }
     }
 }
+
+/* Inside a channel or topic narrow, every message is in the same
+   channel, which the navbar already names, so recipient headers show
+   only the channel icon and the topic. */
+.channel-narrow-message-list .message_header_stream {
+    .message-header-stream-name,
+    .message-header-stream-archived,
+    .stream_topic_separator {
+        display: none;
+    }
+}

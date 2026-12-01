@@ -78,6 +78,7 @@ test("msg_edited_and_moved_vars", () => {
         const list = new MessageListView(
             {
                 id: 1,
+                data: {filter: new Filter([])},
             },
             true,
             true,
@@ -254,6 +255,7 @@ test("message_edited_vars", () => {
         const list = new MessageListView(
             {
                 id: 1,
+                data: {filter: new Filter([])},
             },
             true,
             true,
@@ -330,7 +332,7 @@ test("rerender_messages rebuilds every distinct recipient bar", () => {
     // messages together and must rebuild every one of those bars, not
     // just the first. The bars share a recipient, so we identify each bar
     // by its rendered group id rather than by recipient.
-    const view = new MessageListView({id: 1}, true, true);
+    const view = new MessageListView({id: 1, data: {filter: new Filter([])}}, true, true);
 
     const dm1 = {msg: {id: 1, type: "private", to_user_ids: "5"}};
     const dm2 = {msg: {id: 2, type: "private", to_user_ids: "5"}};
@@ -392,6 +394,7 @@ test("muted_message_vars", () => {
         const list = new MessageListView(
             {
                 id: 1,
+                data: {filter: new Filter([])},
             },
             true,
             true,
@@ -1155,7 +1158,7 @@ test("get_boundary_message_info_with_meaningful_historical", () => {
     }
 
     function build_list(message_groups) {
-        const list = new MessageListView({id: 1}, true, true);
+        const list = new MessageListView({id: 1, data: {filter: new Filter([])}}, true, true);
         list._message_groups = message_groups;
         return list;
     }

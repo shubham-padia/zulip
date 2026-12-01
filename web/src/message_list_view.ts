@@ -556,7 +556,12 @@ export class MessageListView {
 
     _add_message_list_to_DOM(): void {
         $("#message-lists-container").append(
-            $(render_message_list({message_list_id: this.list.id})),
+            $(
+                render_message_list({
+                    message_list_id: this.list.id,
+                    is_channel_narrow: this.list.data.filter.has_operator("channel"),
+                }),
+            ),
         );
     }
 
