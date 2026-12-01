@@ -1800,3 +1800,78 @@
         }
     }
 }
+
+/* ===== Settings restyle ("Tidy"): channel and group settings overlays =====
+   These rules restyle #subscription_overlay and #groups_overlay with
+   Zulip's newer components (tab picker, icon buttons, action buttons,
+   left-sidebar style rows). The ID scope keeps them from leaking into
+   other overlays and lets them win over the legacy rules above
+   without !important. */
+:is(#subscription_overlay, #groups_overlay) {
+    /* Overlay frame: white surface, 8px radius, soft shadow. */
+    .two-pane-settings-container {
+        background-color: var(--color-background-two-pane-settings);
+        border-radius: 8px;
+        box-shadow:
+            0 0 0 1px var(--color-shadow-two-pane-settings-ring),
+            0 12px 40px var(--color-shadow-two-pane-settings-drop);
+    }
+
+    /* Header: sentence case, not shouty, title on the left. */
+    .two-pane-settings-header {
+        text-transform: none;
+        font-weight: 600;
+        /* 16px at 15px/1em */
+        font-size: 1.0667em;
+        background-color: var(--color-background-two-pane-settings);
+        border-bottom: 1px solid var(--color-border-two-pane-settings);
+        padding-right: 0.5em;
+
+        .subscriptions-title,
+        .user-groups-title {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Close button in the style of a neutral square icon button. */
+        .exit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* 32px at 16px/1em */
+            width: 2em;
+            height: 2em;
+            border-radius: 4px;
+            color: var(--color-text-neutral-icon-button);
+
+            &:hover {
+                color: var(--color-text-neutral-icon-button-hover);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-hover
+                );
+            }
+
+            &:active {
+                color: var(--color-text-neutral-icon-button-square-active);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-active
+                );
+            }
+        }
+
+        .exit-sign {
+            margin: 0;
+            line-height: 1;
+            font-weight: 400;
+        }
+    }
+
+    .two-pane-settings-content .right {
+        border-left-color: var(--color-border-two-pane-settings);
+        /* Also used as the surface when the right pane slides over
+           the list on narrow screens. */
+        background-color: var(--color-background-two-pane-settings);
+    }
+}
