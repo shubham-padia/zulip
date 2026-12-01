@@ -1962,29 +1962,30 @@
         border-bottom: none;
 
         .list-toggler-container {
-            /* 10px 10px 0 at 16px/1em */
-            padding: 0.625em 0.625em 0;
+            /* 12px 12px 0 at 16px/1em */
+            padding: 0.75em 0.75em 0;
             gap: 0.375em;
         }
     }
 
-    /* Create (+) button as a solid brand action button. */
+    /* Create (+) button: a quiet brand square, the same height as
+       the tab picker beside it. */
     .two-pane-settings-plus-button {
         border: none;
-        border-radius: 4px;
-        background-color: var(--color-background-brand-solid-action-button);
-        color: var(--color-text-brand-solid-action-button);
+        border-radius: 6px;
+        background-color: var(--color-background-brand-subtle-action-button);
+        color: var(--color-text-brand-subtle-action-button);
 
         &:hover {
             border: none;
             background-color: var(
-                --color-background-brand-solid-action-button-hover
+                --color-background-brand-subtle-action-button-hover
             );
         }
 
         &:active {
             background-color: var(
-                --color-background-brand-solid-action-button-active
+                --color-background-brand-subtle-action-button-active
             );
         }
 
@@ -1995,29 +1996,108 @@
 
     .stream_name_search_section,
     .group_name_search_section {
+        /* 8px 12px 10px at 16px/1em */
+        padding: 0.5em 0.75em 0.625em;
+        align-items: center;
         border-bottom-color: var(--color-border-two-pane-settings);
     }
 
-    /* List rows: compact, hairline separated, with the left
-       sidebar's hover colour and a soft brand tint when selected. */
+    /* Filter input: a 32px Zulip input with the clear (x) button
+       drawn inside its right edge. */
+    #search_stream_name,
+    #search_group_name {
+        grid-column: search-input-start / clear-search-end;
+        grid-row: 1;
+        box-sizing: border-box;
+        /* 32px at 15px/1em */
+        height: 2.1334em;
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        opacity: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        /* 10px at 15px/1em */
+        padding-left: 0.6667em;
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: 1px solid var(--color-outline-input);
+        border-radius: 6px;
+        box-shadow: none;
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus {
+            border-color: var(--color-outline-input-focus);
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+
+        &::placeholder {
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+
+    #clear_search_stream_name,
+    #clear_search_group_name {
+        grid-row: 1;
+        justify-content: center;
+    }
+
+    /* The list itself: rows inset from the pane edges with rounded
+       corners, like the rows of Zulip's left sidebar. */
     .stream-row,
     .group-row {
-        /* 8px 12px at 16px/1em */
-        padding: 0.5em 0.75em;
-        border-bottom-color: var(--color-border-two-pane-settings-row);
+        position: relative;
+        box-sizing: border-box;
+        /* 48px at 16px/1em */
+        min-height: 3em;
+        /* 1px 6px at 16px/1em */
+        margin: 0.0625em 0.375em;
+        /* 6px 10px at 16px/1em */
+        padding: 0.375em 0.625em;
+        border-bottom: none;
+        border-radius: 6px;
+
+        &:first-child {
+            /* 6px at 16px/1em */
+            margin-top: 0.375em;
+        }
 
         &:hover {
             background-color: var(--color-background-navigation-item-hover);
         }
 
+        /* Selected row: a soft brand tint with a short brand bar on
+           its left edge, so the open channel or group reads at a
+           glance. */
         &.active {
             background-color: var(
                 --color-background-two-pane-settings-row-selected
             );
+
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                /* 10px at 16px/1em */
+                top: 0.625em;
+                bottom: 0.625em;
+                width: 3px;
+                border-radius: 0 3px 3px 0;
+                background-color: var(
+                    --color-background-brand-solid-action-button
+                );
+            }
         }
 
         .check {
             flex: none;
+            /* 22px at 16px/1em */
+            width: 1.375em;
+            height: 1.375em;
             /* 10px at 16px/1em */
             margin-right: 0.625em;
         }
@@ -2039,37 +2119,64 @@
             flex: 1;
             min-width: 0;
             width: auto;
+        }
+
+        /* Two clear lines: the name in the default text colour, and
+           the description and counts smaller and muted. */
+        .top-bar {
+            align-items: baseline;
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
             line-height: 1.3;
         }
 
         .top-bar .stream-name,
         .top-bar .group-name {
             font-weight: 600;
+            color: var(--color-text-default);
         }
 
         .bottom-bar {
+            align-items: baseline;
+            /* 13px at 16px/1em */
+            font-size: 0.8125em;
             line-height: 1.3;
-            /* 15px at 16px/1em */
-            font-size: 0.9375em;
             color: var(--color-text-two-pane-settings-secondary);
         }
 
         .top-bar .subscriber-count,
         .bottom-bar .stream-message-count {
-            color: var(--color-text-settings-field-hint);
+            color: var(--color-text-two-pane-settings-secondary);
             font-variant-numeric: tabular-nums;
+        }
+
+        .top-bar .subscriber-count {
+            /* 13px at 15px/1em, matching the line below */
+            font-size: 0.8667em;
         }
     }
 
     .stream-row .sub-info-box .description:empty::after,
     .group-row .group-info-box .description:empty::after {
-        color: var(--color-text-settings-field-hint);
+        color: var(--color-text-two-pane-settings-secondary);
     }
 
     .no-streams-to-show,
     .no-groups-to-show {
         .settings-empty-option-text {
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            line-height: 1.45;
             color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(#subscription_overlay, #groups_overlay) .left {
+        #search_stream_name,
+        #search_group_name {
+            transition: none;
         }
     }
 }
