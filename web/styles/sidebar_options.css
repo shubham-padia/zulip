@@ -344,6 +344,13 @@
         grid-area: row-content;
     }
 
+    /* A group conversation's names wrap as one string over at most
+       two lines. Where supported, the line break is balanced so that
+       a single short name is not left at the end of a line. */
+    #left-sidebar .conversation-partners-list {
+        text-wrap-style: pretty;
+    }
+
     /* Group conversation icons match the channel icons. */
     .dm-box .conversation-partners-icon:not(.user-circle) {
         font-size: 1.0714em; /* 15px at 14px/1em */
