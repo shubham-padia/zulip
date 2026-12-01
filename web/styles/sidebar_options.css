@@ -342,8 +342,10 @@
         }
     }
 
+    /* Simplebar wraps the scroll container's children, so this is a
+       descendant selector. */
     #left_sidebar_scroll_container
-        > .direct-messages-container.zoomed-out:not(
+        .direct-messages-container.zoomed-out:not(
             #direct-messages-section-header
         ) {
         padding: 0 4px 4px;
