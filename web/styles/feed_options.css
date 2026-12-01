@@ -350,6 +350,19 @@
                 0 3px 8px -4px var(--color-shadow-feed-card);
         }
     }
+
+    /* The compose box's controls line up with the cards' sides, and
+       have as much room above and below them. */
+    #compose-content {
+        padding: 7px;
+    }
+
+    /* The scroll-to-bottom button floats inside the cards' edge, in
+       line with the message fills, rather than across the cards'
+       border. */
+    #scroll-to-bottom-button-container {
+        right: 7px;
+    }
 }
 
 :root.rs-feed-bubbles {
