@@ -40,6 +40,15 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "unread",
+        label: "Unread marker",
+        options: [
+            ["dot", "Dot"],
+            ["tint", "Row tint"],
+            ["bar", "Bar (Zulip)"],
+        ],
+    },
+    {
         key: "sidebar",
         label: "Sidebars",
         options: [

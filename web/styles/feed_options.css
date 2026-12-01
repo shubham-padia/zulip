@@ -84,36 +84,7 @@
             background-color: var(--color-background-feed-selected-message);
         }
 
-        /* The unread marker is a short rounded bar in the gutter left
-           of the message fill, as tall as the fill less a little at
-           each end, so that it never touches a border and each unread
-           message gets its own bar. */
-        .unread_marker {
-            margin-left: 0;
-            position: relative;
-            left: 2px;
-        }
-
-        .message_unread_marker {
-            padding-block: calc(var(--feed-row-gap) + 3px);
-        }
-
-        .recipient_row .message_header + .message_row .message_unread_marker {
-            padding-top: calc(var(--feed-first-row-gap) + 3px);
-        }
-
-        .recipient_row .message_row:last-of-type .message_unread_marker {
-            padding-bottom: calc(var(--feed-last-row-gap) + 3px);
-        }
-
-        .message_row .unread-marker-fill {
-            width: 3px;
-            height: 100%;
-            border-radius: 9999px;
-            background: var(--color-unread-marker);
-        }
-
-        /* Each unread message has its own bar, so no bar runs
+        /* Each unread message has its own marker, so no marker runs
            through a date divider. */
         .message_divider_unread_marker {
             visibility: hidden;
@@ -127,6 +98,137 @@
         .bookend {
             margin-inline: 8px;
         }
+    }
+}
+
+/* Unread marker options for the feeds above. Every option fades out
+   on the timing Zulip gives the marker when a message is read: the
+   message list adds `slow_fade` or `fast_fade` to the row's marker
+   as it removes the row's `unread` class.
+
+   - Dot: a small accent dot at the right end of the message's first
+     line, after the time. That end is the same column on every row,
+     with or without a sender line, and nothing else ever sits
+     there: the left side holds the avatar, or the EDITED notice on
+     a continued message, and the hover toolbar sits left of the
+     time.
+   - Row tint: a faint accent wash over the message fill.
+   - Bar: Zulip's bar in the gutter, as a short rounded bar. */
+:root:is(.rs-unread-dot, .rs-unread-tint):is(
+        .rs-feed-seamless,
+        .rs-feed-cards,
+        .rs-feed-bubbles
+    )
+    .message-feed {
+    /* The marker element stays, so that the fade classes still land
+       on it, but the dot or the tint draws the marker instead. */
+    .message_unread_marker {
+        visibility: hidden;
+    }
+
+    .messagebox-content::after,
+    .messagebox-content::before {
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+    }
+
+    .message_row.unread .messagebox-content::after,
+    .message_row.unread .messagebox-content::before {
+        opacity: 1;
+    }
+
+    .message_row:has(> .message_unread_marker.slow_fade) .messagebox-content {
+        &::after,
+        &::before {
+            transition-duration: 2s;
+        }
+    }
+}
+
+:root.rs-unread-dot:is(.rs-feed-seamless, .rs-feed-cards, .rs-feed-bubbles)
+    .message-feed {
+    --feed-unread-dot-size: 6px;
+
+    /* Room for the dot after the time, on every row, so that times
+       line up whether or not a message is unread. */
+    .message-time {
+        padding-right: calc(5px + var(--feed-unread-dot-size) + 6px);
+    }
+
+    /* The dot shares the time's grid area and the time's line box, so
+       it is centered on the first line, which is the sender line or,
+       on a continued message, the first line of text. */
+    .messagebox-content::after {
+        content: "";
+        grid-area: time;
+        justify-self: end;
+        align-self: start;
+        width: var(--feed-unread-dot-size);
+        height: var(--feed-unread-dot-size);
+        margin-top: calc(
+            (
+                    var(--message-box-sender-line-height) -
+                        var(--feed-unread-dot-size)
+                ) /
+                2
+        );
+        margin-right: 6px;
+        border-radius: 50%;
+        background-color: var(--color-unread-dot);
+        pointer-events: none;
+    }
+}
+
+:root.rs-unread-tint:is(.rs-feed-seamless, .rs-feed-cards, .rs-feed-bubbles)
+    .message-feed {
+    /* The tint is a grid item behind the message's content and above
+       its fill, so that it layers over the hover and selection
+       fills, and the hover toolbar stays above it. */
+    .messagebox-content {
+        isolation: isolate;
+    }
+
+    .messagebox-content::before {
+        content: "";
+        grid-area: 1 / 1 / -1 / -1;
+        z-index: -1;
+        /* Reach over the fill's left padding. */
+        margin-left: -10px;
+        border-radius: inherit;
+        background-color: var(--color-background-unread-tint);
+        pointer-events: none;
+    }
+}
+
+:root.rs-unread-bar:is(.rs-feed-seamless, .rs-feed-cards, .rs-feed-bubbles)
+    .message-feed {
+    /* The unread marker is a short rounded bar in the gutter left
+       of the message fill, as tall as the fill less a little at
+       each end, so that it never touches a border and each unread
+       message gets its own bar. */
+    .unread_marker {
+        margin-left: 0;
+        position: relative;
+        left: 2px;
+    }
+
+    .message_unread_marker {
+        padding-block: calc(var(--feed-row-gap) + 3px);
+    }
+
+    .recipient_row .message_header + .message_row .message_unread_marker {
+        padding-top: calc(var(--feed-first-row-gap) + 3px);
+    }
+
+    .recipient_row .message_row:last-of-type .message_unread_marker {
+        padding-bottom: calc(var(--feed-last-row-gap) + 3px);
+    }
+
+    .message_row .unread-marker-fill {
+        width: 3px;
+        height: 100%;
+        border-radius: 9999px;
+        background: var(--color-unread-marker);
     }
 }
 

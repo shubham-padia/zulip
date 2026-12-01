@@ -1126,6 +1126,12 @@
         hsl(226deg 55% 52% / 55%),
         hsl(226deg 70% 74% / 55%)
     );
+    /* The unread dot and row tint options in the message feed. */
+    --color-unread-dot: light-dark(hsl(226deg 55% 52%), hsl(226deg 70% 74%));
+    --color-background-unread-tint: light-dark(
+        hsl(226deg 55% 52% / 6%),
+        hsl(226deg 70% 74% / 8%)
+    );
     --color-masked-unread-marker: light-dark(
         hsl(0deg 0% 80%),
         hsl(0deg 0% 30%)
