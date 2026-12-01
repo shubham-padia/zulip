@@ -2390,24 +2390,22 @@ li.topic-list-item.active-sub-filter {
     }
 }
 
-/* The current topic is marked on the guide line by a short bar in
-   its channel's color. */
-#stream_filters li.topic-list-item.active-sub-filter::before {
-    content: " ";
-    position: absolute;
-    top: 25%;
-    bottom: 25%;
-    /* This row starts after the 20px toggle column, and the guide
-       line is 9px into that column. A 3px bar centered on the line
-       starts 12px to the left of this row. */
-    left: calc(var(--left-sidebar-toggle-width-offset) / -2 - 2px);
-    width: 3px;
-    border-radius: 3px;
-    background-color: var(
+/* The current topic is marked by a bar in its channel's color,
+   drawn inside the left edge of its highlight. */
+#stream_filters li.topic-list-item.active-sub-filter {
+    --color-active-topic-marker: var(
         --color-sidebar-channel,
         var(--color-text-active-narrow-filter)
     );
-    pointer-events: none;
+
+    box-shadow: inset 3px 0 0 var(--color-active-topic-marker);
+
+    &:hover,
+    &:has(.left_sidebar_menu_icon_visible) {
+        box-shadow:
+            inset 3px 0 0 var(--color-active-topic-marker),
+            inset 0 0 0 1px var(--color-shadow-sidebar-row-hover);
+    }
 }
 
 #stream_filters .narrow-filter,
