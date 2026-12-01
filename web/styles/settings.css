@@ -2293,6 +2293,24 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* An empty required profile field marks the input's own border in
+   the error colour, instead of drawing a second red box around it.
+   The wrapper's border is kept transparent so the layout does not
+   shift when the field is filled in. */
+#settings_page .empty-required-field {
+    border-color: transparent;
+
+    :is(
+        .settings_text_input,
+        .settings_url_input,
+        .settings-textarea,
+        .settings_select
+    ):not(:focus),
+    .pill-container:not(:focus-within) {
+        border-color: var(--color-outline-settings-input-error);
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
