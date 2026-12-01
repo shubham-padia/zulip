@@ -3360,10 +3360,21 @@ label.preferences-radio-choice-label {
 
    Both kinds are border-box sized to the standard field width,
    capped at the width of their container, so that they never
-   overflow a narrow settings pane. */
+   overflow a narrow settings pane. Dialogs opened from the settings
+   overlays share the look (see "Settings restyle: modals" below). */
 #settings_page,
 #subscription_overlay .right,
-#groups_overlay .right {
+#groups_overlay .right,
+:where(
+        body:has(
+            :is(
+                #settings_overlay_container,
+                #subscription_overlay,
+                #groups_overlay
+            ).show
+        )
+    )
+    .micromodal {
     .settings_select,
     .list_select,
     .modal_select,
@@ -3522,7 +3533,17 @@ label.preferences-radio-choice-label {
 @media (prefers-reduced-motion: reduce) {
     #settings_page,
     #subscription_overlay .right,
-    #groups_overlay .right {
+    #groups_overlay .right,
+    :where(
+            body:has(
+                :is(
+                    #settings_overlay_container,
+                    #subscription_overlay,
+                    #groups_overlay
+                ).show
+            )
+        )
+        .micromodal {
         .settings_select,
         .list_select,
         .modal_select,
@@ -3711,10 +3732,21 @@ body:has(
    and a white tick when checked. Keyboard focus shows a brand focus
    ring, but a mouse click no longer leaves one behind. Disabled
    boxes keep their shape with a lighter border, and a checked
-   disabled box is a soft brand tint rather than half-faded. */
+   disabled box is a soft brand tint rather than half-faded. Dialogs
+   opened from the settings overlays share the look. */
 #settings_page,
 #subscription_overlay .right,
-#groups_overlay .right {
+#groups_overlay .right,
+:where(
+        body:has(
+            :is(
+                #settings_overlay_container,
+                #subscription_overlay,
+                #groups_overlay
+            ).show
+        )
+    )
+    .micromodal {
     label.checkbox input[type="checkbox"] {
         ~ .rendered-checkbox {
             background-color: var(--color-background-input);
@@ -3778,7 +3810,17 @@ body:has(
 @media (prefers-reduced-motion: reduce) {
     #settings_page,
     #subscription_overlay .right,
-    #groups_overlay .right {
+    #groups_overlay .right,
+    :where(
+            body:has(
+                :is(
+                    #settings_overlay_container,
+                    #subscription_overlay,
+                    #groups_overlay
+                ).show
+            )
+        )
+        .micromodal {
         label.checkbox input[type="checkbox"] ~ .rendered-checkbox {
             transition: none;
         }
@@ -4422,6 +4464,574 @@ body:has(
 }
 
 /* End of settings restyle: form controls, continued. */
+
+/* Settings restyle: modals.
+
+   Dialogs opened from the three settings overlays (add or edit a
+   linkifier, custom emoji, bot, profile field or channel folder;
+   default channels; alert words; invite users; change email or
+   password; API key; create or edit a group; and the deactivate and
+   other confirm dialogs) take the settings look: the settings
+   surface with 12px corners and a layered soft shadow, a calm
+   header with a ghost close button, the settings field look in the
+   body, and a faintly tinted footer with a brand (or, for
+   destructive confirms, danger) solid primary button and a quiet
+   neutral cancel button.
+
+   Modals are attached to the page body, so, as with the open
+   dropdown lists above, we scope them by one of the settings
+   overlays being shown; the same dialogs opened elsewhere in the app
+   keep the app's usual modal look. The scope is wrapped in `:where()`
+   so that it adds only one class's weight, and the per-dialog rules
+   in modal.css (widths, heights, special layouts) still win over the
+   generic rules here. */
+:where(
+        body:has(
+            :is(
+                #settings_overlay_container,
+                #subscription_overlay,
+                #groups_overlay
+            ).show
+        )
+    )
+    .micromodal {
+    /* The field controls in these dialogs (and the shared dropdown
+       and checkbox rules above) are 32px tall with 6px corners. The
+       modal body uses the app's base font size, so 2em is 32px. */
+    --settings-control-height: 2em;
+    --settings-control-radius: 6px;
+
+    .modal__overlay {
+        background-color: var(--color-background-settings-modal-overlay);
+    }
+
+    .modal__container {
+        /* 16px less than the viewport, so the dialog keeps an 8px
+           margin on each side at phone widths. */
+        max-width: calc(100% - 16px);
+        background-color: var(--color-background-settings-overlay);
+        border-color: var(--color-border-settings-overlay);
+        border-radius: 12px;
+        box-shadow:
+            0 24px 48px -12px var(--color-shadow-settings-overlay),
+            0 4px 12px -2px var(--color-shadow-settings-overlay-contact);
+    }
+
+    /* A compact default width (544px at 16px/1em); the forms with
+       more or wider fields get a little more room. The user profile
+       modal keeps its own size. */
+    &:where(:not(#user-profile-modal)) .modal__container {
+        width: 34em;
+    }
+
+    .modal__container:is(
+        #invite-user-modal,
+        #realm_domains_modal,
+        :has(#create_bot_form)
+    ) {
+        /* 640px at 16px/1em */
+        width: 40em;
+    }
+
+    /* Header: the title on the dialog surface, 16px above and below
+       with 24px sides, and the close button as a 28px ghost icon
+       button whose icon lines up with the body's right edge. A
+       hairline separates it from the body. */
+    .modal__header {
+        grid-template:
+            ". modal-header-content modal-close-button ." 3.5em
+            ". modal-header-content .                  ." minmax(0, auto)
+            ". modal-tab-switcher   modal-tab-switcher ." minmax(0, auto)
+            / 1.5em minmax(0, 1fr) minmax(0, auto) 1.5em; /* 24px at 16px/1em */
+        background-color: transparent;
+
+        &:has(+ .modal__content) {
+            border-bottom-color: var(
+                --color-border-settings-subsection-divider
+            );
+        }
+    }
+
+    .modal__header-content {
+        /* 16px 12px 16px 0 at 16px/1em: a gap before the close button
+           when a long title wraps. */
+        padding: 1em 0.75em 1em 0;
+    }
+
+    .modal__title {
+        /* 18px at 16px/1em */
+        font-size: 1.125em;
+        font-weight: 600;
+        line-height: 1.3333; /* 24px at 18px/1em */
+        color: var(--color-text-default);
+    }
+
+    .modal__subtitle {
+        /* 8px at 16px/1em */
+        margin-top: 0.5em;
+        line-height: 1.5;
+        color: var(--color-text-default);
+    }
+
+    .modal__close {
+        border-radius: 6px;
+    }
+
+    .modal__tab-switcher-container {
+        /* 16px at 16px/1em */
+        padding-bottom: 1em;
+    }
+
+    /* Body: 20px 24px of padding at 16px/1em, and readable
+       paragraphs. */
+    .modal__content {
+        padding: 1.25em 1.5em;
+        max-width: calc(100% - 3em);
+
+        > .simplebar-wrapper {
+            /* Simplebar pulls its wrapper out over the padding; leave
+               room for the wider padding (see modal.css). */
+            max-width: calc(100% + 4em);
+        }
+
+        & p {
+            line-height: 1.5;
+        }
+    }
+
+    .modal__content.footer-hidden {
+        /* The body's own 20px bottom padding is enough. */
+        margin-bottom: 0;
+    }
+
+    /* Footer: right-aligned buttons on a faint tint below a
+       hairline, 16px 24px at 16px/1em. */
+    .modal__footer,
+    .modal__content + .modal__footer {
+        gap: 0.5em;
+        padding: 1em 1.5em;
+        background-color: var(--color-background-settings-modal-footer);
+        border-top: 1px solid var(--color-border-settings-subsection-divider);
+    }
+
+    .dialog-widget-footer-minor-text {
+        font-style: normal;
+        color: var(--color-text-settings-secondary);
+    }
+
+    .modal__footer .modal__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        /* 32px at 16px/1em */
+        height: 2em;
+        padding: 0 1em;
+        font-weight: 500;
+        line-height: 1.25;
+        border-radius: 6px;
+        transform: none;
+        will-change: auto;
+        transition: background-color 0.1s linear;
+
+        &:focus-visible {
+            outline-offset: 2px;
+        }
+    }
+
+    .dialog_exit_button {
+        color: var(--color-text-default);
+        background-color: var(--color-background-settings-button-neutral);
+
+        &:hover {
+            background-color: var(
+                --color-background-settings-button-neutral-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-settings-button-neutral-active
+            );
+        }
+    }
+
+    .dialog_submit_button {
+        margin-left: 0;
+
+        &:not(.dangerous_action_button) {
+            background-color: var(--color-background-brand-solid-action-button);
+
+            &:hover {
+                background-color: var(
+                    --color-background-brand-solid-action-button-hover
+                );
+            }
+
+            &:active {
+                background-color: var(
+                    --color-background-brand-solid-action-button-active
+                );
+            }
+        }
+    }
+
+    /* Fields: labels 15px/500 in the default text colour, 6px above
+       their control; hints readable rather than faint grey italics. */
+    .modal-field-label:not(.checkbox) {
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        font-weight: 500;
+        line-height: 1.3333;
+        color: var(--color-text-default);
+        /* 6px at 15px/1em */
+        margin-bottom: 0.4em;
+    }
+
+    :is(
+        .settings-field-hint,
+        .time-input-formatted-description,
+        .custom-time-input-formatted-description
+    ) {
+        /* 14px at 16px/1em */
+        font-size: 0.875em;
+        font-style: normal;
+        line-height: 1.45;
+        color: var(--color-text-settings-field-description);
+        opacity: 1;
+    }
+
+    /* Text inputs and textareas: the settings input look (see
+       "Settings restyle: form controls" above), with the brand focus
+       ring and the calm disabled look. Widths stay as each dialog
+       sets them. */
+    .modal__content
+        :is(
+            .modal_text_input,
+            .modal_url_input,
+            .modal_password_input,
+            .modal-textarea,
+            .custom-time-input-value
+        ) {
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: var(--input-border-width) solid var(--color-outline-input);
+        border-radius: var(--settings-control-radius);
+        box-shadow: none;
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:disabled, :read-only, :focus) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+
+        &:focus:invalid {
+            border-color: var(--color-outline-settings-input-error);
+        }
+
+        &:is(:disabled, :read-only) {
+            color: var(--color-text-settings-input-disabled);
+            -webkit-text-fill-color: var(--color-text-settings-input-disabled);
+            background-color: var(--color-background-settings-input-disabled);
+            border-color: var(--color-border-settings-input-disabled);
+            opacity: 1;
+            cursor: not-allowed;
+        }
+    }
+
+    /* Single-line inputs are content-box sized, so their height is
+       the control height less padding and border. */
+    .modal__content
+        :is(
+            .modal_text_input,
+            .modal_url_input,
+            .modal_password_input,
+            .custom-time-input-value
+        ) {
+        height: calc(
+            var(--settings-control-height) - 2 * var(--input-vertical-padding) -
+                2 * var(--input-border-width)
+        );
+        padding-block: var(--input-vertical-padding);
+    }
+
+    /* Pill inputs (invite emails, channels, group members) take the
+       input look too. */
+    .modal__content .pill-container {
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        border-radius: var(--settings-control-radius);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:focus-within, .not-editable-by-user) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-within {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+    }
+
+    /* Zulip banners in dialogs (setup tips, demo organization and
+       channel folder notices) get the settings banner corners. */
+    .modal__container .banner {
+        border-radius: 8px;
+    }
+
+    /* Validation messages under fields read in the danger colour at
+       the hint size. */
+    .modal__content .text-error {
+        /* 14px at 16px/1em */
+        font-size: 0.875em;
+        line-height: 1.45;
+        color: var(--color-text-danger-banner);
+    }
+
+    /* Name and description dialogs (channel folders, and a channel's
+       or group's name and description): the name input spans the
+       dialog like the description below it, so the two read as one
+       form, and the description is tall enough for a few lines. */
+    .modal__container:is(
+        #create_channel_folder,
+        #edit_channel_folder,
+        #change_stream_info_modal,
+        #change_group_info_modal
+    ) {
+        .modal__content .modal_text_input {
+            width: calc(
+                100% - 2 * var(--input-horizontal-padding) - 2 *
+                    var(--input-border-width)
+            );
+            max-width: none;
+        }
+
+        .modal__content .modal-textarea {
+            /* About four lines of text. */
+            min-height: 6.5em;
+        }
+    }
+
+    /* The edit channel folder dialog: the "Channels" and "Add a
+       channel" headings read as field labels, the folder's channels
+       are a tidy card with the filter at its top and rows that hover
+       like left sidebar rows, and the add row lines its dropdown up
+       with the Add button. */
+    #edit_channel_folder {
+        .folder-channels-list-header {
+            /* 20px above, 6px below at 15px/1em */
+            margin: 1.3333em 0 0.4em;
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            font-weight: 500;
+            line-height: 1.3333;
+            color: var(--color-text-default);
+        }
+
+        .stream-list-container,
+        .stream-list-container:not(:empty) {
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            /* 6px at 16px/1em */
+            padding: 0.375em;
+            margin-bottom: 0;
+            background-color: var(--color-background-settings-overlay);
+            border: 1px solid var(--color-border-settings-table);
+            border-radius: 8px;
+        }
+
+        .stream-search-container {
+            flex: none;
+            /* 6px at 16px/1em */
+            margin-bottom: 0.375em;
+        }
+
+        .modal-list-scroll-container {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+        }
+
+        .modal-channel-list-row {
+            border-radius: 6px;
+
+            &:hover {
+                background-color: var(--color-background-navigation-item-hover);
+            }
+
+            .list-row-content {
+                /* 6px 8px at 16px/1em */
+                padding: 0.375em 0.5em;
+                border-radius: 6px;
+            }
+
+            .stream-privacy {
+                /* 8px at 16px/1em */
+                margin-right: 0.5em;
+            }
+        }
+
+        .add_channel_folder_widget {
+            align-items: center;
+            /* 8px at 16px/1em */
+            gap: 0.5em;
+            margin-bottom: 0;
+
+            .dropdown-widget-button {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: auto;
+            }
+
+            .add-channel-button {
+                flex: none;
+                height: var(--settings-control-height);
+                /* 0 16px at 16px/1em */
+                padding: 0 1em;
+                border-radius: var(--settings-control-radius);
+            }
+        }
+    }
+
+    /* The edit channel folder notices ("Channel removed!" and
+       errors) sit 16px above the fields. */
+    #channel_folder_banner:has(.banner) {
+        margin-bottom: 1em;
+    }
+}
+
+/* Save and error messages in these dialogs (`.alert`, shown by
+   ui_report) read as the settings banners: danger, success, info or
+   warning banner colours, 8px corners and compact padding, instead of
+   Bootstrap's alert boxes. The dark theme sets alert colours with a
+   more specific selector, so these rules use the full scope. Hidden
+   alerts stay hidden; see `.alert` in app_components.css. */
+body:has(
+        :is(
+            #settings_overlay_container,
+            #subscription_overlay,
+            #groups_overlay
+        ).show
+    )
+    .micromodal {
+    .modal__container .alert {
+        box-sizing: border-box;
+        /* 10px 12px at 15px/1em */
+        padding: 0.6667em 0.8em;
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        line-height: 1.3333;
+        text-shadow: none;
+        color: var(--color-text-warning-banner);
+        background-color: var(--color-background-warning-banner);
+        border: 1px solid var(--color-border-warning-banner);
+        border-radius: 8px;
+
+        &.alert-error {
+            color: var(--color-text-danger-banner);
+            background-color: var(--color-background-danger-banner);
+            border-color: var(--color-border-danger-banner);
+        }
+
+        &.alert-success {
+            color: var(--color-text-success-banner);
+            background-color: var(--color-background-success-banner);
+            border-color: var(--color-border-success-banner);
+        }
+
+        &.alert-info {
+            color: var(--color-text-info-banner);
+            background-color: var(--color-background-info-banner);
+            border-color: var(--color-border-info-banner);
+        }
+    }
+
+    /* The dark theme fades disabled selects and non-editable pill
+       inputs to half opacity; keep the calm disabled look instead. */
+    .modal_select:disabled,
+    .dropdown-widget-button:disabled,
+    .pill-container.not-editable-by-user {
+        opacity: 1;
+    }
+
+    .modal_select:disabled,
+    .dropdown-widget-button:disabled {
+        color: var(--color-text-settings-input-disabled);
+    }
+
+    .pill-container.not-editable-by-user {
+        background-color: var(--color-background-settings-input-disabled);
+        border-color: var(--color-border-settings-input-disabled);
+        cursor: not-allowed;
+    }
+}
+
+@media (width < $ml_min) {
+    :where(
+            body:has(
+                :is(
+                    #settings_overlay_container,
+                    #subscription_overlay,
+                    #groups_overlay
+                ).show
+            )
+        )
+        .micromodal {
+        /* At phone widths, 16px sides instead of 24px. */
+        .modal__header {
+            grid-template-columns: 1em minmax(0, 1fr) minmax(0, auto) 1em;
+        }
+
+        .modal__content {
+            padding: 1.25em 1em;
+            max-width: calc(100% - 2em);
+        }
+
+        .modal__footer,
+        .modal__content + .modal__footer {
+            padding: 0.75em 1em;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(
+            body:has(
+                :is(
+                    #settings_overlay_container,
+                    #subscription_overlay,
+                    #groups_overlay
+                ).show
+            )
+        )
+        .micromodal {
+        .modal__footer .modal__button,
+        .modal__content
+            :is(
+                .modal_text_input,
+                .modal_url_input,
+                .modal_password_input,
+                .modal-textarea,
+                .custom-time-input-value
+            ),
+        .modal__content .pill-container {
+            transition: none;
+        }
+    }
+}
+
+/* End of settings restyle: modals. */
 
 @media (width < $lg_min) {
     .settings-email-column {
