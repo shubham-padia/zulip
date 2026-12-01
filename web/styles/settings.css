@@ -276,6 +276,12 @@ a.help_link_widget {
         display: block;
     }
 
+    /* Tables need the full width for their columns; only forms
+       are kept to a readable line length. */
+    &:has(.progressive-table-wrapper) {
+        max-width: none;
+    }
+
     & form {
         margin: 0;
     }
@@ -1154,7 +1160,7 @@ input[type="checkbox"] {
             /* Override the !important borders in app_components.css. */
             border-top: 0 !important;
             border-bottom: 1px solid var(--color-border-settings-table) !important;
-            padding: 0.4375em 0.75em;
+            padding: 0.4375em 0.5em;
             font-weight: 600;
             background-color: var(--color-background-settings-table-header);
 
@@ -1166,7 +1172,7 @@ input[type="checkbox"] {
         }
 
         & td {
-            padding: 0.3125em 0.75em;
+            padding: 0.3125em 0.5em;
             border-top: 1px solid var(--color-border-settings-table-row);
             vertical-align: middle;
         }
@@ -1180,6 +1186,15 @@ input[type="checkbox"] {
             background-color: var(--color-background-navigation-item-hover);
         }
 
+        /* Wider padding only on the outer edges; inner cells stay
+           compact so wide tables such as bots fit without scrolling. */
+        & th:first-child,
+        & td:first-child {
+            padding-left: 0.75em;
+        }
+
+        & th:last-child,
+        & td:last-child,
         th.actions {
             padding-right: 0.75em;
         }
@@ -2541,6 +2556,8 @@ label.preferences-radio-choice-label {
         .user_list_style_values,
         .default_avatar_source_values
     ) {
+        box-sizing: border-box;
+        max-width: 100%;
         padding: 0;
         overflow: hidden;
         background-color: var(--color-background-input);
