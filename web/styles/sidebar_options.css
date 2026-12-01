@@ -383,8 +383,8 @@
 
 /* Font options for the names and section headers in both sidebars.
    The page's font-size-adjust still applies, so every font shows
-   at the same x-height. Each font gets the weights that look most
-   even for it. */
+   at the same x-height. Each font gets the weights, and the
+   tracking for names, that look most even for it. */
 :root.rs-sidebarfont-system :is(#left-sidebar, #right-sidebar) {
     --font-family-sidebar:
         -apple-system, blinkmacsystemfont, "Segoe UI", system-ui, sans-serif;
@@ -396,7 +396,8 @@
 :root.rs-sidebarfont-inter :is(#left-sidebar, #right-sidebar) {
     --font-family-sidebar: "Inter Variable", sans-serif;
     --font-feature-settings-sidebar: "cv11", "ss01";
-    --font-weight-sidebar-name: 400;
+    --font-weight-sidebar-name: 450;
+    --letter-spacing-sidebar-name: -0.005em;
     --font-weight-sidebar-heading: 600;
 }
 
@@ -453,5 +454,6 @@
     #left-sidebar #left-sidebar-navigation-list,
     #right-sidebar .buddy-list-section {
         font-weight: var(--font-weight-sidebar-name);
+        letter-spacing: var(--letter-spacing-sidebar-name, normal);
     }
 }
