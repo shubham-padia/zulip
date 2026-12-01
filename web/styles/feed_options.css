@@ -26,6 +26,8 @@
     /* How much of a group still shows under its sticky header when
        the header starts to leave: about one header's height. */
     --feed-sticky-header-lead: 2.125em; /* 34px at 16px/1em */
+    /* The room after a message's time, as in message_row.css. */
+    --feed-time-padding-right: 5px;
 
     #top-of-feed-gutter {
         height: var(--feed-group-gap);
@@ -107,9 +109,19 @@
             visibility: hidden;
         }
 
-        /* Date dividers span exactly the width of the message fills. */
+        /* Date dividers span exactly the width of the message fills.
+           The date ends where the times above and below it end, with
+           no stub of line after it. */
         .message_feed_divider {
             margin-inline: 6px 8px;
+
+            .date-divider-content::after {
+                display: none;
+            }
+
+            .date_row_text {
+                padding-right: var(--feed-time-padding-right);
+            }
         }
 
         .bookend {
@@ -168,8 +180,10 @@
 
     /* Room for the dot after the time, on every row, so that times
        line up whether or not a message is unread. */
+    --feed-time-padding-right: calc(5px + var(--feed-unread-dot-size) + 6px);
+
     .message-time {
-        padding-right: calc(5px + var(--feed-unread-dot-size) + 6px);
+        padding-right: var(--feed-time-padding-right);
     }
 
     /* The dot shares the time's grid area and the time's line box, so
