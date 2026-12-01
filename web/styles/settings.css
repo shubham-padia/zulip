@@ -3270,8 +3270,6 @@ label.preferences-radio-choice-label {
     .settings_text_input,
     .settings_url_input,
     .settings-textarea,
-    .settings_select,
-    .list_select,
     .time-limit-custom-input,
     .realm_jitsi_server_url_custom_input,
     .filter_text_input {
@@ -3325,21 +3323,6 @@ label.preferences-radio-choice-label {
         font-family: inherit;
     }
 
-    /* Settings selects are also content-box sized (see the comment on
-       `.settings_select` above); only their height changes here. */
-    .settings_select {
-        height: calc(
-            var(--settings-control-height) - 2 *
-                var(--input-vertical-padding) - 2 *
-                var(--input-border-width)
-        );
-        background-position: right 0.5em center;
-    }
-
-    .list_select {
-        background-position: right 0.5em center;
-    }
-
     /* Keep the "approaching limit" warning outline on an empty
        organization description; see the rule near the top of
        this file. */
@@ -3357,8 +3340,6 @@ label.preferences-radio-choice-label {
         .settings_text_input,
         .settings_url_input,
         .settings-textarea,
-        .settings_select,
-        .list_select,
         .time-limit-custom-input,
         .realm_jitsi_server_url_custom_input,
         .filter_text_input {
@@ -3367,54 +3348,166 @@ label.preferences-radio-choice-label {
     }
 }
 
-/* Dropdown widget buttons share the input look and height, so that
-   they line up with the selects and text inputs around them. */
+/* Settings dropdowns: native selects and dropdown widget buttons
+   share one look of their own, a raised, button-like surface that
+   sets them apart from the flat text inputs around them and from
+   the dropdowns elsewhere in the app. They are 32px tall with 6px
+   corners, a hairline border and a soft drop shadow, and an up/down
+   chevron at a fixed spot on the right, so that the value text and
+   the chevron line up the same way in both kinds of dropdown.
+   Hover deepens the surface and the border; keyboard focus and an
+   open dropdown show the brand focus ring.
+
+   Both kinds are border-box sized to the standard field width,
+   capped at the width of their container, so that they never
+   overflow a narrow settings pane. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
+    .settings_select,
+    .list_select,
+    .modal_select,
     .dropdown-widget-button {
         box-sizing: border-box;
-        min-height: var(--settings-control-height);
-        /* 0 8px at 15px/1em */
-        padding: 0 0.5333em;
-        gap: 0.5em;
-        color: var(--color-text-input);
-        background-color: var(--color-background-input);
-        border-color: var(--color-outline-input);
+        max-width: 100%;
+        height: var(--settings-control-height);
+        /* 0 34px 0 11px at 15px/1em: room for the chevron on the
+           right, and the input inset on the left. */
+        padding: 0 2.2667em 0 0.7333em;
+        color: var(--color-text-default);
+        font-family: inherit;
+        font-size: inherit;
+        line-height: normal;
+        text-align: start;
+        background-color: var(--color-background-settings-select);
+        background-image: var(--icon-settings-select-chevron);
+        background-repeat: no-repeat;
+        /* 9px from the right edge at 15px/1em */
+        background-position: right 0.6em center;
+        background-size: 1em;
+        border: var(--input-border-width) solid
+            var(--color-border-settings-select);
         border-radius: var(--settings-control-radius);
+        box-shadow: 0 1px 2px var(--color-shadow-settings-select);
+        appearance: none;
+        cursor: pointer;
         transition: 0.1s linear;
-        transition-property: border-color, box-shadow;
+        transition-property: background-color, border-color, box-shadow;
 
-        &:hover:not(:disabled, :focus-visible) {
-            border-color: var(--color-outline-input-hover);
-        }
-
-        &:focus-visible {
-            border-color: var(--color-outline-settings-input-focus);
-            outline: none;
-            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        &:hover:not(:disabled) {
+            background-color: var(--color-background-settings-select-hover);
+            border-color: var(--color-border-settings-select-hover);
         }
 
         &:disabled {
             color: var(--color-text-settings-input-disabled);
+            -webkit-text-fill-color: var(--color-text-settings-input-disabled);
             background-color: var(--color-background-settings-input-disabled);
+            background-image: var(--icon-settings-select-chevron-disabled);
             border-color: var(--color-border-settings-input-disabled);
+            box-shadow: none;
             opacity: 1;
             cursor: not-allowed;
+        }
+    }
 
-            .zulip-icon-chevron-down {
-                opacity: 0.35;
-            }
+    .settings_select,
+    .list_select,
+    .modal_select {
+        width: var(--modal-input-width);
+
+        &:focus {
+            outline: none;
         }
 
+        &:focus-visible {
+            border-color: var(--color-outline-settings-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+    }
+
+    .dropdown-widget-button {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 0;
+        outline: none;
+
+        &:focus-visible,
+        &[aria-expanded="true"] {
+            border-color: var(--color-outline-settings-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+
+        .dropdown_widget_value {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* The background chevron above replaces the icon. */
         .zulip-icon-chevron-down {
-            color: var(--color-text-neutral-icon-button);
+            display: none;
         }
+    }
+
+    /* Dropdown widgets laid out as settings fields take the standard
+       field width, like the selects. */
+    .dropdown_widget_with_label_wrapper {
+        max-width: 100%;
+
+        &:not(.channel-folder-widget-container) .dropdown-widget-button {
+            width: var(--modal-input-width);
+        }
+    }
+
+    /* The channel folder dropdown and its "Create new folder" button
+       wrap within a narrow pane instead of overflowing it. */
+    .channel-folder-widget-container {
+        min-width: min(var(--modal-input-width), 100%);
     }
 
     .dropdown-widget-disabled-for-spectators .dropdown-widget-button {
         opacity: 1;
     }
+
+    /* The select with a play button beside it (notification sounds)
+       shrinks with the pane instead of pushing the button out. */
+    .input-element-with-control {
+        .settings_select {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+    }
+
+    /* Table toolbars: filter dropdowns at the control height, and
+       as narrow as before. */
+    .settings_panel_list_header {
+        .user_filters .dropdown-widget-button {
+            height: var(--settings-control-height);
+            /* 176px at 16px/1em */
+            max-width: 11em;
+        }
+
+        .bot-filters .dropdown-widget-button {
+            height: var(--settings-control-height);
+            max-width: 160px;
+        }
+    }
+}
+
+/* The Jitsi server select sits in an indented block below the call
+   provider select; keep its right edge in line with the fields
+   above. */
+#settings_page #id_realm_jitsi_server_url {
+    width: calc(var(--modal-input-width) - 23px);
+}
+
+/* The group permissions pane holds its dropdown wrappers to a fixed
+   30px; let them fit the 32px control. */
+#groups_overlay .right .group-permissions .dropdown_widget_with_label_wrapper {
+    height: auto;
 }
 
 /* The dark theme fades these two pages' disabled dropdowns to half
@@ -3430,8 +3523,131 @@ label.preferences-radio-choice-label {
     #settings_page,
     #subscription_overlay .right,
     #groups_overlay .right {
+        .settings_select,
+        .list_select,
+        .modal_select,
         .dropdown-widget-button {
             transition: none;
+        }
+    }
+}
+
+/* The open dropdown list. Dropdown widget lists are attached to the
+   page body, so we scope them by the settings overlay being open:
+   while one of the three settings overlays is shown, every dropdown
+   widget list on screen belongs to it (or to a modal opened from
+   it). The list is a rounded white card with a soft shadow; rows
+   are rounded, hover like left sidebar rows, and the current value
+   is a brand tint with a brand check mark. */
+body:has(
+        :is(
+            #settings_overlay_container,
+            #subscription_overlay,
+            #groups_overlay
+        ).show
+    )
+    .tippy-box[data-theme="dropdown-widget"] {
+    background-color: var(--color-background-settings-dropdown-popover);
+    border-color: var(--color-border-settings-dropdown-popover);
+    border-radius: 8px;
+    box-shadow:
+        0 8px 24px -4px var(--color-shadow-settings-dropdown-popover),
+        0 2px 6px -1px var(--color-shadow-settings-dropdown-popover);
+    overflow: hidden;
+
+    .dropdown-list-search-input {
+        box-sizing: border-box;
+        /* 28px at 14px/1em */
+        height: 2em;
+        margin: 4px;
+        /* 0 8px at 14px/1em */
+        padding: 0 0.5714em;
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: 1px solid var(--color-outline-input);
+        border-radius: 6px;
+        box-shadow: none;
+        outline: none;
+
+        &:focus {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-settings-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+    }
+
+    .no-dropdown-items {
+        color: var(--color-text-settings-field-description);
+        /* 8px 12px at 14px/1em */
+        padding: 0.5714em 0.8571em;
+    }
+
+    .dropdown-list .list-item {
+        margin: 0 4px;
+        border-radius: 6px;
+
+        /* Keyboard focus is the hover colour with a brand hairline,
+           instead of a bar at the row's left edge. */
+        &:is(:focus, .current_selection) {
+            background-color: var(--color-background-navigation-item-hover);
+            box-shadow: inset 0 0 0 1px
+                var(--color-outline-settings-dropdown-keyboard);
+
+            &::before {
+                display: none;
+            }
+
+            /* The hovered row inside shows the hover colour. */
+            &:not(.highlight_value):hover {
+                background-color: transparent;
+            }
+        }
+
+        .dropdown-list-item-common-styles {
+            /* 6px 8px at 14px/1em */
+            padding: 0.4286em 0.5714em;
+            border-radius: 6px;
+
+            &:is(:hover, :focus) {
+                background-color: var(--color-background-navigation-item-hover);
+            }
+        }
+
+        &.highlight_value {
+            background-color: var(
+                --color-background-settings-dropdown-selected
+            );
+
+            .dropdown-list-text-selected,
+            .setting-disabled-option-text {
+                color: var(--color-text-brand-subtle-action-button);
+                font-weight: 500;
+            }
+        }
+
+        /* A check mark after the current value, except in lists
+           whose rows carry their own edit and delete buttons. */
+        &.highlight_value:not(:has(.dropdown-list-buttons)) {
+            .dropdown-list-item-common-styles {
+                /* Room for the 14px check mark. */
+                padding-right: 1.8571em;
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                /* 8px at 14px/1em */
+                right: 0.5714em;
+                width: 1em;
+                height: 1em;
+                background-color: var(--color-text-brand-subtle-action-button);
+                mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='hsl(0deg 0%25 0%25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+                mask-size: contain;
+                mask-repeat: no-repeat;
+                transform: translateY(-50%);
+                pointer-events: none;
+            }
         }
     }
 }
@@ -4121,6 +4337,91 @@ label.preferences-radio-choice-label {
 }
 
 /* End of settings restyle: responsive frame. */
+
+/* Settings restyle: form controls, continued. */
+/* A custom time limit or retention period ("Time limit: [ 10 ]
+   minutes") shows as a compact row attached under its select: a
+   faint tinted card with a hairline border, the label and unit
+   text on one line with a short right-aligned number input,
+   instead of a loose, indented line of text. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .time-limit-setting .dependent-settings-block {
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        /* 4px 6px at 15px/1em */
+        gap: 0.2667em 0.4em;
+        width: fit-content;
+        max-width: 100%;
+        /* 8px 0 0 at 15px/1em */
+        margin: 0.5333em 0 0;
+        /* 6px 12px at 15px/1em */
+        padding: 0.4em 0.8em;
+        /* 14px at 15px/1em */
+        font-size: 0.9375em;
+        background-color: var(--color-background-settings-dependent-field);
+        border: 1px solid var(--color-border-settings-radio-divider);
+        border-radius: 8px;
+
+        & label {
+            margin: 0;
+            color: var(--color-text-default);
+        }
+
+        .time-limit-custom-input {
+            /* Room for five digits. */
+            width: 5ch;
+            margin: 0;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-unit-text {
+            color: var(--color-text-settings-field-description);
+        }
+    }
+
+    /* Text fields and textareas are content-box sized to the standard
+       field width; cap them at the width of a narrow pane as well. */
+    .settings_text_input:not(.filter_text_input, .time-limit-custom-input),
+    .settings_url_input,
+    .realm_jitsi_server_url_custom_input,
+    .settings-textarea {
+        max-width: calc(
+            100% - 2 * var(--input-horizontal-padding) - 2 *
+                var(--input-border-width)
+        );
+    }
+
+    /* Textareas grow downwards only; a sideways resize would push
+       them out of the settings column. */
+    .settings-textarea {
+        resize: vertical;
+    }
+
+    /* Pill pickers keep their standard minimum width, but never more
+       than the pane they sit in. */
+    :is(
+            .org-permissions-form,
+            .org-settings-form,
+            .group-permissions,
+            .channel-permissions,
+            .advanced-configurations-container
+        )
+        .pill-container,
+    #profile-settings .person_picker {
+        min-width: min(var(--modal-input-width) - 6px, 100% - 6px);
+    }
+
+    .settings-profile-user-field.editable-date-field {
+        max-width: 100%;
+    }
+}
+
+/* End of settings restyle: form controls, continued. */
 
 @media (width < $lg_min) {
     .settings-email-column {
