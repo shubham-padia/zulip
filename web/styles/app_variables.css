@@ -1678,6 +1678,12 @@
         hsl(0deg 0% 0% / 8%),
         hsl(0deg 0% 0% / 35%)
     );
+    /* The selected tab in settings tab pickers floats on a soft
+       shadow instead of an outline. */
+    --color-shadow-settings-tab-selected: light-dark(
+        hsl(0deg 0% 0% / 14%),
+        hsl(0deg 0% 0% / 45%)
+    );
     /* The current settings nav row: a quiet tint of Zulip's brand
        purple, with a solid brand accent bar and brand icon. */
     --color-background-settings-nav-current-row: light-dark(
@@ -1703,17 +1709,21 @@
         hsl(240deg 5% 66%)
     );
     /* Hairline rings that give quiet action buttons a crisp edge. */
-    --color-border-settings-button-neutral: light-dark(
-        hsl(0deg 0% 0% / 13%),
-        hsl(0deg 0% 100% / 13%)
-    );
     --color-border-settings-button-brand: light-dark(
         hsl(254deg 99% 68% / 38%),
         hsl(246deg 96% 79% / 30%)
     );
-    --color-border-settings-button-danger: light-dark(
-        hsl(4deg 75% 53% / 32%),
-        hsl(5deg 98% 65% / 30%)
+    --color-background-settings-button-neutral: light-dark(
+        hsl(230deg 10% 50% / 8%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    --color-background-settings-button-neutral-hover: light-dark(
+        hsl(230deg 10% 50% / 14%),
+        hsl(0deg 0% 100% / 12%)
+    );
+    --color-background-settings-button-neutral-active: light-dark(
+        hsl(230deg 10% 50% / 19%),
+        hsl(0deg 0% 100% / 16%)
     );
     --color-border-settings-subsection-divider: light-dark(
         hsl(0deg 0% 0% / 8%),

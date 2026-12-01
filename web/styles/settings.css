@@ -353,9 +353,10 @@ a.help_link_widget {
     &#playground-settings > div > p,
     &#realm-user-default-settings > div:first-child:not([class]) {
         max-width: 62ch;
-        margin: 0 0 0.5em;
-        font-size: 0.9375em; /* 15px at 16px/1em */
-        line-height: 1.5;
+        /* 6px between paragraphs at 14px/1em */
+        margin: 0 0 0.4286em;
+        font-size: 0.875em; /* 14px at 16px/1em */
+        line-height: 1.45;
         color: var(--color-text-settings-secondary);
     }
 
@@ -363,7 +364,8 @@ a.help_link_widget {
     > form > .alert-word-settings-note,
     &#playground-settings > div > p:not(:has(+ p)),
     &#realm-user-default-settings > div:first-child:not([class]) {
-        margin-bottom: 1em;
+        /* 16px after the last paragraph at 14px/1em */
+        margin-bottom: 1.1429em;
     }
 
     /* Links in settings text use Zulip's link colour, underlined
@@ -1593,30 +1595,36 @@ input[type="checkbox"] {
 }
 
 /* The Users / Imported / Deactivated / Invitations, bot and export list
-   switchers inside settings sections use the look of Zulip's tab picker:
-   a tinted track with the selected tab raised on a white chip. */
+   switchers inside settings sections use the look of Zulip's tab picker,
+   matching the Personal / Organization switch: a 32px tinted track with
+   the selected tab raised on a white surface with a soft shadow and a
+   brand-coloured label. */
 #settings_page .settings-section .tab-switcher {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: var(--grid-gap-tab-picker);
+    gap: 2px;
     /* The top margin is left to the per-section rules, which space the
        bot switcher away from the "Add a new bot" button above it. */
     margin-right: 0;
     margin-bottom: 0.5em;
     margin-left: 0;
-    padding: 1px;
-    border-radius: 5px;
+    padding: 2px;
+    border-radius: 8px;
     background-color: var(--color-background-tab-picker-container);
 
     .ind-tab {
         margin: 0;
-        padding: 3px 12px;
-        border: 1px solid transparent;
-        border-radius: 4px;
+        /* 28px tall: 4px 12px at 15px/1em around a 20px line */
+        padding: 0.2667em 0.8em;
+        font-size: 0.9375em; /* 15px at 16px/1em */
+        line-height: 1.3333;
+        border: none;
+        border-radius: 6px;
         background-color: transparent;
-        color: inherit;
+        color: var(--color-text-settings-secondary);
 
         &:not(.selected, .disabled):hover {
+            color: var(--color-text-default);
             background-color: var(
                 --color-background-tab-picker-tab-option-hover
             );
@@ -1629,13 +1637,13 @@ input[type="checkbox"] {
         }
 
         &.selected {
-            border-color: var(--color-outline-tab-picker-tab-option);
             background-color: var(--color-background-tab-picker-selected-tab);
-            color: inherit;
+            box-shadow: 0 1px 2px var(--color-shadow-settings-tab-selected);
+            color: var(--color-text-settings-nav-current-row);
+            font-weight: 500;
         }
 
         &.disabled {
-            border-color: transparent;
             color: var(--color-text-tab-switcher-ind-tab-disabled);
         }
     }
@@ -2057,7 +2065,7 @@ label.preferences-radio-choice-label {
                 gap: 2px;
                 margin: 0;
                 padding: 2px;
-                border-radius: 7px;
+                border-radius: 8px;
                 background-color: var(--color-background-tab-picker-container);
 
                 .ind-tab {
@@ -2068,10 +2076,9 @@ label.preferences-radio-choice-label {
                     /* 28px tall: 4px 8px at 15px/1em, 20px line */
                     padding: 0.2667em 0.5333em;
                     font-size: 0.9375em; /* 15px at 16px/1em */
-                    font-weight: 500;
                     line-height: 1.3333;
                     border: none;
-                    border-radius: 5px;
+                    border-radius: 6px;
                     background-color: transparent;
                     color: var(--color-text-settings-secondary);
 
@@ -2092,11 +2099,10 @@ label.preferences-radio-choice-label {
                         background-color: var(
                             --color-background-tab-picker-selected-tab
                         );
-                        box-shadow:
-                            0 0 0 1px var(--color-outline-tab-picker-tab-option),
-                            0 1px 2px
-                                var(--color-shadow-settings-overlay-contact);
+                        box-shadow: 0 1px 2px
+                            var(--color-shadow-settings-tab-selected);
                         color: var(--color-text-settings-nav-current-row);
+                        font-weight: 500;
                     }
                 }
             }
@@ -2364,9 +2370,11 @@ label.preferences-radio-choice-label {
         /* The button's font size is the base font size in px, so
            these em values follow the user's font size setting.
            32px tall at 16px/1em. */
+        box-sizing: border-box;
         min-height: 2em;
         padding: 0 0.75em;
         border-radius: 6px;
+        font-weight: 500;
         letter-spacing: 0;
 
         &:active {
@@ -2374,23 +2382,109 @@ label.preferences-radio-choice-label {
         }
     }
 
+    /* Secondary actions ("Change your password", "Manage your API
+       key", ...): a borderless quiet fill that darkens on hover. */
     .action-button-subtle-neutral {
-        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-neutral);
+        box-shadow: none;
+        color: var(--color-text-default);
+        background-color: var(--color-background-settings-button-neutral);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-settings-button-neutral-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-settings-button-neutral-active
+            );
+        }
     }
 
     .action-button-subtle-brand {
         box-shadow: inset 0 0 0 1px var(--color-border-settings-button-brand);
     }
 
+    /* Destructive actions ("Deactivate account", ...) are a ghost
+       button: danger text on a 1px danger-banner border, filled
+       with the danger banner colour only on hover. */
     .action-button-subtle-danger {
-        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-danger);
+        box-shadow: inset 0 0 0 1px var(--color-border-danger-banner);
+        background-color: transparent;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-background-danger-banner);
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-danger-subtle-action-button-active
+            );
+        }
     }
 
     /* A section's main action button, placed between the lead
-       paragraph and the table or form below it. */
+       paragraph and the table or form below it, with 16px below. */
     .settings-section > .action-button,
-    .settings-section > form > .action-button {
-        margin: 0 0 1.25em;
+    .settings-section > form > .action-button,
+    #admin-invites-list > .action-button {
+        margin: 0 0 1em;
+    }
+
+    /* Bots: "Add a new bot" sits on the same row as the All bots /
+       Your bots switcher, right-aligned. The switcher's container is
+       a new block formatting context, so it sits beside the floated
+       button, and the lists below clear it. */
+    :is(#admin-bot-list, #personal-bot-list) {
+        > div:has(> .add-a-new-bot) {
+            float: right;
+            margin-left: 0.75em;
+        }
+
+        > .tab-container {
+            display: flow-root;
+            min-height: 2em;
+        }
+
+        > .tab-container .tab-switcher {
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        > .bot-settings-section {
+            clear: both;
+        }
+    }
+
+    /* Filter inputs in table toolbars stay compact. */
+    .settings_panel_list_header .search-container {
+        max-width: 15em;
+
+        & input.search {
+            width: 15em;
+            max-width: 100%;
+        }
+    }
+
+    /* Profile side panel: a 160px avatar with a 10px radius and a
+       hairline ring, and quiet "Role:" / "Joined:" labels. */
+    .user-avatar-section #user-avatar-upload-widget {
+        border-radius: 10px;
+        box-shadow: 0 0 0 1px var(--color-border-settings-image-upload);
+
+        .image-block {
+            width: 10em;
+            height: 10em;
+        }
+    }
+
+    .profile-side-panel .user-details-title {
+        min-width: 4.5em;
+        font-weight: 400;
+        color: var(--color-text-settings-secondary);
     }
 
     /* Save changes / Discard beside a subsection title: compact
