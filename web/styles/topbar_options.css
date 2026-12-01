@@ -5,7 +5,7 @@
    as they are. */
 
 /* Shared by the redesigned options. */
-:root:is(.rs-topbar-attached, .rs-topbar-centered) {
+:root:is(.rs-topbar-attached, .rs-topbar-centered, .rs-topbar-pill) {
     /* A description too long for its room fades out, rather than
        ending in an ellipsis after a cut word. The box runs to the
        search box, so a short description never reaches the fade. */
@@ -309,6 +309,91 @@
             right: 0;
             width: min(calc(100% - 16px), 45em);
             margin-inline: auto;
+        }
+    }
+}
+
+/* Pill title: the title is a chip, tinted with the channel color
+   for channels and neutral for views and conversations, and the
+   search field is a filled pill of the same kind. The chips give
+   the bar its structure on the canvas. */
+:root.rs-topbar-pill {
+    #message_view_header {
+        .message-header-stream-settings-button,
+        .navbar_title {
+            position: relative;
+            isolation: isolate;
+            padding: 0 0.8571em 0 0.4286em; /* 12px and 6px at 14px/1em */
+
+            /* The chip is drawn behind the title, inset from the top
+               and bottom of the bar, so that the title keeps its
+               line height and baseline. */
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0.4286em 0; /* 6px at 14px/1em */
+                z-index: -1;
+                border-radius: 999px;
+                background-color: var(--color-topbar-chip);
+            }
+
+            .navbar-icon {
+                margin: 0 0.4286em 0 0.1429em; /* 6px and 2px at 14px/1em */
+            }
+        }
+
+        .message-header-stream-settings-button {
+            &::before {
+                background-color: color-mix(
+                    in oklab,
+                    var(--color-navbar-channel) 20%,
+                    transparent
+                );
+            }
+
+            &:hover::before {
+                background-color: color-mix(
+                    in oklab,
+                    var(--color-navbar-channel) 30%,
+                    transparent
+                );
+            }
+
+            /* The channel color is often light, so the icon mixes it
+               with the title ink to stay legible in both themes. */
+            .navbar-icon {
+                color: color-mix(
+                    in oklab,
+                    var(--color-navbar-channel) 72%,
+                    var(--color-text-message-view-header)
+                );
+            }
+        }
+
+        /* The chip sets the title apart from the description. */
+        .narrow_description::before {
+            display: none;
+        }
+    }
+
+    #searchbox .navbar-search:not(.expanded) {
+        background-color: var(--color-topbar-chip);
+        outline-color: transparent;
+
+        &:hover {
+            background-color: var(--color-topbar-chip-hover);
+            outline-color: transparent;
+        }
+    }
+
+    /* Opened, the search box grows to the left from where it was,
+       up to a readable width, rather than across the whole
+       column. */
+    @media (width >= $md_min) {
+        #searchbox .navbar-search.expanded {
+            left: auto;
+            right: 0;
+            width: min(100%, 45em);
         }
     }
 }

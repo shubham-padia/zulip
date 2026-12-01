@@ -1389,6 +1389,16 @@
         hsl(228deg 30% 30% / 7%),
         hsl(0deg 0% 100% / 8%)
     );
+    /* A filled chip on the canvas, for the title and the search
+       field. */
+    --color-topbar-chip: light-dark(
+        hsl(228deg 30% 30% / 8%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    --color-topbar-chip-hover: light-dark(
+        hsl(228deg 30% 30% / 12%),
+        hsl(0deg 0% 100% / 13%)
+    );
     --color-background-image-loader: light-dark(
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 10%)

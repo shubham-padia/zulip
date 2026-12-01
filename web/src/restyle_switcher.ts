@@ -67,6 +67,7 @@ const SWITCHES: Switch[] = [
         options: [
             ["attached", "Attached"],
             ["centered", "Centered search"],
+            ["pill", "Pill title"],
             ["current", "Current"],
         ],
     },
