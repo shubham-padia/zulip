@@ -5715,55 +5715,37 @@ input.settings_text_input:disabled {
 }
 
 /* TEMPORARY: settings nav background colour switcher for design
-   review (see settings_overlay.hbs). Thirteen radio swatches at the foot
-   of the nav list each pick a small theme: the nav column's
-   background (some are gradients), its text, icon, row hover and
-   current-row chip, the Personal / Organization switch and, for
-   some options, the settings accent (selected tab text, current
-   nav icon, focus rings and links) and a header tint. A to D and
-   I reuse existing Zulip colour variables; G, K and M mix Zulip's
-   brand purple into its surfaces; J reuses Zulip's navy values;
-   E, F, H and L are new colours. Values that are not
-   existing variables live in the TEMPORARY
-   --color-settings-nav-temp-* variables. Remove this
-   whole block, the template block and those variables once an
-   option is chosen, moving the chosen option's values into the
-   defaults in the #settings_page block. */
+   review (see settings_overlay.hbs). Seven radio swatches at the
+   foot of the nav list each pick the nav column's background (some
+   are gradients) and retune its row hover and current-row chip to
+   suit, plus a header tint for Aurora. A, B, D and I reuse existing
+   Zulip colour variables; G and M mix Zulip's brand purple into its
+   surfaces; E is a new gradient kept in the TEMPORARY
+   --color-settings-nav-temp-e-* variables. Remove this whole block,
+   the template block and those variables once an option is chosen,
+   moving the chosen option's values into the defaults in the
+   #settings_page block. */
 #settings_page {
     /* Each option's nav background, shared by the nav column and
        its swatch preview. */
     --settings-nav-temp-a: var(--color-background);
     --settings-nav-temp-b: var(--color-background-settings-overlay);
-    --settings-nav-temp-c: var(--color-background-navbar);
     --settings-nav-temp-d: var(--color-compose-box-background);
     --settings-nav-temp-e: linear-gradient(
         170deg,
         var(--color-settings-nav-temp-e-top) 0%,
         var(--color-settings-nav-temp-e-bottom) 100%
     );
-    --settings-nav-temp-f: linear-gradient(
-        180deg,
-        var(--color-settings-nav-temp-f-top) 0%,
-        var(--color-settings-nav-temp-f-bottom) 100%
-    );
-    /* G, K and M are brand purple mixed into Zulip's own
-       surfaces, so each theme gets a matching tint: a pale lavender
-       in the light theme and a purple-tinted dark surface in the
-       dark theme (the dark brand colour is a deep purple). */
+    /* G and M are brand purple mixed into Zulip's own surfaces, so
+       each theme gets a matching tint: a pale lavender in the light
+       theme and a purple-tinted dark surface in the dark theme (the
+       dark brand colour is a deep purple). */
     --settings-nav-temp-g: color-mix(
         in oklch,
         var(--color-background-brand-solid-action-button) 12%,
         var(--color-background-settings-overlay)
     );
-    --settings-nav-temp-h: var(--color-settings-nav-temp-h-background);
     --settings-nav-temp-i: var(--color-background-direct-mention);
-    --settings-nav-temp-j: var(--color-settings-nav-temp-j-background);
-    --settings-nav-temp-k: color-mix(
-        in oklch,
-        var(--color-background-brand-solid-action-button) 18%,
-        var(--color-background)
-    );
-    --settings-nav-temp-l: var(--color-settings-nav-temp-l-background);
     /* The translucent brand subtle tint fading out over the app
        grey; the grey is the final (colour) background layer. */
     --settings-nav-temp-m:
@@ -5791,29 +5773,14 @@ input.settings_text_input:disabled {
         --settings-nav-row-current-shadow: transparent;
     }
 
-    /* C: the navbar's lighter grey. */
-    &:has(#settings-nav-bg-temp-c:checked) {
-        --settings-nav-background: var(--settings-nav-temp-c);
-        --settings-nav-background-end: var(--settings-nav-temp-c);
-    }
-
-    /* D: the compose box's lavender, a faint brand-family tint. */
-    &:has(#settings-nav-bg-temp-d:checked) {
-        --settings-nav-background: var(--settings-nav-temp-d);
-        --settings-nav-background-end: var(--settings-nav-temp-d);
-    }
-
-    /* C, D, E, G, H, I, K and M are tinted, so in the dark theme the opaque
+    /* D, E, G, I and M are tinted, so in the dark theme the opaque
        "active narrow" chip would match the column; raise the
        current row on a translucent white layer instead. */
     &:has(
-            #settings-nav-bg-temp-c:checked,
             #settings-nav-bg-temp-d:checked,
             #settings-nav-bg-temp-e:checked,
             #settings-nav-bg-temp-g:checked,
-            #settings-nav-bg-temp-h:checked,
             #settings-nav-bg-temp-i:checked,
-            #settings-nav-bg-temp-k:checked,
             #settings-nav-bg-temp-m:checked
         ) {
         --settings-nav-row-current: var(
@@ -5824,93 +5791,18 @@ input.settings_text_input:disabled {
         );
     }
 
+    /* D: the compose box's lavender, a faint brand-family tint. */
+    &:has(#settings-nav-bg-temp-d:checked) {
+        --settings-nav-background: var(--settings-nav-temp-d);
+        --settings-nav-background-end: var(--settings-nav-temp-d);
+    }
+
     /* E, Aurora: lavender to soft teal, with a faint lavender
        header strip. Brand accent. */
     &:has(#settings-nav-bg-temp-e:checked) {
         --settings-nav-background: var(--settings-nav-temp-e);
         --settings-nav-background-end: var(--color-settings-nav-temp-e-bottom);
         --settings-header-background: var(--color-settings-nav-temp-e-header);
-    }
-
-    /* F, Ink, J, Heading navy and L, Dusk purple: dark navs with
-       light text in both themes. Rows, chip and switch are
-       translucent white layers; the nav hairline is dropped since
-       the contrast separates the columns. */
-    &:has(
-            #settings-nav-bg-temp-f:checked,
-            #settings-nav-bg-temp-j:checked,
-            #settings-nav-bg-temp-l:checked
-        ) {
-        --settings-nav-row-hover: var(--color-settings-nav-temp-on-dark-hover);
-        --settings-nav-row-current: var(
-            --color-settings-nav-temp-on-dark-current
-        );
-        --settings-nav-row-current-hover: var(
-            --color-settings-nav-temp-on-dark-current-hover
-        );
-        --settings-nav-row-current-ring: var(
-            --color-settings-nav-temp-on-dark-ring
-        );
-        --settings-nav-row-current-text: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --settings-nav-divider: transparent;
-        --settings-nav-footer-divider: var(
-            --color-settings-nav-temp-on-dark-divider
-        );
-        --settings-nav-tab-track: var(--color-settings-nav-temp-on-dark-track);
-        --settings-nav-tab-text-hover: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --settings-nav-tab-hover: var(--color-settings-nav-temp-on-dark-hover);
-        --settings-nav-tab-active: var(
-            --color-settings-nav-temp-on-dark-tab-active
-        );
-        --settings-nav-tab-selected: var(
-            --color-settings-nav-temp-on-dark-current-hover
-        );
-        --settings-nav-tab-selected-text: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --settings-nav-tab-selected-ring: var(
-            --color-settings-nav-temp-on-dark-ring
-        );
-        --settings-nav-swatch-ring: var(
-            --color-settings-nav-temp-on-dark-swatch-ring
-        );
-    }
-
-    /* The nav's scrollbar thumb: white on the dark navs in both
-       themes (it is black in the light theme otherwise). */
-    &:has(
-            #settings-nav-bg-temp-f:checked,
-            #settings-nav-bg-temp-j:checked,
-            #settings-nav-bg-temp-l:checked
-        )
-        .sidebar-wrapper {
-        --color-background-simplebar-scrollbar: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-        --color-box-shadow-simplebar-scrollbar: var(
-            --color-settings-nav-temp-on-dark-shadow
-        );
-    }
-
-    &:has(#settings-nav-bg-temp-f:checked) {
-        --settings-nav-background: var(--settings-nav-temp-f);
-        --settings-nav-background-end: var(--color-settings-nav-temp-f-bottom);
-        --settings-nav-text: var(--color-settings-nav-temp-f-text);
-        --settings-nav-icon: var(--color-settings-nav-temp-f-icon);
-        --settings-nav-muted: var(--color-settings-nav-temp-f-muted);
-        --settings-nav-tab-text: var(--color-settings-nav-temp-f-muted);
-        --settings-nav-row-current-icon: var(
-            --color-settings-nav-temp-f-accent
-        );
-        --settings-nav-focus: var(--color-settings-nav-temp-f-accent);
-        --settings-nav-link: var(--color-settings-nav-temp-f-accent);
-        --settings-nav-link-hover: var(
-            --color-settings-nav-temp-f-accent-hover
-        );
     }
 
     /* G, Soft purple: a pale brand tint over the content surface
@@ -5921,95 +5813,12 @@ input.settings_text_input:disabled {
         --settings-nav-background-end: var(--settings-nav-temp-g);
     }
 
-    /* H, Sand: warm cream with a terracotta accent, and a
-       matching header strip. The accent replaces the brand purple
-       for the selected tab text, the current nav row, focus rings
-       and links in settings. */
-    &:has(#settings-nav-bg-temp-h:checked) {
-        --settings-nav-background: var(--settings-nav-temp-h);
-        --settings-nav-background-end: var(
-            --color-settings-nav-temp-h-background
-        );
-        --settings-nav-icon: var(--color-settings-nav-temp-h-icon);
-        --settings-nav-row-hover: var(--color-settings-nav-temp-h-hover);
-        --settings-nav-tab-hover: var(--color-settings-nav-temp-h-hover);
-        --settings-header-background: var(--color-settings-nav-temp-h-header);
-        --color-accent-settings-nav-current-row: var(
-            --color-settings-nav-temp-h-accent
-        );
-        --color-text-settings-nav-current-row: var(
-            --color-settings-nav-temp-h-accent-text
-        );
-        --color-outline-settings-input-focus: var(
-            --color-settings-nav-temp-h-accent
-        );
-        --color-focus-ring-settings-input: var(
-            --color-settings-nav-temp-h-focus-ring
-        );
-        --color-text-url: var(--color-settings-nav-temp-h-accent-text);
-        --color-text-url-hover: var(
-            --color-settings-nav-temp-h-accent-text-hover
-        );
-    }
-
     /* I, Mention lavender: the background of messages that
        mention you (--color-background-direct-mention). Brand
        accent, raised chip. */
     &:has(#settings-nav-bg-temp-i:checked) {
         --settings-nav-background: var(--settings-nav-temp-i);
         --settings-nav-background-end: var(--settings-nav-temp-i);
-    }
-
-    /* J, Heading navy: Zulip's navy (see the variable), white text
-       and the dark theme's folder header blue for icons, links and
-       focus. */
-    &:has(#settings-nav-bg-temp-j:checked) {
-        --settings-nav-background: var(--settings-nav-temp-j);
-        --settings-nav-background-end: var(--settings-nav-temp-j);
-        --settings-nav-text: var(--color-settings-nav-temp-on-dark-text);
-        --settings-nav-icon: var(--color-settings-nav-temp-j-icon);
-        --settings-nav-muted: var(--color-settings-nav-temp-on-dark-muted);
-        --settings-nav-tab-text: var(--color-settings-nav-temp-on-dark-text);
-        --settings-nav-row-current-icon: var(--color-settings-nav-temp-j-icon);
-        --settings-nav-row-current-shadow: var(
-            --color-settings-nav-temp-on-dark-shadow
-        );
-        --settings-nav-focus: var(--color-settings-nav-temp-j-icon);
-        --settings-nav-link: var(--color-settings-nav-temp-j-icon);
-        --settings-nav-link-hover: var(
-            --color-settings-nav-temp-on-dark-text-strong
-        );
-    }
-
-    /* K, Muted mauve: a dustier, deeper brand tint over the app
-       grey. Normal text, raised chip, brand accent. */
-    &:has(#settings-nav-bg-temp-k:checked) {
-        --settings-nav-background: var(--settings-nav-temp-k);
-        --settings-nav-background-end: var(--settings-nav-temp-k);
-    }
-
-    /* L, Dusk purple: a calm, desaturated mid-dark purple with
-       light text, about as soft as Ink. Icons stay quiet white;
-       the current row, links and focus use the dark theme's brand
-       lavender. */
-    &:has(#settings-nav-bg-temp-l:checked) {
-        --settings-nav-background: var(--settings-nav-temp-l);
-        --settings-nav-background-end: var(--settings-nav-temp-l);
-        --settings-nav-text: var(--color-settings-nav-temp-on-dark-text);
-        --settings-nav-icon: var(--color-settings-nav-temp-on-dark-icon);
-        --settings-nav-muted: var(--color-settings-nav-temp-on-dark-muted);
-        --settings-nav-tab-text: var(--color-settings-nav-temp-on-dark-muted);
-        --settings-nav-row-current-icon: var(
-            --color-settings-nav-temp-f-accent
-        );
-        --settings-nav-row-current-shadow: var(
-            --color-settings-nav-temp-on-dark-shadow
-        );
-        --settings-nav-focus: var(--color-settings-nav-temp-f-accent);
-        --settings-nav-link: var(--color-settings-nav-temp-f-accent);
-        --settings-nav-link-hover: var(
-            --color-settings-nav-temp-f-accent-hover
-        );
     }
 
     /* M, Lavender wash: the brand subtle tint fading into the app
@@ -6020,9 +5829,6 @@ input.settings_text_input:disabled {
         --settings-nav-background-end: var(--color-background);
     }
 
-    /* Pinned to the foot of the scrolling nav list, on a solid
-       colour matching the foot of the nav so rows scroll under
-       it. */
     /* Both temporary switchers sit together, pinned to the foot of
        the scrolling nav list. */
     .settings-temp-switchers {
@@ -6049,7 +5855,6 @@ input.settings_text_input:disabled {
         color: var(--settings-nav-muted);
     }
 
-    /* Rows of five (three rows for the thirteen options). */
     .settings-nav-bg-temp-options {
         display: grid;
         /* Five per row where the nav is wide enough, fewer on
@@ -6097,17 +5902,12 @@ input.settings_text_input:disabled {
 
     /* Each swatch previews its option's background (colour or
        gradient) in the current theme. */
-
     #settings-nav-bg-temp-a + .settings-nav-bg-temp-swatch {
         background: var(--settings-nav-temp-a);
     }
 
     #settings-nav-bg-temp-b + .settings-nav-bg-temp-swatch {
         background: var(--settings-nav-temp-b);
-    }
-
-    #settings-nav-bg-temp-c + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-c);
     }
 
     #settings-nav-bg-temp-d + .settings-nav-bg-temp-swatch {
@@ -6118,32 +5918,12 @@ input.settings_text_input:disabled {
         background: var(--settings-nav-temp-e);
     }
 
-    #settings-nav-bg-temp-f + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-f);
-    }
-
     #settings-nav-bg-temp-g + .settings-nav-bg-temp-swatch {
         background: var(--settings-nav-temp-g);
     }
 
-    #settings-nav-bg-temp-h + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-h);
-    }
-
     #settings-nav-bg-temp-i + .settings-nav-bg-temp-swatch {
         background: var(--settings-nav-temp-i);
-    }
-
-    #settings-nav-bg-temp-j + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-j);
-    }
-
-    #settings-nav-bg-temp-k + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-k);
-    }
-
-    #settings-nav-bg-temp-l + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-l);
     }
 
     #settings-nav-bg-temp-m + .settings-nav-bg-temp-swatch {
@@ -6179,19 +5959,16 @@ input.settings_text_input:disabled {
 }
 
 /* TEMPORARY: settings table style switcher for design review (see
-   settings_overlay.hbs). Five chips under the nav colour switcher
+   settings_overlay.hbs). Three chips under the nav colour switcher
    each pick a look for every settings table card
    (#settings_page .progressive-table-wrapper): header, rows,
-   borders and density change together.
+   borders and density change together. The ids keep the original
+   numbers 1, 2 and 4.
    1 Card: the current look (the rules above; nothing here).
    2 Brand header: the header row on the soft brand tint of Zulip's
      subtle brand buttons, with brand header text.
-   3 Recipient bar header: a grey-blue, bold header like a message
-     recipient bar, in a rounder card.
    4 Zebra soft: soft alternating rows instead of row hairlines, a
      stronger header rule and roomier rows.
-   5 Borderless list: no card; hairline rows, a sticky bold header
-     with letter-spacing, and the sidebar hover colour.
    The new colours are the TEMPORARY
    --color-*-settings-table-temp-* variables. Remove this whole
    block, the template block and those variables once a style is
@@ -6247,52 +6024,6 @@ input.settings_text_input:disabled {
         }
     }
 
-    /* 3: Recipient bar header, in a rounder card with the message
-       list's border. */
-    &:has(#settings-table-style-temp-3:checked) .progressive-table-wrapper {
-        border-color: var(--color-message-list-border);
-        border-radius: 10px;
-
-        .table-striped {
-            & thead {
-                background-color: var(
-                    --color-background-settings-table-temp-recipient-bar
-                );
-            }
-
-            & thead th {
-                /* 36px at 14px/1em */
-                height: 2.5714em;
-                /* 4px 12px at 14px/1em */
-                padding: 0.2857em 0.8571em;
-                font-size: 0.875em; /* 14px at 16px/1em */
-                font-weight: 600;
-                color: var(--color-text-message-header);
-                background-color: var(
-                    --color-background-settings-table-temp-recipient-bar
-                );
-                border-bottom-color: var(
-                    --color-message-header-contents-border
-                ) !important;
-
-                .table-sortable-arrow {
-                    color: var(--color-message-header-icon-interactive);
-                }
-
-                &.active {
-                    color: var(--color-text-message-header);
-                }
-
-                &[data-sort]:hover {
-                    color: var(--color-text-message-header);
-                    background-color: var(
-                        --color-background-settings-table-temp-recipient-bar-hover
-                    );
-                }
-            }
-        }
-    }
-
     /* 4: Zebra soft. Even rows carry a soft tint instead of row
        hairlines; the header sits on the surface over a stronger
        rule; rows are 52px. */
@@ -6329,47 +6060,6 @@ input.settings_text_input:disabled {
 
             tbody > tr:hover > td:not(.empty-table-message) {
                 background-color: var(--color-background-navigation-item-hover);
-            }
-        }
-    }
-
-    /* 5: Borderless list, Linear-like: no card, hairline rows
-       (also under the last row), and a sticky header of small bold
-       labels with letter-spacing in sentence case. */
-    &:has(#settings-table-style-temp-5:checked) .progressive-table-wrapper {
-        border: 0;
-        border-radius: 0;
-
-        .table-striped {
-            & thead {
-                position: sticky;
-                top: 0;
-                z-index: 1;
-                background-color: var(--color-background-settings-overlay);
-            }
-
-            & thead th {
-                /* 32px at 12px/1em */
-                height: 2.6667em;
-                /* 4px 12px at 12px/1em, the cells' side inset. */
-                padding: 0.3333em 1em;
-                font-size: 0.75em; /* 12px at 16px/1em */
-                font-weight: 700;
-                letter-spacing: 0.04em;
-                background-color: var(--color-background-settings-overlay);
-                border-bottom-color: var(--color-border-settings-table) !important;
-
-                &[data-sort]:hover {
-                    background-color: var(--color-background-settings-overlay);
-                    background-image: linear-gradient(
-                        var(--color-background-navigation-item-hover),
-                        var(--color-background-navigation-item-hover)
-                    );
-                }
-            }
-
-            tbody > tr:last-child > td:not(.empty-table-message) {
-                border-bottom: 1px solid var(--color-border-settings-table-row);
             }
         }
     }
@@ -6474,15 +6164,6 @@ input.settings_text_input:disabled {
    that settings tables use there. */
 @container settings-overlay (width < $settings_overlay_sidebar_collapse_breakpoint) {
     #settings_page {
-        &:has(#settings-table-style-temp-3:checked)
-            .progressive-table-wrapper
-            .table-striped
-            thead
-            th {
-            /* 4px 8px at 14px/1em */
-            padding: 0.2857em 0.5714em;
-        }
-
         &:has(#settings-table-style-temp-4:checked)
             .progressive-table-wrapper
             .table-striped {
@@ -6495,15 +6176,6 @@ input.settings_text_input:disabled {
                 /* 10px 8px at 15px/1em */
                 padding: 0.6667em 0.5333em;
             }
-        }
-
-        &:has(#settings-table-style-temp-5:checked)
-            .progressive-table-wrapper
-            .table-striped
-            thead
-            th {
-            /* 4px 8px at 12px/1em */
-            padding: 0.3333em 0.6667em;
         }
     }
 }
