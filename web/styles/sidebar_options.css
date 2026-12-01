@@ -385,6 +385,13 @@
         }
     }
 
+    /* The back link of the zoomed-in lists reads as a label with its
+       arrow beside it, in the sidebar's normal tracking. */
+    #left-sidebar .left-sidebar-modal-back {
+        gap: 0.375em;
+        letter-spacing: normal;
+    }
+
     /* Like the other action rows without an icon, such as the topic
        list's show all topics row, this one starts in the name column. */
     #show-more-direct-messages .dm-name {
