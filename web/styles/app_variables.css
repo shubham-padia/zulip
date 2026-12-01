@@ -1192,6 +1192,12 @@
         hsl(226deg 14% 44%),
         hsl(226deg 16% 68%)
     );
+    /* Row icons in the sidebars: a step darker than the secondary
+       text, since icon strokes are thinner than text. */
+    --color-icon-sidebar-row: light-dark(
+        hsl(226deg 18% 38%),
+        hsl(226deg 20% 72%)
+    );
     --color-icon-sidebar-selected: light-dark(
         hsl(226deg 55% 52%),
         hsl(226deg 70% 74%)

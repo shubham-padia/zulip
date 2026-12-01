@@ -56,6 +56,12 @@
         );
         --color-sidebar-action: var(--color-text-sidebar-secondary);
         --color-sidebar-action-hover: var(--color-text-sidebar-row);
+        /* Row icons share one tone, and menu buttons look like the
+           other row actions. */
+        --color-left-sidebar-navigation-icon: var(--color-icon-sidebar-row);
+        --color-left-sidebar-dm-partners-icon: var(--color-icon-sidebar-row);
+        --color-vdots-visible: var(--color-text-sidebar-secondary);
+        --color-vdots-hover: var(--color-text-sidebar-row);
         --box-shadow-sidebar-sticky-header-drop: 0 1px 0
             var(--color-border-sidebar-sticky);
         /* The surface that sticky headers sit on. Headers that are
@@ -275,6 +281,11 @@
 
     .top-left-active-filter .filter-icon .zulip-icon {
         color: var(--color-icon-sidebar-selected);
+    }
+
+    /* Group conversation icons match the channel icons. */
+    .dm-box .conversation-partners-icon:not(.user-circle) {
+        font-size: 1.0714em; /* 15px at 14px/1em */
     }
 
     .subscription_block .stream-privacy {
