@@ -58,6 +58,9 @@
         --color-background-active-topic: var(
             --color-background-sidebar-row-selected-glass
         );
+        --color-text-active-narrow-filter: var(
+            --color-text-sidebar-row-selected
+        );
         --color-text-sidebar-action-heading: var(
             --color-text-sidebar-secondary
         );
@@ -305,14 +308,27 @@
         }
     }
 
-    /* Icons sit in a 16px column, and the selected view's icon
-       takes the accent. */
+    /* Icons sit in a 16px column. */
     .left-sidebar-navigation-label-container .filter-icon .zulip-icon {
         font-size: 1.1429em; /* 16px at 14px/1em */
     }
 
-    .top-left-active-filter .filter-icon .zulip-icon {
-        color: var(--color-icon-sidebar-selected);
+    /* The selected row's name and icon take the accent, so that the
+       selection reads apart from a hovered row by more than its
+       fill. Channel icons keep the channel's color, and presence
+       circles keep theirs. The variables are set on the selected
+       row itself, so that the topics under a selected channel keep
+       the plain colors. */
+    li.top-left-active-filter,
+    li.active-sub-filter,
+    #stream_filters li.narrow-filter.active-filter > .bottom_left_row {
+        --color-text-sidebar-row: var(--color-text-sidebar-row-selected);
+        --color-left-sidebar-navigation-icon: var(
+            --color-icon-sidebar-selected
+        );
+        --color-left-sidebar-dm-partners-icon: var(
+            --color-icon-sidebar-selected
+        );
     }
 
     /* Like the other action rows without an icon, such as the topic

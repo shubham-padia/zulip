@@ -1206,14 +1206,21 @@
         hsl(226deg 68% 72% / 9%)
     );
     /* Sidebar design options (see sidebar_options.css). Rows use
-       translucent fills, so they work over any canvas. */
+       translucent fills, so they work over any canvas. Hover is a
+       neutral state layer; the selected row is a clearly stronger
+       accent tint, with accent text, so that the two never read as
+       the same state. */
     --color-background-sidebar-row-hover-glass: light-dark(
-        hsl(228deg 25% 40% / 7%),
-        hsl(228deg 30% 90% / 7%)
+        hsl(228deg 12% 30% / 6%),
+        hsl(228deg 20% 92% / 6%)
     );
     --color-background-sidebar-row-selected-glass: light-dark(
-        hsl(226deg 55% 52% / 12%),
-        hsl(226deg 70% 74% / 15%)
+        hsl(226deg 60% 52% / 17%),
+        hsl(226deg 72% 72% / 22%)
+    );
+    --color-text-sidebar-row-selected: light-dark(
+        hsl(226deg 55% 33%),
+        hsl(226deg 85% 88%)
     );
     --color-background-sidebar-icon-button-hover: light-dark(
         hsl(228deg 25% 40% / 11%),
