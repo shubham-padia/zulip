@@ -99,7 +99,8 @@
         }
 
         .stream-privacy i {
-            font-size: 0.8666em; /* 13px at 15px em */
+            /* 0.8125em of the base font size, as in the Inbox. */
+            font-size: 0.7583em;
 
             &.zulip-icon-globe,
             &.zulip-icon-hashtag {
@@ -183,7 +184,8 @@
             justify-content: center;
             flex-shrink: 0;
             align-self: center;
-            font-size: 0.8666em; /* 13px at 15px em */
+            /* 0.8125em of the base font size, as in the Inbox. */
+            font-size: 0.7583em;
             width: 1.3846em; /* 18px at 13px em */
             height: 1.3846em; /* 18px at 13px em */
             border-radius: 0.3846em; /* 5px at 13px em */
@@ -266,7 +268,7 @@
     grid-area: stream-label;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     padding: 5px 2px 5px 10px;
     position: relative;
     top: 0.5px;
@@ -287,8 +289,10 @@
        its color. */
     .stream-privacy {
         min-width: unset;
-        width: 1.2em; /* 18px at 15px em */
-        height: 1.2em; /* 18px at 15px em */
+        /* 1.125em of the base font size, as in the Inbox's channel
+           headers. */
+        width: 1.05em;
+        height: 1.05em;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -543,6 +547,6 @@
     }
 
     .stream_topic {
-        padding-left: 4px;
+        padding-left: 2px;
     }
 }
