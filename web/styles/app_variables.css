@@ -984,9 +984,16 @@
     );
     --color-background: light-dark(hsl(0deg 0% 100%), hsl(232deg 14% 12%));
     --color-background-sidebar: var(--color-background-canvas);
-    /* An optional image painted over the canvas color. Every element
-       that paints the canvas uses it with `background-attachment:
-       fixed`, so that it lines up into one continuous image. */
+    /* Opaque elements in the sidebars, such as sticky headers, paint
+       one solid color: the canvas color under that sidebar. They
+       can't paint the fixed canvas image, since Chrome paints a fixed
+       image across the element's own box while the sidebar slides
+       in with a transform. */
+    --color-background-left-sidebar: var(--color-background-sidebar);
+    --color-background-right-sidebar: var(--color-background-sidebar);
+    /* An optional image painted over the canvas color. The body and
+       the navbar paint it with `background-attachment: fixed`, so
+       that it lines up into one continuous image. */
     --background-image-canvas: none;
     --color-background-widget-input: light-dark(
         hsl(0deg 0% 100%),
@@ -3904,6 +3911,17 @@
         var(--color-canvas-gradient-start),
         var(--color-canvas-gradient-middle),
         var(--color-canvas-gradient-end)
+    );
+    /* The gradient's color behind the middle of each sidebar. */
+    --color-background-left-sidebar: color-mix(
+        in oklab,
+        var(--color-canvas-gradient-start) 55%,
+        var(--color-canvas-gradient-middle)
+    );
+    --color-background-right-sidebar: color-mix(
+        in oklab,
+        var(--color-canvas-gradient-end) 55%,
+        var(--color-canvas-gradient-middle)
     );
     --color-border-message-sheet: light-dark(
         hsl(228deg 30% 30% / 10%),

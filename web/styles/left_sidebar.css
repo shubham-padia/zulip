@@ -287,8 +287,6 @@
     position: sticky;
     top: var(--line-height-sidebar-row-prominent);
     background: var(--color-background);
-    background-image: var(--background-image-canvas);
-    background-attachment: fixed;
     z-index: 3;
 }
 
@@ -341,11 +339,6 @@
     /* The active direct messages section has a different background color */
     &:not(.active-direct-messages-section) {
         background-color: var(--color-background);
-    }
-
-    &:not(.active-direct-messages-section, .new-unread) {
-        background-image: var(--background-image-canvas);
-        background-attachment: fixed;
     }
 
     &.sidebar-header-drop-shadow {
@@ -471,8 +464,6 @@
     position: sticky;
     top: 0;
     background: var(--color-background);
-    background-image: var(--background-image-canvas);
-    background-attachment: fixed;
     /* Must be padding not margin so that the sticky headers don't show behind it */
     padding: 0 var(--left-sidebar-right-margin)
         var(--sidebar-filter-bottom-spacing) 5px;
@@ -524,8 +515,6 @@
         minmax(0, max-content) var(--left-sidebar-vdots-width);
     cursor: pointer;
     background-color: var(--color-background);
-    background-image: var(--background-image-canvas);
-    background-attachment: fixed;
     position: sticky;
     /* height of DM header + 1px divider line and its top/bottom padding */
     top: calc(
@@ -987,19 +976,6 @@
     &.highlighted_row:is(:focus-visible, :has(:focus-visible)) {
         outline: 2px solid var(--color-outline-focus);
         outline-offset: -2px;
-    }
-}
-
-/* Sticky headers keep the canvas image under the fill. */
-#direct-messages-section-header:not(.active-direct-messages-section),
-.stream-list-subsection-header {
-    &.highlighted_row {
-        background-image:
-            linear-gradient(
-                var(--color-background-sidebar-row-highlighted),
-                var(--color-background-sidebar-row-highlighted)
-            ),
-            var(--background-image-canvas);
     }
 }
 
@@ -2526,8 +2502,6 @@ li.topic-list-item {
     z-index: 2;
     padding-bottom: 1px;
     background-color: var(--color-background);
-    background-image: var(--background-image-canvas);
-    background-attachment: fixed;
 
     &:hover {
         /* Prevent hover styles set on other rows. */
@@ -2739,8 +2713,6 @@ body:not(.spectator-view)
         and its popover. */
         box-shadow: none;
         background-color: var(--color-background);
-        background-image: var(--background-image-canvas);
-        background-attachment: fixed;
         /* For the scrollbar */
         margin-right: var(--left-sidebar-right-margin);
     }
@@ -2748,8 +2720,6 @@ body:not(.spectator-view)
     #left-sidebar-modal-content {
         padding: 0 0 5px 5px;
         background: var(--color-background);
-        background-image: var(--background-image-canvas);
-        background-attachment: fixed;
         border-radius: 6px 6px 0 0;
     }
 

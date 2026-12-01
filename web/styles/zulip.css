@@ -647,11 +647,17 @@ body.has-overlay-scrollbar {
            canvas on the body, so that the message sheet's shadow
            shows next to them. Sticky elements inside them paint
            var(--color-background), so it is set to the canvas
-           here. */
+           color under each sidebar below. */
         top: 0;
         bottom: 0;
+    }
 
-        --color-background: var(--color-background-sidebar);
+    .column-left .left-sidebar {
+        --color-background: var(--color-background-left-sidebar);
+    }
+
+    .column-right .right-sidebar {
+        --color-background: var(--color-background-right-sidebar);
     }
 
     /* The sidebars slide and fade in whenever they are shown, both
@@ -1806,8 +1812,6 @@ div.topic_edit_spinner .loading_indicator_spinner {
                 width: var(--right-sidebar-width);
                 right: 0;
                 background-color: var(--color-background);
-                background-image: var(--background-image-canvas);
-                background-attachment: fixed;
             }
         }
     }
@@ -1871,8 +1875,6 @@ div.topic_edit_spinner .loading_indicator_spinner {
 
             .left-sidebar {
                 background-color: var(--color-background);
-                background-image: var(--background-image-canvas);
-                background-attachment: fixed;
                 box-shadow: 0 2px 3px 0 hsl(0deg 0% 0% / 10%);
                 border-right: 1px solid var(--color-border-sidebar);
                 height: 100%;
