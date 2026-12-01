@@ -526,6 +526,31 @@
             margin-right: 0;
         }
     }
+
+    /* Every row sits in a card, and the filter fields sit on the
+       canvas above them, lined up with the cards' left edges. The
+       invite row belongs to no section, so it is a card of its own,
+       one gutter below the last section. */
+    #right-sidebar #userlist-header {
+        padding-left: 0;
+    }
+
+    #right-sidebar .invite-user-shortcut {
+        margin-top: 0;
+
+        &,
+        &:hover {
+            border-radius: 12px;
+            background-color: var(--color-background-sidebar-card);
+        }
+
+        &:hover {
+            background-image: linear-gradient(
+                var(--color-background-hover-narrow-filter),
+                var(--color-background-hover-narrow-filter)
+            );
+        }
+    }
 }
 
 /* Every header and row shares one icon column, one name column and
