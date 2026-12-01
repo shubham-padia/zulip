@@ -95,6 +95,17 @@
     #searchbox .typeahead-menu .simplebar-content > li > a {
         padding-block: 0.4375em; /* 7px at 16px/1em */
         border-radius: 8px;
+
+        /* Operators are round pills, like the pills in the search
+           field, with no box behind them on the highlighted row. */
+        .pill-container {
+            background-color: transparent;
+        }
+
+        .pill {
+            padding-inline: 0.25em; /* 4px at 16px/1em */
+            border-radius: 999px;
+        }
     }
 }
 
