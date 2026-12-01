@@ -2837,17 +2837,18 @@ label.preferences-radio-choice-label {
     }
 
     /* Secondary actions ("Change your password", "Manage your API
-       key", ...): a borderless quiet fill that darkens on hover. */
+       key", ...): a white surface with a hairline border, tinted
+       with the left sidebar's row hover colour on hover. */
     .action-button-subtle-neutral {
-        box-shadow: none;
         color: var(--color-text-default);
-        background-color: var(--color-background-settings-button-neutral);
+        background-color: var(--color-background-settings-button-outline);
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-outline);
 
         &:hover,
         &:focus-visible {
-            background-color: var(
-                --color-background-settings-button-neutral-hover
-            );
+            background-color: var(--color-background-navigation-item-hover);
+            box-shadow: inset 0 0 0 1px
+                var(--color-border-settings-button-outline-hover);
         }
 
         &:active {
@@ -3417,11 +3418,9 @@ label.preferences-radio-choice-label {
 #groups_overlay .right,
 :where(
         body:has(
-            :is(
-                #settings_overlay_container,
-                #subscription_overlay,
-                #groups_overlay
-            ).show
+            #settings_overlay_container.show,
+            #subscription_overlay.show,
+            #groups_overlay.show
         )
     )
     .micromodal {
@@ -3586,11 +3585,9 @@ label.preferences-radio-choice-label {
     #groups_overlay .right,
     :where(
             body:has(
-                :is(
-                    #settings_overlay_container,
-                    #subscription_overlay,
-                    #groups_overlay
-                ).show
+                #settings_overlay_container.show,
+                #subscription_overlay.show,
+                #groups_overlay.show
             )
         )
         .micromodal {
@@ -3611,11 +3608,9 @@ label.preferences-radio-choice-label {
    are rounded, hover like left sidebar rows, and the current value
    is a brand tint with a brand check mark. */
 body:has(
-        :is(
-            #settings_overlay_container,
-            #subscription_overlay,
-            #groups_overlay
-        ).show
+        #settings_overlay_container.show,
+        #subscription_overlay.show,
+        #groups_overlay.show
     )
     .tippy-box[data-theme="dropdown-widget"] {
     background-color: var(--color-background-settings-dropdown-popover);
@@ -3789,11 +3784,9 @@ body:has(
 #groups_overlay .right,
 :where(
         body:has(
-            :is(
-                #settings_overlay_container,
-                #subscription_overlay,
-                #groups_overlay
-            ).show
+            #settings_overlay_container.show,
+            #subscription_overlay.show,
+            #groups_overlay.show
         )
     )
     .micromodal {
@@ -3863,11 +3856,9 @@ body:has(
     #groups_overlay .right,
     :where(
             body:has(
-                :is(
-                    #settings_overlay_container,
-                    #subscription_overlay,
-                    #groups_overlay
-                ).show
+                #settings_overlay_container.show,
+                #subscription_overlay.show,
+                #groups_overlay.show
             )
         )
         .micromodal {
@@ -4537,11 +4528,9 @@ body:has(
    generic rules here. */
 :where(
         body:has(
-            :is(
-                #settings_overlay_container,
-                #subscription_overlay,
-                #groups_overlay
-            ).show
+            #settings_overlay_container.show,
+            #subscription_overlay.show,
+            #groups_overlay.show
         )
     )
     .micromodal {
@@ -4689,20 +4678,144 @@ body:has(
         }
     }
 
-    .dialog_exit_button {
+    /* Cancel, and the other neutral secondary buttons in these
+       dialogs (Upload avatar, Change avatar, Alphabetize choices):
+       a white surface with a hairline border, tinted with the left
+       sidebar's row hover colour on hover, like the neutral buttons
+       in the settings content. */
+    .dialog_exit_button,
+    .modal__content .action-button-subtle-neutral {
         color: var(--color-text-default);
-        background-color: var(--color-background-settings-button-neutral);
+        background-color: var(--color-background-settings-button-outline);
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-outline);
 
-        &:hover {
-            background-color: var(
-                --color-background-settings-button-neutral-hover
-            );
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-background-navigation-item-hover);
+            box-shadow: inset 0 0 0 1px
+                var(--color-border-settings-button-outline-hover);
         }
 
         &:active {
             background-color: var(
                 --color-background-settings-button-neutral-active
             );
+        }
+    }
+
+    /* Action buttons in the dialog body (upload, clear, alphabetize,
+       add) at the control height with 6px corners; quiet brand and
+       danger buttons get a hairline ring in their colour. */
+    .modal__content .action-button {
+        box-sizing: border-box;
+        min-height: var(--settings-control-height);
+        /* 0 12px at 16px/1em */
+        padding: 0 0.75em;
+        border-radius: var(--settings-control-radius);
+        font-weight: 500;
+
+        &:active {
+            clip-path: inset(1px round 6px);
+        }
+    }
+
+    .modal__content .action-button-subtle-brand {
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-brand);
+    }
+
+    .modal__content .action-button-subtle-danger {
+        background-color: transparent;
+        box-shadow: inset 0 0 0 1px var(--color-border-danger-banner);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-background-danger-banner);
+        }
+    }
+
+    /* File-input triggers (Upload avatar, Change avatar, Upload image
+       or GIF) show an upload icon before their label. The file inputs
+       themselves stay hidden; these buttons open them. */
+    :is(
+        #bot_avatar_upload_button,
+        .edit_bot_avatar_upload_button,
+        #emoji_upload_button
+    ) {
+        display: inline-flex;
+        vertical-align: middle;
+        /* 6px at 16px/1em */
+        gap: 0.375em;
+
+        &::before {
+            content: "\f093"; /* fa-upload */
+            font-family: FontAwesome;
+            font-weight: 400;
+            /* 14px at 16px/1em */
+            font-size: 0.875em;
+            opacity: 0.8;
+        }
+    }
+
+    /* The bot email field and its "-bot@domain" suffix read as one
+       rounded input group: the input fills the group, and the suffix
+       is a muted addon behind a hairline, so the whole group shares
+       one border, focus ring and 6px corners. */
+    .modal__content .settings-input-with-suffix {
+        display: flex;
+        align-items: stretch;
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow: hidden;
+        background-color: var(--color-background-input);
+        border: var(--input-border-width) solid var(--color-outline-input);
+        border-radius: var(--settings-control-radius);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:focus-within) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-within {
+            border-color: var(--color-outline-settings-input-focus);
+            box-shadow: 0 0 0 3px var(--color-focus-ring-settings-input);
+        }
+
+        &:has(.invalid) {
+            border-color: var(--color-outline-settings-input-error);
+        }
+
+        .modal_text_input {
+            /* A zero flex basis, so the group sets the width rather
+               than the input's own fixed width in modal.css. */
+            flex: 1 1 0;
+            min-width: 5em;
+            max-width: none;
+            /* The group draws the border. */
+            border: 0;
+            border-radius: 0;
+
+            &:is(:focus, .invalid) {
+                border: 0;
+                box-shadow: none;
+            }
+        }
+
+        .settings-input-suffix {
+            flex: 0 1 auto;
+            min-width: 0;
+            /* The group's inner height, so the text sits centred. */
+            line-height: calc(
+                var(--settings-control-height) - 2 * var(--input-border-width)
+            );
+            /* 0 10px at 16px/1em */
+            padding: 0 0.625em;
+            overflow: hidden;
+            color: var(--color-text-settings-secondary);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background-color: var(--color-background-settings-modal-footer);
+            border-left: 1px solid var(--color-border-settings-table);
         }
     }
 
@@ -4968,11 +5081,9 @@ body:has(
    more specific selector, so these rules use the full scope. Hidden
    alerts stay hidden; see `.alert` in app_components.css. */
 body:has(
-        :is(
-            #settings_overlay_container,
-            #subscription_overlay,
-            #groups_overlay
-        ).show
+        #settings_overlay_container.show,
+        #subscription_overlay.show,
+        #groups_overlay.show
     )
     .micromodal {
     .modal__container .alert {
@@ -5030,11 +5141,9 @@ body:has(
 @media (width < $ml_min) {
     :where(
             body:has(
-                :is(
-                    #settings_overlay_container,
-                    #subscription_overlay,
-                    #groups_overlay
-                ).show
+                #settings_overlay_container.show,
+                #subscription_overlay.show,
+                #groups_overlay.show
             )
         )
         .micromodal {
@@ -5058,11 +5167,9 @@ body:has(
 @media (prefers-reduced-motion: reduce) {
     :where(
             body:has(
-                :is(
-                    #settings_overlay_container,
-                    #subscription_overlay,
-                    #groups_overlay
-                ).show
+                #settings_overlay_container.show,
+                #subscription_overlay.show,
+                #groups_overlay.show
             )
         )
         .micromodal {
@@ -5075,7 +5182,8 @@ body:has(
                 .modal-textarea,
                 .custom-time-input-value
             ),
-        .modal__content .pill-container {
+        .modal__content .pill-container,
+        .modal__content .settings-input-with-suffix {
             transition: none;
         }
     }

@@ -11,10 +11,12 @@
                 {{t "Bot email (a-z, 0-9, and dashes only)" }}
                 {{> ../help_link_widget link="/help/bots-overview" }}
             </label>
-            <input type="text" autocomplete="off" name="bot_short_name" id="edit_bot_short_name"
-              class="modal_text_input"
-              value="{{ short_name }}" placeholder="{{t 'cookie' }}" maxlength="100" />
-            -bot@{{ realm_bot_domain }}
+            <div class="settings-input-with-suffix">
+                <input type="text" autocomplete="off" name="bot_short_name" id="edit_bot_short_name"
+                  class="modal_text_input"
+                  value="{{ short_name }}" placeholder="{{t 'cookie' }}" maxlength="100" />
+                <span class="settings-input-suffix">-bot@{{ realm_bot_domain }}</span>
+            </div>
             <div class="settings-field-hint">
                 {{t "Integrations will need to be updated to use the new email address." }}
             </div>
