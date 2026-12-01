@@ -2543,10 +2543,15 @@ body:not(.spectator-view) {
             }
         }
 
+        /* An opaque, raised surface, so that the button reads as
+           floating over the feed rather than as a faint ring over
+           whatever time or text scrolls under it. */
         #scroll-to-bottom-button-underlay {
             position: absolute;
-            background-color: var(--color-background-stream-message-content);
-            opacity: 0.7;
+            box-sizing: border-box;
+            background-color: var(--color-background-feed-pill);
+            border: 1px solid var(--color-border-message-actions-pill);
+            box-shadow: 0 2px 10px var(--color-shadow-message-actions-pill);
             z-index: -1;
         }
 
