@@ -247,10 +247,6 @@ a.help_link_widget {
     }
 }
 
-#playground-settings .new-playground-form input {
-    width: calc(100% - 10em - 6em);
-}
-
 #language_selection_modal {
     & table {
         width: 90%;
@@ -1143,22 +1139,8 @@ input[type="checkbox"] {
 }
 
 #add-custom-emoji-modal {
-    & input[type="text"] {
-        padding: 6px;
-    }
-
-    .emoji_name_input {
-        margin-top: 10px;
-    }
-
     #emoji-file-name {
         white-space: nowrap;
-        font-style: italic;
-        color: hsl(0deg 0% 67%);
-    }
-
-    #emoji_preview_text {
-        margin-top: 6px;
     }
 }
 
@@ -1174,21 +1156,6 @@ input[type="checkbox"] {
     &:hover {
         opacity: 1;
     }
-}
-
-.add-new-playground-box {
-    & button {
-        margin-left: calc(10em + 20px);
-    }
-    margin-bottom: 15px;
-
-    .checkbox {
-        margin-top: 5px;
-    }
-}
-
-.settings-highlight-box .wrapper {
-    margin: 10px 0;
 }
 
 .admin_profile_fields_table,
@@ -1231,11 +1198,14 @@ input[type="checkbox"] {
 .alternative-url-template-row {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 4px;
+    /* 6px at 16px/1em */
+    gap: 0.375em;
+    margin-bottom: 0.375em;
 
     & input {
         flex: 1;
+        min-width: 0;
+        margin-bottom: 0;
     }
 
     &:last-child .delete-alternative-url-template {
@@ -1587,109 +1557,358 @@ input[type="checkbox"] {
     }
 }
 
-/* Row actions are ghost icon buttons: 28px square with a 6px radius, a
-   muted icon, and the left sidebar's hover colour behind the icon on
-   hover. Danger, success and brand actions only take their colour on
-   hover, so a list of rows does not read as a column of red icons. */
+/* Row actions are ghost icon buttons in the colour of what they do,
+   so a row's actions read at a glance: manage and edit in the brand
+   colour, downloads in the info blue, reactivate and confirm in the
+   success green, and deactivate, delete, revoke and remove in the
+   danger red. On hover and focus a soft tint of the same hue sits
+   behind the 28px square, a little stronger while pressed; the tint
+   is mixed from the icon colour, so it matches in both themes. */
 :is(#settings_page, #subscription_overlay, #groups_overlay) td .icon-button {
+    --settings-row-action-color: var(--color-text-brand-icon-button-hover);
+
     /* 28px at 16px/1em; the icon button's font size is the base px. */
     width: 1.75em;
     height: 1.75em;
     min-height: 0;
     padding: 0;
     border-radius: 6px;
-    color: var(--color-text-neutral-icon-button);
+    color: var(--settings-row-action-color);
     vertical-align: middle;
 
-    &:hover,
-    &:focus-visible {
-        color: var(--color-text-neutral-icon-button-hover);
-        background-color: var(--color-background-navigation-item-hover);
-    }
-
-    &:active {
-        color: var(--color-text-neutral-icon-button-square-active);
-        background-color: var(
-            --color-background-neutral-icon-button-square-active
-        );
-    }
-
-    &.icon-button-brand {
-        &:hover,
-        &:focus-visible {
-            color: var(--color-text-brand-icon-button-hover);
-            background-color: var(
-                --color-background-brand-icon-button-square-hover
-            );
-        }
-
-        &:active {
-            color: var(--color-text-brand-icon-button-square-active);
-            background-color: var(
-                --color-background-brand-icon-button-square-active
-            );
-        }
+    /* Neutral actions (manage, edit, resend, download zuliprc,
+       integration URL) use the brand colour, like a link. */
+    &.icon-button-brand,
+    &.icon-button-neutral {
+        --settings-row-action-color: var(--color-text-brand-icon-button-hover);
     }
 
     &.icon-button-info {
-        &:hover,
-        &:focus-visible {
-            color: var(--color-text-info-icon-button-hover);
-            background-color: var(
-                --color-background-info-icon-button-square-hover
-            );
-        }
-
-        &:active {
-            color: var(--color-text-info-icon-button-square-active);
-            background-color: var(
-                --color-background-info-icon-button-square-active
-            );
-        }
+        --settings-row-action-color: var(--color-text-info-icon-button-hover);
     }
 
     &.icon-button-success {
-        &:hover,
-        &:focus-visible {
-            color: var(--color-text-success-icon-button-hover);
-            background-color: var(
-                --color-background-success-icon-button-square-hover
-            );
-        }
+        --settings-row-action-color: var(
+            --color-text-success-icon-button-hover
+        );
+    }
 
-        &:active {
-            color: var(--color-text-success-icon-button-square-active);
-            background-color: var(
-                --color-background-success-icon-button-square-active
-            );
-        }
+    &.icon-button-warning {
+        --settings-row-action-color: var(
+            --color-text-warning-icon-button-hover
+        );
     }
 
     &.icon-button-danger {
-        &:hover,
-        &:focus-visible {
-            color: var(--color-text-danger-icon-button-hover);
-            background-color: var(
-                --color-background-danger-icon-button-square-hover
-            );
-        }
-
-        &:active {
-            color: var(--color-text-danger-icon-button-square-active);
-            background-color: var(
-                --color-background-danger-icon-button-square-active
-            );
-        }
+        --settings-row-action-color: var(--color-text-danger-icon-button-hover);
     }
 
-    /* Disabled actions fade well back and get no hover, so they
-       clearly read as unavailable next to the enabled ones. */
+    &:hover,
+    &:focus-visible {
+        color: var(--settings-row-action-color);
+        background-color: color-mix(
+            in oklch,
+            var(--settings-row-action-color) 12%,
+            transparent
+        );
+    }
+
+    &:active {
+        color: var(--settings-row-action-color);
+        background-color: color-mix(
+            in oklch,
+            var(--settings-row-action-color) 20%,
+            transparent
+        );
+    }
+
+    &:focus-visible {
+        outline: 2px solid
+            color-mix(
+                in oklch,
+                var(--settings-row-action-color) 55%,
+                transparent
+            );
+        outline-offset: 1px;
+    }
+
+    /* Disabled actions keep their shape but lose their colour and
+       hover, so they clearly read as unavailable next to the enabled
+       ones. */
     &:disabled {
-        opacity: 0.3;
+        opacity: 0.35;
         color: var(--color-text-neutral-icon-button);
         background-color: transparent;
+        cursor: not-allowed;
     }
 }
+
+/* Settings restyle: section content.
+
+   Every table's action column takes only the width its buttons need,
+   keeps them on one line at the right edge, and sits under a
+   right-aligned "Actions" header. The emoji and alert word rows have
+   no `.actions` class on that cell, so we also match a last cell that
+   holds an icon button. */
+#settings_page .progressive-table-wrapper .table-striped {
+    th.actions,
+    td.actions,
+    td:last-child:has(> .icon-button) {
+        width: 1%;
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    td:last-child:has(> .icon-button) .icon-button + .icon-button,
+    td.actions .icon-button + .icon-button {
+        margin-left: 2px;
+    }
+}
+
+/* "Add a new code playground": a card form instead of the legacy box
+   with right-aligned labels floated beside the inputs. The card has a
+   hairline border and an 8px radius, its title on a quiet header strip,
+   and the fields in a grid: Language and Name side by side, and the
+   URL template on its own full-width row, with labels above their
+   inputs. The grid drops to one column when the card is too narrow
+   for two fields side by side. */
+#settings_page .admin-playground-form {
+    max-width: 47.5em; /* 760px at 16px/1em */
+    margin: 0 0 2em;
+
+    .add-new-playground-box {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: var(--color-background-settings-overlay);
+        border: 1px solid var(--color-border-settings-table);
+        border-radius: 8px;
+        container: settings-playground-form / inline-size;
+    }
+
+    .new-playground-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1em 1.25em;
+        margin: 0;
+        /* 0 20px 20px at 16px/1em; the title strip below takes the
+           full width with negative side margins. */
+        padding: 0 1.25em 1.25em;
+
+        > .settings-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.25em;
+            grid-column: 1 / -1;
+            /* 10px 20px at 17px/1em */
+            margin: 0 -1.1765em;
+            padding: 0.5882em 1.1765em;
+            font-size: 1.0625em; /* 17px at 16px/1em */
+            line-height: 1.4;
+            background-color: var(--color-background-settings-table-header);
+            border-bottom: 1px solid var(--color-border-settings-table);
+        }
+
+        > .alert {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        > .input-group {
+            min-width: 0;
+            margin: 0;
+
+            &:has(#playground_url_template) {
+                grid-column: 1 / -1;
+            }
+
+            & label {
+                display: block;
+                float: none;
+                width: auto;
+                /* 6px at 15px/1em */
+                margin: 0 0 0.4em;
+                padding: 0;
+                font-size: 0.9375em; /* 15px at 16px/1em */
+                font-weight: 500;
+                line-height: 1.35;
+                text-align: left;
+                color: var(--color-text-default);
+            }
+
+            & input {
+                /* Fill the grid cell; the input is content-box sized. */
+                width: calc(
+                    100% - 2 * var(--input-horizontal-padding) - 2 *
+                        var(--input-border-width)
+                );
+                max-width: none;
+                margin: 0;
+            }
+        }
+
+        /* The URL template is code, so it is easier to read and check
+           in the monospace face used for it in the table. */
+        #playground_url_template {
+            font-family: "Source Code Pro", monospace;
+            font-size: 0.9333em; /* 14px at 15px/1em */
+        }
+
+        > .action-button {
+            grid-column: 1 / -1;
+            justify-self: start;
+            margin: 0.25em 0 0;
+        }
+    }
+}
+
+/* The add and edit linkifier dialogs: the "For instance ..." example
+   reads as one example card with a quiet tint, the sentence as its
+   heading in the default text colour and the example values as a
+   list of label and code pairs, instead of loose paragraphs and
+   bullets above the form. Long patterns and URLs wrap anywhere. */
+#add-linkifier-form {
+    > p,
+    > ul {
+        box-sizing: border-box;
+        background-color: var(--color-background-settings-table-header);
+        border: 1px solid var(--color-border-settings-table);
+        color: var(--color-text-default);
+    }
+
+    > p {
+        margin: 0;
+        /* 10px 14px 4px at 16px/1em */
+        padding: 0.625em 0.875em 0.25em;
+        font-weight: 500;
+        line-height: 1.45;
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+    }
+
+    > ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375em;
+        /* 20px before the form at 16px/1em */
+        margin: 0 0 1.25em;
+        /* 4px 14px 12px at 16px/1em */
+        padding: 0.25em 0.875em 0.75em;
+        list-style: none;
+        border-top: 0;
+        border-radius: 0 0 8px 8px;
+
+        > li {
+            /* 14px at 16px/1em */
+            font-size: 0.875em;
+            line-height: 1.5;
+            color: var(--color-text-settings-secondary);
+        }
+
+        .rendered_markdown code {
+            color: var(--color-text-default);
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+    }
+}
+
+/* The add custom emoji dialog: the upload buttons and the preview
+   sit on one row, and the file name reads as quiet secondary text
+   instead of a light grey italic. */
+#add-custom-emoji-modal {
+    #add-custom-emoji-form > div:first-child {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 0.75em;
+    }
+
+    #emoji_preview_text {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0;
+        /* 4px 10px at 16px/1em */
+        padding: 0.25em 0.625em;
+        border: 1px solid var(--color-border-settings-table);
+        border-radius: 6px;
+        background-color: var(--color-background-settings-table-header);
+        color: var(--color-text-settings-secondary);
+
+        #emoji_preview_image {
+            /* 24px at 16px/1em */
+            width: 1.5em;
+            height: 1.5em;
+            object-fit: contain;
+        }
+    }
+
+    #emoji-file-name {
+        flex-basis: 100%;
+        overflow: hidden;
+        font-style: normal;
+        text-overflow: ellipsis;
+        color: var(--color-text-settings-secondary);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .emoji_name_input {
+        margin-top: 1em;
+    }
+}
+
+/* Tables on smaller screens. When the settings overlay is too narrow
+   for the navigation column, the content fills it: table cells use
+   8px side padding so more of each column fits, and toolbars stack
+   their title above a full-width filter row. Wide tables still scroll
+   sideways inside their card rather than overflowing the page. */
+@container settings-overlay (width < $settings_overlay_sidebar_collapse_breakpoint) {
+    #settings_page {
+        .progressive-table-wrapper .table-striped {
+            & thead th {
+                /* 4px 8px at 13px/1em */
+                padding: 0.3077em 0.6154em;
+            }
+
+            & td {
+                /* 8px at 15px/1em */
+                padding: 0.5333em;
+            }
+        }
+
+        /* Filter inputs grow to fill their toolbar row; when the
+           title leaves too little room, they wrap below it. */
+        .settings-section .settings_panel_list_header .search-container {
+            flex: 1 1 12.5em;
+            max-width: none;
+        }
+
+        .admin_linkifiers_table td:first-child {
+            width: 20%;
+        }
+    }
+}
+
+/* In a narrow card (about phone width), the playground form's fields
+   stack in one column with 16px inner padding. 480px at 16px/1em. */
+@container settings-playground-form (width < 30em) {
+    #settings_page .admin-playground-form .new-playground-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 1em 1em;
+
+        > .settings-section-title {
+            /* 10px 16px at 17px/1em */
+            margin: 0 -0.9412em;
+            padding: 0.5882em 0.9412em;
+        }
+    }
+}
+
+/* End of settings restyle: section content. */
 
 /* Table toolbars: the table title on the left and the filter input,
    dropdowns and "add" buttons on the right, centred on one row with
@@ -1816,17 +2035,6 @@ input[type="checkbox"] {
 
     & input {
         margin-bottom: 0;
-    }
-}
-
-.admin-linkifier-form,
-.admin-playground-form {
-    & label {
-        float: left;
-        padding-top: 5px;
-        width: 10em;
-        text-align: right;
-        margin-right: 20px;
     }
 }
 
@@ -3837,22 +4045,6 @@ label.preferences-radio-choice-label {
         margin: auto;
     }
 
-    #playground-settings .new-playground-form input {
-        width: calc(
-            100% - 2 * var(--input-horizontal-padding) - 2 *
-                var(--input-border-width)
-        );
-    }
-
-    #playground-settings .new-playground-form label {
-        display: block;
-        width: 120px;
-        padding: 0;
-        text-align: center;
-        margin: auto;
-        float: none;
-    }
-
     #change_password_modal,
     #change_email_modal {
         width: 400px;
@@ -3876,14 +4068,6 @@ label.preferences-radio-choice-label {
         .profile_field_name,
         .profile_field_hint {
             min-width: 8em;
-        }
-    }
-
-    .add-new-playground-box {
-        .action-button {
-            margin-left: 0;
-            width: 100%;
-            box-sizing: border-box;
         }
     }
 
