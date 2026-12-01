@@ -1976,6 +1976,27 @@ div.topic_edit_spinner .loading_indicator_spinner {
     }
 }
 
+/* When a sidebar is shown or hidden, the middle column takes its new
+   width at once, so its content fades in a little to soften the
+   jump. Each combination of hidden sidebars names its own copy of
+   the animation: changing the name on a toggle restarts it. These
+   classes only change at widths where the sidebars are columns. */
+.app-main .column-middle-inner {
+    animation: middle-column-settle-both-shown 150ms ease-out;
+}
+
+.hide-left-sidebar .app-main .column-middle-inner {
+    animation-name: middle-column-settle-left-hidden;
+}
+
+.hide-right-sidebar .app-main .column-middle-inner {
+    animation-name: middle-column-settle-right-hidden;
+}
+
+.hide-left-sidebar.hide-right-sidebar .app-main .column-middle-inner {
+    animation-name: middle-column-settle-both-hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .app-main .column-left,
     .app-main .column-right {
@@ -1985,6 +2006,34 @@ div.topic_edit_spinner .loading_indicator_spinner {
         .right-sidebar {
             animation: none !important;
         }
+    }
+
+    .app-main .column-middle-inner {
+        animation: none !important;
+    }
+}
+
+@keyframes middle-column-settle-both-shown {
+    from {
+        opacity: 0.6;
+    }
+}
+
+@keyframes middle-column-settle-left-hidden {
+    from {
+        opacity: 0.6;
+    }
+}
+
+@keyframes middle-column-settle-right-hidden {
+    from {
+        opacity: 0.6;
+    }
+}
+
+@keyframes middle-column-settle-both-hidden {
+    from {
+        opacity: 0.6;
     }
 }
 
