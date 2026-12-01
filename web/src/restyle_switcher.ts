@@ -63,8 +63,8 @@ const SWITCHES: Switch[] = [
         key: "sections",
         label: "Sidebar sections",
         options: [
-            ["title", "Title"],
             ["card", "Card"],
+            ["title", "Title"],
             ["divider", "Divider"],
             ["icon", "Icon"],
         ],
