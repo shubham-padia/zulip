@@ -598,38 +598,6 @@
         .recent_topic_name {
             position: relative;
         }
-
-        /* The unread marker follows the feed's unread marker option:
-           a dot or a bar left of the topic name, or a row tint. */
-        :root.rs-unread-dot & .recent_topic_name::before {
-            content: "";
-            position: absolute;
-            top: calc(50% - 3.5px);
-            left: 4px;
-            width: 7px;
-            height: 7px;
-            background-color: var(--color-unread-dot);
-            border-radius: 50%;
-        }
-
-        :root.rs-unread-bar & .recent_topic_name::before {
-            content: "";
-            position: absolute;
-            top: 0.5em; /* 8px at 16px/1em */
-            bottom: 0.5em;
-            left: 3px;
-            width: 2px;
-            background-color: var(--color-recent-view-unread-bar);
-            border-radius: 99px;
-        }
-    }
-
-    &:not(.recent-view-filtered-by-unread) .unread_topic {
-        :root.rs-unread-tint & {
-            --color-background-recent-view-row: var(
-                --color-background-recent-view-row-unread
-            );
-        }
     }
 
     /* Hide the unread marker when the "Unread" filter is active,
@@ -1168,4 +1136,43 @@
         border-radius: var(--unread-count-focus-outline-radius-in-views);
         pointer-events: none;
     }
+}
+
+/* The unread marker follows the feed's unread marker option: a dot
+   or a bar left of the topic name, or a row tint. None shows while
+   the "Unread" filter is active, since every row is unread then. */
+:root.rs-unread-dot
+    #recent_view:not(.recent-view-filtered-by-unread)
+    .unread_topic
+    .recent_topic_name::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 3.5px);
+    left: 4px;
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-unread-dot);
+    border-radius: 50%;
+}
+
+:root.rs-unread-bar
+    #recent_view:not(.recent-view-filtered-by-unread)
+    .unread_topic
+    .recent_topic_name::before {
+    content: "";
+    position: absolute;
+    top: 0.5em; /* 8px at 16px/1em */
+    bottom: 0.5em;
+    left: 3px;
+    width: 2px;
+    background-color: var(--color-recent-view-unread-bar);
+    border-radius: 99px;
+}
+
+:root.rs-unread-tint
+    #recent_view:not(.recent-view-filtered-by-unread)
+    .unread_topic {
+    --color-background-recent-view-row: var(
+        --color-background-recent-view-row-unread
+    );
 }
