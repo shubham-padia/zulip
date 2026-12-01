@@ -294,6 +294,12 @@
         color: var(--color-icon-sidebar-selected);
     }
 
+    /* Like the other action rows without an icon, such as the topic
+       list's show all topics row, this one starts in the name column. */
+    #show-more-direct-messages .dm-name {
+        grid-area: row-content;
+    }
+
     /* Group conversation icons match the channel icons. */
     .dm-box .conversation-partners-icon:not(.user-circle) {
         font-size: 1.0714em; /* 15px at 14px/1em */
