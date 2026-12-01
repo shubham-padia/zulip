@@ -1478,10 +1478,17 @@ input[type="checkbox"] {
         overflow-wrap: anywhere;
     }
 
+    /* The convert checkbox and the row actions take only their
+       natural width, leaving the room to the pattern and template. */
+    .admin_linkifiers_table :is(td.convert-cell, td:last-child) {
+        width: 1%;
+        white-space: nowrap;
+    }
+
     .admin_linkifiers_table td:first-child {
         /* A fixed share of the width; see the user and bot tables
            above for how `max-width: 0` makes the cell truncate. */
-        width: 18%;
+        width: 14%;
         max-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
