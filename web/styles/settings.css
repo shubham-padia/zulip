@@ -284,15 +284,38 @@ a.help_link_widget {
         padding: 0;
     }
 
+    /* Section, subsection and table titles share one heading
+       style in the settings overlay. */
+    .settings-section-title,
+    .settings-subsection-title,
+    .settings-table-title {
+        font-size: 1.25em;
+        font-weight: 500;
+        line-height: 1.25;
+    }
+
     .settings-section-title {
-        font-size: 1.4em;
-        font-weight: 400;
         margin: 10px 0;
 
         &.transparent {
             background-color: transparent;
             color: inherit;
         }
+    }
+
+    /* A subsection header holds the title, its help icon, and the
+       save/discard buttons and status, all vertically centred. The
+       minimum height fits the action buttons, so the content below
+       does not shift when they appear. */
+    .subsection-header {
+        /* 30px at 15px/1em */
+        min-height: 2em;
+        margin: 0 0 0.5em;
+        gap: 0.25em 0.625em;
+    }
+
+    .settings-subsection-title {
+        margin: 0;
     }
 
     .table-sticky-headers {
