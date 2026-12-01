@@ -368,6 +368,23 @@
         color: var(--color-text-sidebar-row);
     }
 
+    /* Unread counts are quiet numbers, so a topic's name carries
+       its unread state too: topics with unread messages keep the
+       row ink at a slightly heavier weight, and read topics step
+       back to the secondary ink. The current topic keeps its own
+       selected ink and weight. */
+    :is(#stream_filters, #more-topics-modal)
+        li.topic-list-item:not(.active-sub-filter) {
+        &.zero-topic-unreads:not(.show-more-topics) {
+            --color-text-sidebar-row: var(--color-text-sidebar-secondary);
+            color: var(--color-text-sidebar-row);
+        }
+
+        &:not(.zero-topic-unreads, .muted_topic) .sidebar-topic-name {
+            font-weight: calc(var(--font-weight-sidebar-name, 400) + 50);
+        }
+    }
+
     /* Like the other action rows without an icon, such as the topic
        list's show all topics row, this one starts in the name column. */
     #show-more-direct-messages .dm-name {
