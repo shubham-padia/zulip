@@ -1,7 +1,7 @@
 /* common CSS for all image upload widget's */
 .image_upload_widget {
     position: relative;
-    border-radius: 6px;
+    border-radius: 8px;
     /* A hairline ring, rather than a soft drop shadow, matches the
        flat surfaces of the restyled settings overlay. */
     box-shadow: 0 0 0 1px var(--color-border-settings-image-upload);
@@ -16,7 +16,7 @@
 
     .image-hover-background {
         content: "";
-        background-color: hsl(0deg 0% 0% / 60%);
+        background-color: var(--color-background-settings-image-upload-hover);
         height: 100%;
         width: 100%;
         z-index: 99;
@@ -37,19 +37,27 @@
         z-index: 99;
     }
 
+    /* A small round chip, rather than a bare oversized ×, so the
+       delete control reads as a button over any image. */
     .image-delete-button {
-        background: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background-color: var(--color-background-settings-image-upload-chip);
         border: none;
+        border-radius: 50%;
         cursor: pointer;
-        color: hsl(0deg 0% 75%);
+        color: hsl(0deg 0% 100% / 85%);
         opacity: 0;
         padding: 0;
         position: absolute;
-        font-size: 2rem;
-        top: 10px;
-        right: 10px;
+        font-size: 1.25rem;
+        top: 8px;
+        right: 8px;
         z-index: 99;
-        line-height: 20px;
+        line-height: 1;
         font-family: inherit;
 
         &:focus:not(:focus-visible) {
@@ -78,6 +86,9 @@
     .image-delete-button:focus,
     .image-delete-button:hover {
         color: hsl(0deg 0% 100%);
+        background-color: var(
+            --color-background-settings-image-upload-chip-hover
+        );
     }
 
     .image-delete-button:hover ~ .image-upload-text {
@@ -91,6 +102,7 @@
     .image-delete-text {
         color: hsl(0deg 0% 100%);
         font-size: 0.85rem;
+        font-weight: 500;
         position: absolute;
         visibility: hidden;
         z-index: 99;
@@ -100,7 +112,7 @@
         cursor: pointer;
         font-size: 0.85rem;
         font-weight: 500;
-        color: hsl(0deg 0% 85%);
+        color: hsl(0deg 0% 100% / 90%);
         position: absolute;
         z-index: 99;
         visibility: hidden;
@@ -127,7 +139,7 @@
         visibility: hidden;
         z-index: 99;
         cursor: pointer;
-        border-radius: 6px;
+        border-radius: 8px;
     }
 
     .hide {
@@ -182,8 +194,8 @@
     height: 100px;
 
     .image-delete-button {
-        top: 5px;
-        right: 5px;
+        top: 4px;
+        right: 4px;
     }
 }
 
@@ -195,8 +207,8 @@
     text-align: center;
 
     .image-delete-button {
-        top: 5px;
-        right: 5px;
+        top: 4px;
+        right: 4px;
     }
 }
 

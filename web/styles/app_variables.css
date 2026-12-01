@@ -1805,6 +1805,11 @@
         hsl(254deg 99% 68% / 6%),
         hsl(246deg 96% 79% / 7%)
     );
+    /* Image upload widgets: these sit over a photo or logo, so they
+       are the same dark scrim in both themes. */
+    --color-background-settings-image-upload-hover: hsl(0deg 0% 0% / 45%);
+    --color-background-settings-image-upload-chip: hsl(0deg 0% 0% / 50%);
+    --color-background-settings-image-upload-chip-hover: hsl(0deg 0% 0% / 70%);
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
