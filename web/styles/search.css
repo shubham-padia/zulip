@@ -221,6 +221,22 @@
             min-width: unset;
         }
 
+        /* When the suggestions overflow, the list fades out at the
+           bottom, rather than cutting a row in half, to show that it
+           scrolls. Room at the end of the list keeps the last
+           suggestion clear of the fade once scrolled to. */
+        .typeahead-menu.simplebar-scrollable-y {
+            mask-image: linear-gradient(
+                to bottom,
+                hsl(0deg 0% 0%) calc(100% - 1.5em),
+                transparent
+            );
+
+            .simplebar-content {
+                padding-bottom: 1.5em;
+            }
+        }
+
         .typeahead-menu .simplebar-content > li > a {
             max-width: none;
         }
