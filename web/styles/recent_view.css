@@ -46,6 +46,11 @@
 }
 
 #recent_view {
+    /* The filters are as tall as the sidebar filters and the Inbox
+       controls, 28px, and keep the 10px gap that sets those apart
+       from the title row and from the content below them. */
+    --recent-topics-filters-height: 1.75em; /* 28px at 16px/1em */
+    --recent-topics-filters-gap: 10px;
     --recent-view-header-channel-column-adjustment: calc(
         var(--recent-view-row-left-padding) +
             var(--recent-view-body-border-width) -
