@@ -1134,6 +1134,226 @@ input[type="checkbox"] {
     max-height: calc(95vh - 280px);
 }
 
+/* Tidy settings tables: a single hairline-bordered container with a lightly
+   tinted header row, hairline row dividers instead of stripes, and the
+   app's navigation hover colour on rows. */
+#settings_page .progressive-table-wrapper {
+    box-sizing: border-box;
+    margin-bottom: 1.25em;
+    border: 1px solid var(--color-border-settings-table);
+    border-radius: 6px;
+
+    .table-striped {
+        margin-bottom: 0;
+
+        & thead {
+            background-color: var(--color-background-settings-table-header);
+        }
+
+        & thead th {
+            /* Override the !important borders in app_components.css. */
+            border-top: 0 !important;
+            border-bottom: 1px solid var(--color-border-settings-table) !important;
+            padding: 0.4375em 0.75em;
+            font-weight: 600;
+            background-color: var(--color-background-settings-table-header);
+
+            &[data-sort]:hover {
+                background-color: var(
+                    --color-background-settings-table-header-sortable-hover
+                );
+            }
+        }
+
+        & td {
+            padding: 0.3125em 0.75em;
+            border-top: 1px solid var(--color-border-settings-table-row);
+            vertical-align: middle;
+        }
+
+        tbody > tr:nth-child(odd) td,
+        tbody > tr:nth-child(even) td {
+            background-color: transparent;
+        }
+
+        tbody > tr:hover > td:not(.empty-table-message) {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        th.actions {
+            padding-right: 0.75em;
+        }
+
+        /* A quiet, body-sized empty state instead of a large heading. */
+        td.empty-table-message {
+            padding: 2.5em 1em !important;
+            font-size: 1em;
+            color: var(--color-text-settings-table-empty);
+        }
+    }
+}
+
+/* The Users / Imported / Deactivated / Invitations, bot and export list
+   switchers inside settings sections use the look of Zulip's tab picker:
+   a tinted track with the selected tab raised on a white chip. */
+#settings_page .settings-section .tab-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap-tab-picker);
+    /* The top margin is left to the per-section rules, which space the
+       bot switcher away from the "Add a new bot" button above it. */
+    margin-right: 0;
+    margin-bottom: 0.5em;
+    margin-left: 0;
+    padding: 1px;
+    border-radius: 5px;
+    background-color: var(--color-background-tab-picker-container);
+
+    .ind-tab {
+        margin: 0;
+        padding: 3px 12px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background-color: transparent;
+        color: inherit;
+
+        &:not(.selected, .disabled):hover {
+            background-color: var(
+                --color-background-tab-picker-tab-option-hover
+            );
+        }
+
+        &:not(.selected, .disabled):active {
+            background-color: var(
+                --color-background-tab-picker-tab-option-active
+            );
+        }
+
+        &.selected {
+            border-color: var(--color-outline-tab-picker-tab-option);
+            background-color: var(--color-background-tab-picker-selected-tab);
+            color: inherit;
+        }
+
+        &.disabled {
+            border-color: transparent;
+            color: var(--color-text-tab-switcher-ind-tab-disabled);
+        }
+    }
+}
+
+/* Table toolbars: the title and the filters, dropdowns and "add" buttons
+   sit on one centred row with even gaps, and the row keeps a consistent
+   distance from the table below it, also when it wraps on narrow screens. */
+#settings_page .settings_panel_list_header {
+    column-gap: 0.75em;
+    margin-bottom: 0.625em;
+
+    .settings-table-title {
+        margin-bottom: 0;
+    }
+
+    .user_filters,
+    .bot-filters,
+    .add_default_streams_button_container {
+        align-items: center;
+        gap: 0.5em;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    #add-custom-profile-field-button,
+    .add-channel-folder-button,
+    & input.search {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .search-container input.search {
+        width: 12.5em;
+        max-width: 100%;
+    }
+}
+
+/* Row action icon buttons get the square hover treatment of Zulip's
+   squared icon buttons, so the hover target is visible in dense rows. */
+#settings_page .progressive-table-wrapper td .icon-button {
+    &.icon-button-neutral {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-neutral-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-neutral-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-brand {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-brand-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-brand-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-info {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-info-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-info-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-success {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-success-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-success-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-danger {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-danger-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-danger-icon-button-square-active
+            );
+        }
+    }
+}
+
 #admin-default-channels-list .pill {
     &:hover {
         background-color: var(--color-background-input-pill-hover);

@@ -1684,6 +1684,28 @@
         hsl(0deg 0% 0% / 8%),
         hsl(0deg 0% 100% / 7%)
     );
+    /* Settings restyle: tables */
+    --color-border-settings-table: light-dark(
+        hsl(0deg 0% 87%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    --color-border-settings-table-row: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    /* Opaque, because the sticky header row covers rows scrolling under it. */
+    --color-background-settings-table-header: light-dark(
+        hsl(0deg 0% 98%),
+        hsl(0deg 0% 12%)
+    );
+    --color-background-settings-table-header-sortable-hover: light-dark(
+        hsl(0deg 0% 95%),
+        hsl(0deg 0% 16%)
+    );
+    --color-text-settings-table-empty: light-dark(
+        hsl(0deg 0% 40%),
+        hsl(0deg 0% 64%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
