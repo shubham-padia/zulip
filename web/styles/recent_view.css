@@ -263,39 +263,11 @@
         background: var(--color-background);
     }
 
-    /* The filter chips stay on one row. When the column is too
-       narrow for them, the row scrolls sideways, without a visible
-       scrollbar, rather than wrap one chip onto a line of its own.
-       The row's end fades out, so a chip cut off there reads as
-       more to scroll to. */
+    /* The chips and the search box wrap as one row of items, so
+       that a chip that doesn't fit shares the next line with the
+       search box, instead of being hidden or left alone. */
     #recent_filters_group {
-        --recent-filters-fade: 1.5em;
-
-        display: flex;
-        flex-flow: row nowrap;
-        flex: 0 1 auto;
-        gap: var(--recent-topics-filters-gap);
-        min-width: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
-        /* Room inside the scrolling box for focus outlines, and an
-           empty strip at its end under the fade. The negative
-           margins cancel both, so the chips and the search box sit
-           where they would without them. When the chips overflow,
-           the box still ends at the row's end, so the fade lands on
-           the chip that is cut off. */
-        padding: 3px calc(3px + var(--recent-filters-fade)) 3px 3px;
-        margin: -3px calc(-3px - var(--recent-filters-fade)) -3px -3px;
-        max-width: calc(100% + 6px);
-        mask-image: linear-gradient(
-            to left,
-            transparent,
-            black var(--recent-filters-fade)
-        );
-
-        > * {
-            flex-shrink: 0;
-        }
+        display: contents;
     }
 
     #recent-view-search-wrapper {
