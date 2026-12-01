@@ -265,8 +265,12 @@ a.help_link_widget {
 
 .settings-section {
     display: none;
-    width: calc(100% - 40px);
-    margin: 20px;
+    box-sizing: border-box;
+    /* Keep settings at a readable line length. 760px at 15px/1em */
+    max-width: 50.6667em;
+    margin: 0;
+    /* 16px 26px 40px at 15px/1em */
+    padding: 1.0667em 1.7333em 2.6667em;
 
     &.show {
         display: block;
