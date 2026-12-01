@@ -71,7 +71,11 @@
                    `.inbox-row`'s outline-based focus doesn't reserve
                    space. Vertical padding omitted so the 30px icon
                    wrappers fit in the 30px row height. */
-                padding-inline: 0.125em; /* 2px at 16px/1em */
+                /* 3px and 2px at 16px/1em. The extra 1px on the
+                   left puts a channel header's icon tile 8px into
+                   the card, as in the message feed's recipient
+                   headers. */
+                padding-inline: 0.1875em 0.125em;
                 box-sizing: border-box;
                 justify-content: space-between;
             }
@@ -364,7 +368,10 @@
                 align-items: center;
                 justify-content: center;
                 border-radius: 3px;
-                padding: 0 5px;
+                /* The count ends 10px from the card's edge, as the
+                   date does in the message feed's recipient
+                   headers. */
+                padding: 0 7px 0 5px;
                 /* Stretch to the row to keep unread
                    count from affecting overall row
                    size as test scales up. */
