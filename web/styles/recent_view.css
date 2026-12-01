@@ -765,8 +765,10 @@
             }
         }
 
+        /* The label starts where the rows' channel icons and the
+           filters above start, whatever the rows' left padding. */
         .recent-view-channel-sort-header {
-            padding-left: 1em;
+            padding-left: var(--recent-view-header-channel-column-adjustment);
         }
 
         .recent-view-conversation-sort-header {
