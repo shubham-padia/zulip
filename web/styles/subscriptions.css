@@ -2233,3 +2233,60 @@
         box-shadow: inset 0 0 0 1px var(--color-border-two-pane-settings-swatch);
     }
 }
+
+:is(#subscription_overlay, #groups_overlay) .right {
+    /* Channel and group creation forms: content lined up with the
+       detail pane (18px side padding), and a sticky footer on the
+       same white surface with a hairline above it. */
+    #stream-creation,
+    #user-group-creation {
+        .stream-creation-body,
+        .user-group-creation-body {
+            /* 16px 18px 0 at 16px/1em */
+            padding: 1em 1.125em 0;
+        }
+
+        .settings-sticky-footer {
+            /* 8px 18px at 16px/1em */
+            padding: 0.5em 1.125em;
+            background-color: var(--color-background-two-pane-settings);
+            border-top-color: var(--color-border-two-pane-settings);
+        }
+    }
+
+    /* Empty state: the Create channel / Create user group call to
+       action becomes a solid brand action button, with muted helper
+       text. */
+    .nothing-selected {
+        .create_stream_button,
+        .create_user_group_button {
+            /* 6px 14px at 16px/1em */
+            padding: 0.375em 0.875em;
+            border-radius: 4px;
+            font-weight: 500;
+            color: var(--color-text-brand-solid-action-button);
+            background-color: var(--color-background-brand-solid-action-button);
+
+            &:hover,
+            &:focus {
+                background-color: var(
+                    --color-background-brand-solid-action-button-hover
+                );
+            }
+
+            &:hover {
+                box-shadow: none;
+            }
+
+            &:active {
+                background-color: var(
+                    --color-background-brand-solid-action-button-active
+                );
+            }
+        }
+
+        .settings-empty-option-text {
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+}
