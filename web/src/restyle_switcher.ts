@@ -44,8 +44,8 @@ const SWITCHES: Switch[] = [
         key: "sidebarfont",
         label: "Sidebar font",
         options: [
-            ["system", "System (SF)"],
             ["inter", "Inter"],
+            ["system", "System (SF)"],
             ["geist", "Geist"],
             ["jakarta", "Plus Jakarta"],
         ],
