@@ -1655,6 +1655,35 @@
         hsl(0deg 0% 57%),
         hsl(0deg 0% 52%)
     );
+    /* Settings restyle: overlay shell */
+    --color-background-settings-overlay: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(0deg 0% 15%)
+    );
+    --color-border-settings-overlay: light-dark(
+        hsl(0deg 0% 87%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    --color-outline-settings-overlay: light-dark(
+        hsl(0deg 0% 0% / 10%),
+        hsl(0deg 0% 100% / 8%)
+    );
+    --color-shadow-settings-overlay: light-dark(
+        hsl(0deg 0% 0% / 22%),
+        hsl(0deg 0% 0% / 55%)
+    );
+    --color-outline-settings-nav-current-row: light-dark(
+        hsl(0deg 0% 0% / 6%),
+        hsl(0deg 0% 100% / 6%)
+    );
+    --color-text-settings-header-crumb: light-dark(
+        hsl(0deg 0% 40%),
+        hsl(0deg 0% 64%)
+    );
+    --color-border-settings-subsection-divider: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 100% / 7%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
