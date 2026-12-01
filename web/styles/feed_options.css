@@ -358,6 +358,12 @@
        have as much room above and below them. */
     #compose-content {
         padding: 7px;
+
+        /* The message field ends at the cards' right side, as it
+           starts at their left side. */
+        .message_comp {
+            padding-right: 0;
+        }
     }
 
     /* The scroll-to-bottom button floats inside the cards' edge, in
