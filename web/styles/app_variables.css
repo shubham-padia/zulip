@@ -1369,19 +1369,19 @@
        hairline and a soft shadow, so it reads on any background. */
     --color-topbar-search-raised: light-dark(
         hsl(0deg 0% 100%),
-        hsl(230deg 12% 16%)
+        hsl(230deg 12% 19%)
     );
     --color-topbar-search-raised-border: light-dark(
-        hsl(228deg 30% 30% / 14%),
-        hsl(0deg 0% 100% / 11%)
+        hsl(228deg 25% 30% / 26%),
+        hsl(0deg 0% 100% / 16%)
     );
     --color-topbar-search-raised-border-hover: light-dark(
-        hsl(228deg 30% 30% / 26%),
-        hsl(0deg 0% 100% / 20%)
+        hsl(228deg 25% 30% / 40%),
+        hsl(0deg 0% 100% / 26%)
     );
     --color-topbar-search-shadow: light-dark(
-        hsl(228deg 40% 25% / 10%),
-        hsl(0deg 0% 0% / 40%)
+        hsl(228deg 40% 25% / 12%),
+        hsl(0deg 0% 0% / 45%)
     );
     /* The neutral tile or chip behind a view or conversation icon
        in the title; channels use a tint of their own color. */
