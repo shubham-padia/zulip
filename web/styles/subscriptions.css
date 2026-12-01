@@ -1800,3 +1800,493 @@
         }
     }
 }
+
+/* ===== Settings restyle ("Tidy"): channel and group settings overlays =====
+   These rules restyle #subscription_overlay and #groups_overlay with
+   Zulip's newer components (tab picker, icon buttons, action buttons,
+   left-sidebar style rows). The ID scope keeps them from leaking into
+   other overlays and lets them win over the legacy rules above
+   without !important. */
+:is(#subscription_overlay, #groups_overlay) {
+    /* Overlay frame: white surface, 8px radius, soft shadow. */
+    .two-pane-settings-container {
+        background-color: var(--color-background-two-pane-settings);
+        border-radius: 8px;
+        box-shadow:
+            0 0 0 1px var(--color-shadow-two-pane-settings-ring),
+            0 12px 40px var(--color-shadow-two-pane-settings-drop);
+    }
+
+    /* Header: sentence case, not shouty, title on the left. */
+    .two-pane-settings-header {
+        text-transform: none;
+        font-weight: 600;
+        /* 16px at 15px/1em */
+        font-size: 1.0667em;
+        background-color: var(--color-background-two-pane-settings);
+        border-bottom: 1px solid var(--color-border-two-pane-settings);
+        padding-right: 0.5em;
+
+        .subscriptions-title,
+        .user-groups-title {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Close button in the style of a neutral square icon button. */
+        .exit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* 32px at 16px/1em */
+            width: 2em;
+            height: 2em;
+            border-radius: 4px;
+            color: var(--color-text-neutral-icon-button);
+
+            &:hover {
+                color: var(--color-text-neutral-icon-button-hover);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-hover
+                );
+            }
+
+            &:active {
+                color: var(--color-text-neutral-icon-button-square-active);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-active
+                );
+            }
+        }
+
+        .exit-sign {
+            margin: 0;
+            line-height: 1;
+            font-weight: 400;
+        }
+    }
+
+    .two-pane-settings-content .right {
+        border-left-color: var(--color-border-two-pane-settings);
+        /* Also used as the surface when the right pane slides over
+           the list on narrow screens. */
+        background-color: var(--color-background-two-pane-settings);
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Every tab switcher in these overlays (Subscribed/Available/All,
+       Your groups/All groups/Roles, the sort toggle, and the
+       General/Personal/Subscribers and General/Members/Permissions
+       tabs) is drawn as Zulip's tab picker: a tinted track with the
+       selected tab raised on a white, outlined chip. */
+    .tab-switcher {
+        box-sizing: border-box;
+        gap: var(--grid-gap-tab-picker);
+        padding: 1px;
+        border-radius: 5px;
+        background-color: var(--color-background-tab-picker-container);
+
+        .ind-tab {
+            margin: 0;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background-color: transparent;
+            color: var(--color-text-two-pane-settings-secondary);
+            font-weight: 500;
+
+            &:hover:not(.selected, .disabled) {
+                color: var(--color-text-default);
+                background-color: var(
+                    --color-background-tab-picker-tab-option-hover
+                );
+            }
+
+            &:active:not(.selected, .disabled) {
+                background-color: var(
+                    --color-background-tab-picker-tab-option-active
+                );
+            }
+
+            &.selected {
+                color: var(--color-text-default);
+                background-color: var(
+                    --color-background-tab-picker-selected-tab
+                );
+                border-color: var(--color-outline-tab-picker-tab-option);
+            }
+
+            &.disabled {
+                color: var(--color-text-tab-switcher-ind-tab-disabled);
+                border-color: transparent;
+            }
+        }
+    }
+
+    /* The sort toggle holds icons only; keep its tabs compact. */
+    .tab-switcher.stream_sorter_toggle .ind-tab {
+        padding: 0 0.5em;
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) .left {
+    /* The list pane header (tabs, sort toggle, create button) and the
+       filter row read as one block, with a single divider under the
+       filter row. */
+    .two-pane-settings-subheader {
+        border-bottom: none;
+
+        .list-toggler-container {
+            /* 10px 10px 0 at 16px/1em */
+            padding: 0.625em 0.625em 0;
+            gap: 0.375em;
+        }
+    }
+
+    /* Create (+) button as a solid brand action button. */
+    .two-pane-settings-plus-button {
+        border: none;
+        border-radius: 4px;
+        background-color: var(--color-background-brand-solid-action-button);
+        color: var(--color-text-brand-solid-action-button);
+
+        &:hover {
+            border: none;
+            background-color: var(
+                --color-background-brand-solid-action-button-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-brand-solid-action-button-active
+            );
+        }
+
+        .create_button_plus_sign {
+            opacity: 1;
+        }
+    }
+
+    .stream_name_search_section,
+    .group_name_search_section {
+        border-bottom-color: var(--color-border-two-pane-settings);
+    }
+
+    /* List rows: compact, hairline separated, with the left
+       sidebar's hover colour and a soft brand tint when selected. */
+    .stream-row,
+    .group-row {
+        /* 8px 12px at 16px/1em */
+        padding: 0.5em 0.75em;
+        border-bottom-color: var(--color-border-two-pane-settings-row);
+
+        &:hover {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        &.active {
+            background-color: var(
+                --color-background-two-pane-settings-row-selected
+            );
+        }
+
+        .check {
+            flex: none;
+            /* 10px at 16px/1em */
+            margin-right: 0.625em;
+        }
+
+        /* Channel icon on a square in the channel's colour, slightly
+           smaller and rounder than before. */
+        .icon {
+            flex: none;
+            /* 28px at 16px/1em */
+            width: 1.75em;
+            height: 1.75em;
+            /* 10px at 16px/1em */
+            margin-right: 0.625em;
+            border-radius: 6px;
+        }
+
+        .sub-info-box,
+        .group-info-box {
+            flex: 1;
+            min-width: 0;
+            width: auto;
+            line-height: 1.3;
+        }
+
+        .top-bar .stream-name,
+        .top-bar .group-name {
+            font-weight: 600;
+        }
+
+        .bottom-bar {
+            line-height: 1.3;
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+
+        .top-bar .subscriber-count,
+        .bottom-bar .stream-message-count {
+            color: var(--color-text-settings-field-hint);
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .stream-row .sub-info-box .description:empty::after,
+    .group-row .group-info-box .description:empty::after {
+        color: var(--color-text-settings-field-hint);
+    }
+
+    .no-streams-to-show,
+    .no-groups-to-show {
+        .settings-empty-option-text {
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) .right {
+    /* Detail pane header: the channel or group name on the left at
+       a calmer size, aligned with the content below it; the tabs
+       sit directly under it with no divider in between. */
+    .two-pane-settings-subheader {
+        border-bottom: none;
+
+        .display-type {
+            justify-content: flex-start;
+            /* 12px 18px 6px at 16px/1em */
+            padding: 0.75em 1.125em 0.375em;
+
+            .stream-info-title,
+            .user-group-info-title {
+                justify-content: flex-start;
+                text-align: left;
+                font-size: 1.25em;
+                line-height: 1.3;
+
+                .large-icon {
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+
+    .stream_settings_header,
+    .group_settings_header {
+        margin: 0 1.125em;
+
+        .tab-container {
+            padding-top: 0.25em;
+        }
+    }
+
+    .settings-subsection-title,
+    .settings-table-title {
+        font-size: 1.25em;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .group-assigned-permissions .group-permissions-section > h3 {
+        font-size: 1.375em;
+        font-weight: 600;
+        margin: 0.5em 0 0.25em;
+    }
+
+    /* Subsections are separated by a hairline and 24px of space. */
+    .settings-subsection-parent + .settings-subsection-parent,
+    .subsection-parent + .subsection-parent,
+    .stream_details_box + .settings-subsection-parent,
+    .group_detail_box + .settings-subsection-parent {
+        margin-top: 1.5em;
+        padding-top: 0.75em;
+        border-top: 1px solid var(--color-border-two-pane-settings-row);
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Subscriber and member tables: one bordered, rounded container
+       with a lightly tinted header row, hairline row separators
+       instead of zebra stripes, and the left sidebar's hover colour
+       on rows. */
+    .member-list-box,
+    .subscriber-list-box {
+        border-left: none;
+        border-right: none;
+        border-radius: 6px;
+    }
+
+    .member_list_container,
+    .subscriber_list_container {
+        border: 1px solid var(--color-border-two-pane-settings);
+        border-radius: 6px;
+    }
+
+    /* Match the specificity of the flex-layout rules above, which
+       redeclare side borders and top radii on these containers. */
+    #stream_settings.subscribers-tab-active .subscriber-list-box,
+    #user_group_settings.members-tab-active .member-list-box,
+    .two-pane-settings-creation-simplebar-container.subscribers-visible
+        .subscriber-list-box,
+    .two-pane-settings-creation-simplebar-container.members-visible
+        .member-list-box {
+        .subscriber_list_container,
+        .member_list_container {
+            border: 1px solid var(--color-border-two-pane-settings);
+            border-radius: 6px;
+        }
+    }
+
+    .member-list,
+    .subscriber-list {
+        & th,
+        & td {
+            /* 6px 10px at 16px/1em */
+            padding: 0.375em 0.625em;
+
+            &:first-of-type {
+                /* 12px at 16px/1em */
+                padding-left: 0.75em;
+            }
+        }
+
+        & thead th {
+            /* .table-striped sets these borders with !important. */
+            border-top: 0 !important;
+            border-bottom: 1px solid var(--color-border-two-pane-settings) !important;
+            border-radius: 0;
+            background-color: var(
+                --color-background-two-pane-settings-table-header
+            );
+            font-weight: 600;
+
+            &[data-sort]:hover {
+                background-color: var(
+                    --color-background-table-header-sortable-hover
+                );
+            }
+        }
+
+        & td {
+            background-color: transparent;
+            border-top: 1px solid var(--color-border-two-pane-settings-row);
+        }
+
+        & tbody tr:first-child td {
+            border-top: 0;
+        }
+
+        & tbody tr:hover td {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+    }
+
+    /* Add subscribers / add members row: pill input and Add button
+       with an even gap, and a muted hint line below. */
+    .add_subscribers_container,
+    .add_members_container {
+        gap: 0.5em;
+
+        .add_subscriber_button_wrapper,
+        .add_member_button_wrapper {
+            padding-left: 0;
+        }
+    }
+
+    .add-subscribers-subtitle,
+    .add-members-subtitle {
+        opacity: 1;
+        color: var(--color-text-two-pane-settings-secondary);
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+    }
+
+    .settings_panel_list_header {
+        /* 12px at 16px/1em */
+        margin-top: 0.75em;
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Channel colour row: a plain subtle neutral action button with
+       a small rounded swatch, instead of a bordered button with an
+       edge-to-edge colour block. */
+    .stream-settings-color-selector {
+        border: none;
+        /* 8px at 16px/1em */
+        gap: 0.5em;
+    }
+
+    .stream-settings-color-preview {
+        flex: none;
+        /* 16px at 16px/1em */
+        width: 1em;
+        height: 1em;
+        margin: 0;
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px var(--color-border-two-pane-settings-swatch);
+    }
+}
+
+:is(#subscription_overlay, #groups_overlay) .right {
+    /* Channel and group creation forms: content lined up with the
+       detail pane (18px side padding), and a sticky footer on the
+       same white surface with a hairline above it. */
+    #stream-creation,
+    #user-group-creation {
+        .stream-creation-body,
+        .user-group-creation-body {
+            /* 16px 18px 0 at 16px/1em */
+            padding: 1em 1.125em 0;
+        }
+
+        .settings-sticky-footer {
+            /* 8px 18px at 16px/1em */
+            padding: 0.5em 1.125em;
+            background-color: var(--color-background-two-pane-settings);
+            border-top-color: var(--color-border-two-pane-settings);
+        }
+    }
+
+    /* Empty state: the Create channel / Create user group call to
+       action becomes a solid brand action button, with muted helper
+       text. */
+    .nothing-selected {
+        .create_stream_button,
+        .create_user_group_button {
+            /* 6px 14px at 16px/1em */
+            padding: 0.375em 0.875em;
+            border-radius: 4px;
+            font-weight: 500;
+            color: var(--color-text-brand-solid-action-button);
+            background-color: var(--color-background-brand-solid-action-button);
+
+            &:hover,
+            &:focus {
+                background-color: var(
+                    --color-background-brand-solid-action-button-hover
+                );
+            }
+
+            &:hover {
+                box-shadow: none;
+            }
+
+            &:active {
+                background-color: var(
+                    --color-background-brand-solid-action-button-active
+                );
+            }
+        }
+
+        .settings-empty-option-text {
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+}
