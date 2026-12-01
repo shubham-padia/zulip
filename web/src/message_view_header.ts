@@ -137,7 +137,12 @@ export function colorize_message_view_header(): void {
     if (!current_sub) {
         return;
     }
-    $("#message_view_header .navbar-icon").css("color", current_sub.color);
+    // Stylesheets color the channel icon, and may tint the title
+    // with the channel color, from this variable.
+    $("#message_view_header .message-header-stream-settings-button").css(
+        "--color-navbar-channel",
+        current_sub.color,
+    );
 }
 
 function append_and_display_title_area(context: MessageViewHeaderContext): void {
