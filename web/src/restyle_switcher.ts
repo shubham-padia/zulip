@@ -35,6 +35,7 @@ const SWITCHES: Switch[] = [
         label: "Sidebars",
         options: [
             ["native", "Native"],
+            ["source", "Source list"],
             ["floating", "Floating"],
             ["cards", "Cards"],
             ["classic", "Classic"],

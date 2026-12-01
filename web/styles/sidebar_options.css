@@ -1,11 +1,18 @@
 /* Design options for both sidebars, chosen with the restyle
    switcher. Each option is scoped to a root class. The native
    option is a source list in the style of desktop file browsers;
-   the floating and cards options build on it and add surfaces.
+   the source, floating and cards options build on it. The source
+   option puts every row on one grid; the floating and cards
+   options add surfaces.
    The classic option keeps the styles in left_sidebar.css and
    right_sidebar.css as they are. */
 
-:root:is(.rs-sidebar-native, .rs-sidebar-floating, .rs-sidebar-cards) {
+:root:is(
+    .rs-sidebar-native,
+    .rs-sidebar-source,
+    .rs-sidebar-floating,
+    .rs-sidebar-cards
+) {
     #left-sidebar,
     #right-sidebar {
         --line-height-sidebar-row-prominent: 2em; /* 28px at 14px/1em */
@@ -487,6 +494,124 @@
         .user_sidebar_entry,
         .buddy-list-user-link {
             margin-right: 0;
+        }
+    }
+}
+
+/* Every header and row shares one icon column, one name column and
+   one count column. Section toggles sit in the icon column and
+   section titles in the name column, so the gutter that held the
+   toggles shrinks to the inset of a row's icon from its highlight.
+   Topics indent under their channel's icon, long names stay on one
+   line, and the current channel shows its buttons only on hover, as
+   other channels do. */
+:root.rs-sidebar-source {
+    #left-sidebar-navigation-area,
+    #left_sidebar_scroll_container,
+    #left-sidebar-topic-search-hint {
+        --left-sidebar-toggle-width-offset: 8px;
+    }
+
+    #left-sidebar-search {
+        --input-icon-starting-offset: 0.5625em; /* 9px at 16px/1em */
+    }
+
+    #views-label-container {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 0.5fr) 0 minmax(0, 1fr)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    #left-sidebar.zoom-in #views-label-container {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) 0 minmax(0, max-content)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    #direct-messages-section-header {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) minmax(0, max-content) minmax(0, max-content)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    .stream-list-subsection-header {
+        grid-template:
+            "starting-offset arrow icon-content-gap row-content add-channel markers-and-unreads three-dot-placeholder"
+            var(--line-height-sidebar-row-prominent)
+            / var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) minmax(0, max-content) minmax(0, max-content)
+            var(--left-sidebar-vdots-width);
+
+        .stream-list-section-toggle {
+            grid-area: arrow;
+        }
+
+        .left-sidebar-title {
+            grid-area: row-content;
+        }
+
+        .markers-and-unreads {
+            grid-area: markers-and-unreads;
+        }
+    }
+
+    /* The guide line runs down the middle of the channel's icon, and
+       the topics start just right of it. */
+    #stream_filters {
+        ul.topic-list.topic-list-has-topics::before {
+            left: calc(
+                var(--left-sidebar-toggle-width-offset) +
+                    var(--left-sidebar-icon-column-width) / 2 - 0.5px
+            );
+        }
+
+        li.topic-list-item {
+            margin-left: calc(
+                var(--left-sidebar-toggle-width-offset) + 0.75 *
+                    var(--left-sidebar-icon-column-width)
+            );
+        }
+
+        .sidebar-topic-name-inner {
+            display: block;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+    }
+
+    #left-sidebar .conversation-partners-list {
+        display: block;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* Touch screens have no hover, so they keep the buttons. */
+    @media (hover: hover) {
+        #stream_filters
+            .narrow-filter.stream-expanded
+            > .bottom_left_row:not(
+                :hover,
+                :focus-within,
+                .highlighted_row,
+                :has(.left_sidebar_menu_icon_visible)
+            )
+            :is(
+                .channel-search-topics-button,
+                .channel-new-topic-button,
+                .sidebar-menu-icon
+            ) {
+            display: none;
         }
     }
 }
