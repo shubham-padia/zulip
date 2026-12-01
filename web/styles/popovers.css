@@ -1112,6 +1112,10 @@ ul.popover-group-menu-member-list {
                 outline: none;
             }
 
+            &.hide-initial-focus-ring:focus-visible {
+                box-shadow: none;
+            }
+
             &:active {
                 background: var(--color-background-active-popover-menu);
             }

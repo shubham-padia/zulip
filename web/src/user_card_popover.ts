@@ -484,7 +484,20 @@ function show_user_card_popover(
                 init_email_clipboard();
                 init_email_tooltip(user);
                 // Focus the first menu action, skipping avatar/status links above it.
-                $popover.find(".link-item .popover-menu-link").first().trigger("focus");
+                const $first_action = $popover.find(".link-item .popover-menu-link").first();
+                // Browsers may draw a focus ring for this focus even when
+                // the card was opened with a click, so the ring is hidden
+                // until the action loses focus, unless the card was opened
+                // from an element with a keyboard focus ring.
+                const opened_with_keyboard =
+                    document.activeElement?.matches(":focus-visible") === true;
+                if (!opened_with_keyboard) {
+                    $first_action.addClass("hide-initial-focus-ring");
+                    $first_action.one("blur", () => {
+                        $first_action.removeClass("hide-initial-focus-ring");
+                    });
+                }
+                $first_action.trigger("focus");
             },
         },
         {
