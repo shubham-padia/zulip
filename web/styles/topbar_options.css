@@ -280,6 +280,19 @@
         }
     }
 
+    /* On the floating left panel, the sidebar toggle starts at the
+       panel's edge, so that its icon sits 10px in from the edge, as
+       far as from the panel's top, as the user list toggle does on
+       the right panel. */
+    @container header-container (width >= $cq_md_min) {
+        &.rs-sidebar-floating
+            body:not(.hide-left-sidebar)
+            .header-main
+            .column-left {
+            padding-left: 4px;
+        }
+    }
+
     @container header-container (width > $cq_md_min) {
         .hide-left-sidebar #navbar-middle {
             margin-left: calc(
