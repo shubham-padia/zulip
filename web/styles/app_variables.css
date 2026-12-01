@@ -1392,15 +1392,19 @@
         hsl(240deg 15% 65%)
     );
     /* The sidebars show unread counts as plain numbers, so these are
-       text colors for use without a fill behind them. Most counts
-       are neutral ink; only prominent counts take the accent. */
+       text colors for use without a fill behind them. Normal and
+       quiet counts share one neutral ink, which keeps AA contrast on
+       every canvas and on the selected row; they differ in weight.
+       Only prominent counts take the accent. */
     --color-unread-counter-sidebar-prominent: var(
         --color-text-unread-mention-card
     );
-    --color-unread-counter-sidebar-normal: var(--color-text-unread-count-card);
-    --color-unread-counter-sidebar-quiet: light-dark(
-        hsl(226deg 12% 52%),
-        hsl(226deg 12% 62%)
+    --color-unread-counter-sidebar-normal: light-dark(
+        hsl(226deg 16% 40%),
+        hsl(226deg 16% 64%)
+    );
+    --color-unread-counter-sidebar-quiet: var(
+        --color-unread-counter-sidebar-normal
     );
     /* Default unread-counter fill, for counts without an
        attention level: the quiet card used in the message views. */

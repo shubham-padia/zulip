@@ -44,9 +44,6 @@
         --color-background-active-topic: var(
             --color-background-sidebar-row-selected-glass
         );
-        --color-unread-counter-sidebar-normal: var(
-            --color-text-sidebar-secondary
-        );
         --color-text-sidebar-action-heading: var(
             --color-text-sidebar-secondary
         );
