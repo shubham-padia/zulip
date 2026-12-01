@@ -3921,6 +3921,9 @@
         var(--color-canvas-gradient-middle),
         var(--color-canvas-gradient-end)
     );
+    /* In dark mode, the message sheet is a step lighter, so that it
+       stands clear of the gradient. */
+    --color-background: light-dark(hsl(0deg 0% 100%), hsl(230deg 12% 13%));
     /* The gradient's color behind the middle of each sidebar. */
     --color-background-left-sidebar: color-mix(
         in oklab,
