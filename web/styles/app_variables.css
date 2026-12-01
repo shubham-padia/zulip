@@ -2489,6 +2489,12 @@
         hsl(232deg 45% 97.5%),
         hsl(232deg 14% 10%)
     );
+    /* On a card in the cards feed, a code block is one step darker
+       than the card, in the card's hue, rather than near black. */
+    --color-markdown-pre-background-feed-card: light-dark(
+        hsl(232deg 45% 97.5%),
+        hsl(230deg 20% 12.5%)
+    );
     --color-markdown-pre-background-mentions: light-dark(
         hsl(0deg 0% 0% / 4%),
         hsl(0deg 0% 100% / 5%)

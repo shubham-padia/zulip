@@ -317,6 +317,9 @@
         --color-background-private-message-content: var(
             --color-background-feed-card
         );
+        --color-markdown-pre-background: var(
+            --color-markdown-pre-background-feed-card
+        );
 
         /* The header's box spans the column, so that a sticky header
            covers what scrolls under it beside and around its rounded
