@@ -870,7 +870,7 @@
        the channel icon carries the channel's color. */
     --color-background-message-header: light-dark(
         hsl(228deg 33% 97.5%),
-        hsl(230deg 12% 16.5%)
+        hsl(230deg 20% 16.5%)
     );
     --color-background-private-message-header: var(
         --color-background-message-header
@@ -898,7 +898,7 @@
     );
     --color-background-stream-message-content: light-dark(
         hsl(0deg 0% 100%),
-        hsl(230deg 12% 13.5%)
+        hsl(230deg 20% 13.5%)
     );
     --color-background-private-message-content: var(
         --color-background-stream-message-content
@@ -958,15 +958,15 @@
     );
     --color-background-feed-card: light-dark(
         hsl(0deg 0% 100%),
-        hsl(230deg 12% 15.5%)
+        hsl(230deg 20% 15.5%)
     );
     --color-background-feed-tile: light-dark(
         hsl(228deg 33% 97%),
-        hsl(230deg 12% 16.5%)
+        hsl(230deg 20% 16.5%)
     );
     --color-background-feed-pill: light-dark(
         hsl(0deg 0% 100%),
-        hsl(230deg 12% 19.5%)
+        hsl(230deg 20% 19.5%)
     );
     --color-selected-gif-in-grid-picker: light-dark(
         hsl(217deg 75% 59%),
@@ -1015,7 +1015,7 @@
         hsl(228deg 33% 96%),
         hsl(232deg 14% 8.5%)
     );
-    --color-background: light-dark(hsl(0deg 0% 100%), hsl(232deg 14% 12%));
+    --color-background: light-dark(hsl(0deg 0% 100%), hsl(232deg 18% 12%));
     --color-background-sidebar: var(--color-background-canvas);
     /* Opaque elements in the sidebars, such as sticky headers, paint
        one solid color: the canvas color under that sidebar. They
@@ -1360,10 +1360,10 @@
     );
     /* A search field inside the message card: one neutral step
        off the sheet, with a hairline. */
-    --color-topbar-field: light-dark(hsl(228deg 33% 96%), hsl(230deg 12% 17%));
+    --color-topbar-field: light-dark(hsl(228deg 33% 96%), hsl(230deg 20% 17%));
     --color-topbar-field-hover: light-dark(
         hsl(228deg 30% 94%),
-        hsl(230deg 12% 19%)
+        hsl(230deg 20% 19%)
     );
     /* A search field on the canvas: a raised, solid surface with a
        hairline and a soft shadow, so it reads on any background. */
@@ -1698,7 +1698,7 @@
        row's background-color transition still applies. */
     --color-background-recent-view-row-hover: light-dark(
         color-mix(in srgb, hsl(226deg 55% 59%) 4%, hsl(0deg 0% 100%)),
-        color-mix(in srgb, hsl(226deg 68% 72%) 5%, hsl(230deg 12% 13.5%))
+        color-mix(in srgb, hsl(226deg 68% 72%) 5%, hsl(230deg 20% 13.5%))
     );
     --color-recent-view-unread-bar: light-dark(
         hsl(226deg 55% 52% / 50%),
@@ -2877,11 +2877,11 @@
     --color-box-shadow-inbox-search-focus: var(--color-box-shadow-input-focus);
     --color-background-inbox-row: light-dark(
         hsl(0deg 0% 100%),
-        hsl(230deg 12% 13.5%)
+        hsl(230deg 20% 13.5%)
     );
     --color-background-inbox-row-hover: light-dark(
         hsl(228deg 60% 97%),
-        hsl(230deg 14% 17.5%)
+        hsl(230deg 20% 17.5%)
     );
     --color-background-button-inbox-selected: light-dark(
         hsl(0deg 0% 0% / 5%),
@@ -4014,7 +4014,7 @@
     );
     /* In dark mode, the message sheet is a step lighter, so that it
        stands clear of the gradient. */
-    --color-background: light-dark(hsl(0deg 0% 100%), hsl(230deg 12% 13%));
+    --color-background: light-dark(hsl(0deg 0% 100%), hsl(230deg 20% 13%));
     /* The gradient's color behind the middle of each sidebar. */
     --color-background-left-sidebar: color-mix(
         in oklab,
