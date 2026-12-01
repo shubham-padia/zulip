@@ -338,6 +338,15 @@
         );
     }
 
+    /* When the channel itself is the current view, its topics are
+       not selected, so they keep the plain ink. Without this, they
+       take the selected accent of the channel row above them, and
+       every topic in the list reads as the current one. */
+    #stream_filters li.narrow-filter.active-filter li.topic-list-item {
+        --color-text-active-narrow-filter: var(--color-text-sidebar-row);
+        color: var(--color-text-sidebar-row);
+    }
+
     /* Like the other action rows without an icon, such as the topic
        list's show all topics row, this one starts in the name column. */
     #show-more-direct-messages .dm-name {
