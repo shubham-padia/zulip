@@ -366,6 +366,39 @@
     #scroll-to-bottom-button-container {
         right: 7px;
     }
+
+    /* In a narrow window, the inset cards would cost the messages
+       too much width, so groups run edge to edge of the column as
+       in the seamless option. */
+    @media (width < $sm_min) {
+        --feed-group-gap: 0px;
+        --feed-last-row-gap: 0px;
+
+        .message-feed {
+            --color-background-stream-message-content: var(--color-background);
+            --color-background-private-message-content: var(--color-background);
+
+            .recipient_row {
+                margin-bottom: 0.5em; /* 8px at 16px/1em */
+            }
+
+            .message_header .message-header-contents {
+                border-inline-width: 0;
+                border-radius: 0;
+            }
+
+            .message_row {
+                margin-inline: 0;
+                border-inline: 0;
+            }
+
+            .recipient_row .message_row:last-of-type {
+                border-bottom: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    }
 }
 
 :root.rs-feed-bubbles {
