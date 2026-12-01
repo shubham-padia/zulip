@@ -886,6 +886,14 @@
         hsl(252deg 42% 60%),
         hsl(252deg 55% 76%)
     );
+    /* The neutral that the tint option mixes a header's swatch
+       into: a gray as light as the header, with none of its cool
+       cast, so that the cast doesn't cancel warm hues and boost
+       cool ones. */
+    --color-recipient-bar-tint-base: light-dark(
+        hsl(0deg 0% 97.5%),
+        hsl(0deg 0% 17%)
+    );
     /* Mixed into the swatch to give the channel name a shade that
        reads as text on the tinted header. */
     --color-recipient-bar-name-mix: light-dark(

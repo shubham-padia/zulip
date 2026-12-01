@@ -1105,12 +1105,12 @@
         color-mix(
             in oklab,
             var(--color-recipient-bar-accent) 22%,
-            var(--color-background-message-header)
+            var(--color-recipient-bar-tint-base)
         ),
         color-mix(
             in oklab,
-            var(--color-recipient-bar-accent) 26%,
-            var(--color-background-message-header)
+            var(--color-recipient-bar-accent) 24%,
+            var(--color-recipient-bar-tint-base)
         )
     );
     box-shadow: inset 0 -1px 0

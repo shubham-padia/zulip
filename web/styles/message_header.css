@@ -501,21 +501,17 @@
 }
 
 :root.rs-header-tint {
-    .message_header_private_message .message-header-contents {
-        --color-recipient-bar-accent: var(--color-recipient-bar-neutral-swatch);
-    }
-
     .message_header .message-header-contents {
         background-color: light-dark(
             color-mix(
                 in oklab,
                 var(--color-recipient-bar-accent) 22%,
-                var(--color-background-message-header)
+                var(--color-recipient-bar-tint-base)
             ),
             color-mix(
                 in oklab,
-                var(--color-recipient-bar-accent) 20%,
-                var(--color-background-message-header)
+                var(--color-recipient-bar-accent) 24%,
+                var(--color-recipient-bar-tint-base)
             )
         );
         border-bottom-color: color-mix(
