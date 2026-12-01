@@ -218,6 +218,36 @@
                     </label>
                 </div>
             </div>
+            {{!-- TEMPORARY: settings table style switcher for design
+                 review. The radios only drive CSS (via :has), the choice
+                 resets on reload, and the strings are deliberately
+                 untranslated. Remove this block and the matching
+                 .settings-table-style-temp rules once a style is picked. --}}
+            <div class="settings-table-style-temp" role="radiogroup" aria-labelledby="settings-table-style-temp-label">
+                <span class="settings-table-style-temp-label" id="settings-table-style-temp-label">Table style (temporary)</span>
+                <div class="settings-table-style-temp-options">
+                    <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="1 · Card (current)">
+                        <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-1" value="1" aria-label="1 · Card (current)" checked />
+                        <span class="settings-table-style-temp-chip" aria-hidden="true">1</span>
+                    </label>
+                    <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="2 · Brand header">
+                        <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-2" value="2" aria-label="2 · Brand header" />
+                        <span class="settings-table-style-temp-chip" aria-hidden="true">2</span>
+                    </label>
+                    <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="3 · Recipient bar header">
+                        <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-3" value="3" aria-label="3 · Recipient bar header" />
+                        <span class="settings-table-style-temp-chip" aria-hidden="true">3</span>
+                    </label>
+                    <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="4 · Zebra soft">
+                        <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-4" value="4" aria-label="4 · Zebra soft" />
+                        <span class="settings-table-style-temp-chip" aria-hidden="true">4</span>
+                    </label>
+                    <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="5 · Borderless list">
+                        <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-5" value="5" aria-label="5 · Borderless list" />
+                        <span class="settings-table-style-temp-chip" aria-hidden="true">5</span>
+                    </label>
+                </div>
+            </div>
         </div>
     </div>
     <div class="content-wrapper right">

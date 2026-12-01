@@ -6062,3 +6062,331 @@ input.settings_text_input:disabled {
         outline-offset: 4px;
     }
 }
+
+/* TEMPORARY: settings table style switcher for design review (see
+   settings_overlay.hbs). Five chips under the nav colour switcher
+   each pick a look for every settings table card
+   (#settings_page .progressive-table-wrapper): header, rows,
+   borders and density change together.
+   1 Card: the current look (the rules above; nothing here).
+   2 Brand header: the header row on the soft brand tint of Zulip's
+     subtle brand buttons, with brand header text.
+   3 Recipient bar header: a grey-blue, bold header like a message
+     recipient bar, in a rounder card.
+   4 Zebra soft: soft alternating rows instead of row hairlines, a
+     stronger header rule and roomier rows.
+   5 Borderless list: no card; hairline rows, a sticky bold header
+     with letter-spacing, and the sidebar hover colour.
+   The new colours are the TEMPORARY
+   --color-*-settings-table-temp-* variables. Remove this whole
+   block, the template block and those variables once a style is
+   chosen, moving the chosen style into the settings table rules
+   above. */
+#settings_page {
+    /* 2: Brand header. Sticky headers need an opaque background,
+       so the translucent brand tint is layered over the overlay
+       surface. */
+    &:has(#settings-table-style-temp-2:checked) .progressive-table-wrapper {
+        .table-striped {
+            & thead {
+                background-color: var(--color-background-settings-overlay);
+            }
+
+            & thead th {
+                /* 40px at 13px/1em */
+                height: 3.0769em;
+                color: var(--color-text-brand-subtle-action-button);
+                background-color: var(--color-background-settings-overlay);
+                background-image: linear-gradient(
+                    var(--color-background-brand-subtle-action-button),
+                    var(--color-background-brand-subtle-action-button)
+                );
+                border-bottom-color: var(
+                    --color-background-brand-subtle-action-button-active
+                ) !important;
+
+                .table-sortable-arrow {
+                    color: inherit;
+                    opacity: 0.7;
+                }
+
+                &.active {
+                    color: var(--color-text-brand-subtle-action-button);
+                }
+
+                &[data-sort]:hover {
+                    color: var(--color-text-brand-subtle-action-button);
+                    background-color: var(--color-background-settings-overlay);
+                    background-image: linear-gradient(
+                        var(--color-background-brand-subtle-action-button-hover),
+                        var(--color-background-brand-subtle-action-button-hover)
+                    );
+                }
+            }
+
+            tbody > tr:hover > td:not(.empty-table-message) {
+                background-color: var(
+                    --color-background-brand-text-action-button-hover
+                );
+            }
+        }
+    }
+
+    /* 3: Recipient bar header, in a rounder card with the message
+       list's border. */
+    &:has(#settings-table-style-temp-3:checked) .progressive-table-wrapper {
+        border-color: var(--color-message-list-border);
+        border-radius: 10px;
+
+        .table-striped {
+            & thead {
+                background-color: var(
+                    --color-background-settings-table-temp-recipient-bar
+                );
+            }
+
+            & thead th {
+                /* 36px at 14px/1em */
+                height: 2.5714em;
+                /* 4px 12px at 14px/1em */
+                padding: 0.2857em 0.8571em;
+                font-size: 0.875em; /* 14px at 16px/1em */
+                font-weight: 600;
+                color: var(--color-text-message-header);
+                background-color: var(
+                    --color-background-settings-table-temp-recipient-bar
+                );
+                border-bottom-color: var(
+                    --color-message-header-contents-border
+                ) !important;
+
+                .table-sortable-arrow {
+                    color: var(--color-message-header-icon-interactive);
+                }
+
+                &.active {
+                    color: var(--color-text-message-header);
+                }
+
+                &[data-sort]:hover {
+                    color: var(--color-text-message-header);
+                    background-color: var(
+                        --color-background-settings-table-temp-recipient-bar-hover
+                    );
+                }
+            }
+        }
+    }
+
+    /* 4: Zebra soft. Even rows carry a soft tint instead of row
+       hairlines; the header sits on the surface over a stronger
+       rule; rows are 52px. */
+    &:has(#settings-table-style-temp-4:checked) .progressive-table-wrapper {
+        .table-striped {
+            & thead {
+                background-color: var(--color-background-settings-overlay);
+            }
+
+            & thead th {
+                /* 40px at 13px/1em */
+                height: 3.0769em;
+                /* 4px 16px at 13px/1em */
+                padding: 0.3077em 1.2308em;
+                background-color: var(--color-background-settings-overlay);
+                border-bottom-color: var(
+                    --color-border-settings-table-temp-header-strong
+                ) !important;
+            }
+
+            & td {
+                /* 52px at 15px/1em */
+                height: 3.4667em;
+                /* 12px 16px at 15px/1em */
+                padding: 0.8em 1.0667em;
+                border-top: 0;
+            }
+
+            tbody > tr:nth-child(even) > td {
+                background-color: var(
+                    --color-background-settings-table-temp-zebra
+                );
+            }
+
+            tbody > tr:hover > td:not(.empty-table-message) {
+                background-color: var(--color-background-navigation-item-hover);
+            }
+        }
+    }
+
+    /* 5: Borderless list, Linear-like: no card, hairline rows
+       (also under the last row), and a sticky header of small bold
+       labels with letter-spacing in sentence case. */
+    &:has(#settings-table-style-temp-5:checked) .progressive-table-wrapper {
+        border: 0;
+        border-radius: 0;
+
+        .table-striped {
+            & thead {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                background-color: var(--color-background-settings-overlay);
+            }
+
+            & thead th {
+                /* 32px at 12px/1em */
+                height: 2.6667em;
+                /* 4px 12px at 12px/1em, the cells' side inset. */
+                padding: 0.3333em 1em;
+                font-size: 0.75em; /* 12px at 16px/1em */
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                background-color: var(--color-background-settings-overlay);
+                border-bottom-color: var(--color-border-settings-table) !important;
+
+                &[data-sort]:hover {
+                    background-color: var(--color-background-settings-overlay);
+                    background-image: linear-gradient(
+                        var(--color-background-navigation-item-hover),
+                        var(--color-background-navigation-item-hover)
+                    );
+                }
+            }
+
+            tbody > tr:last-child > td:not(.empty-table-message) {
+                border-bottom: 1px solid var(--color-border-settings-table-row);
+            }
+        }
+    }
+
+    /* The switcher, under the nav colour switcher at the foot of
+       the nav list. It is not sticky: the nav colour switcher
+       already pins itself to the foot, so this one shows when the
+       nav is scrolled to its end. It reuses the nav's own
+       variables so it follows every nav colour option. */
+    .settings-table-style-temp {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375em; /* 6px at 16px/1em */
+        /* 8px 18px 10px at 16px/1em, like the nav colour switcher. */
+        padding: 0.5em 1.125em 0.625em;
+        background-color: var(--settings-nav-background-end);
+        border-top: 1px solid var(--settings-nav-footer-divider);
+    }
+
+    .settings-table-style-temp-label {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1.2308;
+        font-weight: 500;
+        color: var(--settings-nav-muted);
+    }
+
+    .settings-table-style-temp-options {
+        display: flex;
+        gap: 0.25em; /* 4px at 16px/1em */
+    }
+
+    .settings-table-style-temp-option {
+        position: relative;
+        display: flex;
+        flex: 1 1 0;
+        margin: 0;
+        cursor: pointer;
+
+        & input[type="radio"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: 0;
+            padding: 0;
+            opacity: 0;
+            appearance: none;
+            pointer-events: none;
+        }
+    }
+
+    .settings-table-style-temp-chip {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        /* 24px at 13px/1em */
+        height: 1.8462em;
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1;
+        font-weight: 600;
+        color: var(--settings-nav-muted);
+        border-radius: 6px;
+        box-shadow: inset 0 0 0 1px var(--settings-nav-swatch-ring);
+        transition:
+            background-color 0.1s ease-out,
+            color 0.1s ease-out;
+    }
+
+    .settings-table-style-temp-option:hover .settings-table-style-temp-chip {
+        color: var(--settings-nav-text);
+        background-color: var(--settings-nav-row-hover);
+    }
+
+    .settings-table-style-temp-option
+        input:checked
+        + .settings-table-style-temp-chip {
+        color: var(--settings-nav-row-current-text);
+        background-color: var(--settings-nav-row-current);
+        box-shadow:
+            inset 0 0 0 1px var(--settings-nav-row-current-ring),
+            0 1px 2px var(--settings-nav-row-current-shadow);
+    }
+
+    .settings-table-style-temp-option
+        input:focus-visible
+        + .settings-table-style-temp-chip {
+        outline: 2px solid var(--settings-nav-focus);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .settings-table-style-temp-chip {
+            transition: none;
+        }
+    }
+}
+
+/* On narrow overlays the table styles keep the 8px side padding
+   that settings tables use there. */
+@container settings-overlay (width < $settings_overlay_sidebar_collapse_breakpoint) {
+    #settings_page {
+        &:has(#settings-table-style-temp-3:checked)
+            .progressive-table-wrapper
+            .table-striped
+            thead
+            th {
+            /* 4px 8px at 14px/1em */
+            padding: 0.2857em 0.5714em;
+        }
+
+        &:has(#settings-table-style-temp-4:checked)
+            .progressive-table-wrapper
+            .table-striped {
+            & thead th {
+                /* 4px 8px at 13px/1em */
+                padding: 0.3077em 0.6154em;
+            }
+
+            & td {
+                /* 10px 8px at 15px/1em */
+                padding: 0.6667em 0.5333em;
+            }
+        }
+
+        &:has(#settings-table-style-temp-5:checked)
+            .progressive-table-wrapper
+            .table-striped
+            thead
+            th {
+            /* 4px 8px at 12px/1em */
+            padding: 0.3333em 0.6667em;
+        }
+    }
+}
