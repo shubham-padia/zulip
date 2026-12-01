@@ -1714,14 +1714,6 @@
         hsl(254deg 99% 68% / 38%),
         hsl(246deg 96% 79% / 30%)
     );
-    --color-background-settings-button-neutral: light-dark(
-        hsl(230deg 10% 50% / 8%),
-        hsl(0deg 0% 100% / 7%)
-    );
-    --color-background-settings-button-neutral-hover: light-dark(
-        hsl(230deg 10% 50% / 14%),
-        hsl(0deg 0% 100% / 12%)
-    );
     --color-background-settings-button-neutral-active: light-dark(
         hsl(230deg 10% 50% / 19%),
         hsl(0deg 0% 100% / 16%)
@@ -2044,6 +2036,22 @@
     --color-background-settings-modal-footer: light-dark(
         hsl(230deg 25% 98.5%),
         hsl(0deg 0% 100% / 2.5%)
+    );
+    /* Neutral secondary buttons in settings and settings dialogs
+       (Cancel, Upload avatar, Change your password, ...): a white
+       surface with a hairline border instead of a grey fill. Hover
+       uses the left sidebar's row hover colour. */
+    --color-background-settings-button-outline: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(0deg 0% 100% / 4%)
+    );
+    --color-border-settings-button-outline: light-dark(
+        hsl(229deg 12% 82%),
+        hsl(0deg 0% 100% / 16%)
+    );
+    --color-border-settings-button-outline-hover: light-dark(
+        hsl(229deg 10% 70%),
+        hsl(0deg 0% 100% / 26%)
     );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
