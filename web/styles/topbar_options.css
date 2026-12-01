@@ -6,6 +6,41 @@
 
 /* Shared by the redesigned options. */
 :root:is(.rs-topbar-attached, .rs-topbar-centered, .rs-topbar-pill) {
+    #navbar-middle .column-middle-inner {
+        container: topbar-middle / inline-size;
+    }
+
+    /* The title comes first: the search box takes only what the
+       column leaves after room for a short title, so short titles
+       never truncate. Below the width of a usable field (about 27
+       characters), the box collapses to the search button used on
+       narrow windows. */
+    @media (width >= $md_min) {
+        .top-navbar-container {
+            --search-box-width: min(22.5em, 100cqi - 18em);
+        }
+
+        @container topbar-middle (width < 32em) {
+            .top-navbar-container {
+                --search-box-width: 2.5em; /* 40px at 16px em */
+            }
+
+            #searchbox .navbar-search:not(.expanded) {
+                #searchbox-input-container {
+                    width: var(--search-box-height);
+                    grid-template:
+                        "search-icon search-pills" var(--search-box-height)
+                        / var(--search-box-height) 0;
+                    column-gap: 0;
+                }
+
+                .search-input {
+                    opacity: 0;
+                }
+            }
+        }
+    }
+
     /* A description too long for its room fades out, rather than
        ending in an ellipsis after a cut word. The box runs to the
        search box, so a short description never reaches the fade. */
@@ -272,10 +307,6 @@
         &:hover {
             outline-color: var(--color-topbar-search-raised-border-hover);
         }
-    }
-
-    #navbar-middle .column-middle-inner {
-        container: topbar-middle / inline-size;
     }
 
     /* With too little room for the title on both sides of a
