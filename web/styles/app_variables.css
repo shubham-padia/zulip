@@ -1947,6 +1947,18 @@
         hsl(240deg 20% 98.5%),
         hsl(0deg 0% 100% / 2.5%)
     );
+    /* Settings restyle: modals. Dialogs opened from the settings
+       overlays dim the overlay behind them a little more than the
+       app's usual backdrop, since they sit on a second white surface,
+       and their footer is a faint tint below the white body. */
+    --color-background-settings-modal-overlay: light-dark(
+        hsl(230deg 20% 12% / 32%),
+        hsl(0deg 0% 0% / 50%)
+    );
+    --color-background-settings-modal-footer: light-dark(
+        hsl(230deg 25% 98.5%),
+        hsl(0deg 0% 100% / 2.5%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
