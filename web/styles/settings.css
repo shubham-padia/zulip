@@ -1607,14 +1607,13 @@ label.preferences-radio-choice-label {
     }
 
     .settings-header {
-        padding-top: 1px;
         display: flex;
         align-items: center;
         justify-content: center;
 
         &.mobile {
             display: none;
-            border-bottom: 1px solid var(--color-border-modal-bar);
+            border-bottom: 1px solid var(--color-border-settings-overlay);
 
             .fa-chevron-left {
                 float: left;
@@ -1622,24 +1621,57 @@ label.preferences-radio-choice-label {
         }
 
         & h1 {
+            margin: 0;
             text-align: center;
-            font-size: 1.1em;
-            font-weight: bold;
-            line-height: 1;
-            text-transform: uppercase;
+            /* 16px at 15px/1em */
+            font-size: 1.0667em;
+            font-weight: 600;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
+        /* The current section, e.g. " / Profile", reads as a muted
+           breadcrumb after the "Personal settings" prefix. */
+        & h1 .section {
+            font-weight: 400;
+            color: var(--color-text-settings-header-crumb);
+        }
+
+        /* Close button, styled like Zulip's neutral square icon
+           button. */
         .exit {
-            font-weight: 600;
-            position: absolute;
-            right: 0.7142em; /* 10px at 14px em */
-            color: hsl(0deg 0% 67%);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* 32px at 15px/1em */
+            width: 2.1333em;
+            height: 2.1333em;
+            border-radius: 4px;
+            color: var(--color-text-neutral-icon-button);
             cursor: pointer;
+
+            &:hover {
+                color: var(--color-text-neutral-icon-button-hover);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-hover
+                );
+            }
+
+            &:active {
+                color: var(--color-text-neutral-icon-button-square-active);
+                background-color: var(
+                    --color-background-neutral-icon-button-square-active
+                );
+            }
         }
 
         .exit-sign {
             font-size: 1.5em;
-            font-weight: 600;
+            font-weight: 400;
+            line-height: 1;
             cursor: pointer;
         }
     }
@@ -1655,13 +1687,16 @@ label.preferences-radio-choice-label {
             width: 100%;
             height: var(--settings-overlay-header-height);
             box-sizing: border-box;
-            border-bottom: 1px solid var(--color-border-modal-bar);
-            background-color: var(--color-background-modal-bar);
+            justify-content: flex-start;
+            gap: 0.5em;
+            /* 0 8px 0 18px at 15px/1em */
+            padding: 0 0.5333em 0 1.2em;
+            border-bottom: 1px solid var(--color-border-settings-overlay);
 
-            & h1 .section {
-                font-weight: 400;
-                color: inherit;
-                opacity: 0.6;
+            & h1 {
+                flex: 1 1 auto;
+                min-width: 0;
+                text-align: left;
             }
         }
 
@@ -2054,7 +2089,7 @@ label.preferences-radio-choice-label {
             .fa-chevron-left {
                 transform: translate(-50px, 0);
                 opacity: 0;
-                color: hsl(0deg 0% 67%);
+                color: var(--color-text-neutral-icon-button);
                 padding: 2px 10px;
                 cursor: pointer;
                 transition: 0.3s ease;
@@ -2062,8 +2097,8 @@ label.preferences-radio-choice-label {
             }
 
             .exit {
-                position: static;
-                margin-right: 10px;
+                /* 8px at 15px/1em */
+                margin-right: 0.5333em;
             }
 
             &:not(.slide-left) .section {
