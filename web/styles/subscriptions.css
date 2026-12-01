@@ -2109,3 +2109,106 @@
         border-top: 1px solid var(--color-border-two-pane-settings-row);
     }
 }
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Subscriber and member tables: one bordered, rounded container
+       with a lightly tinted header row, hairline row separators
+       instead of zebra stripes, and the left sidebar's hover colour
+       on rows. */
+    .member-list-box,
+    .subscriber-list-box {
+        border-left: none;
+        border-right: none;
+        border-radius: 6px;
+    }
+
+    .member_list_container,
+    .subscriber_list_container {
+        border: 1px solid var(--color-border-two-pane-settings);
+        border-radius: 6px;
+    }
+
+    /* Match the specificity of the flex-layout rules above, which
+       redeclare side borders and top radii on these containers. */
+    #stream_settings.subscribers-tab-active .subscriber-list-box,
+    #user_group_settings.members-tab-active .member-list-box,
+    .two-pane-settings-creation-simplebar-container.subscribers-visible
+        .subscriber-list-box,
+    .two-pane-settings-creation-simplebar-container.members-visible
+        .member-list-box {
+        .subscriber_list_container,
+        .member_list_container {
+            border: 1px solid var(--color-border-two-pane-settings);
+            border-radius: 6px;
+        }
+    }
+
+    .member-list,
+    .subscriber-list {
+        & th,
+        & td {
+            /* 6px 10px at 16px/1em */
+            padding: 0.375em 0.625em;
+
+            &:first-of-type {
+                /* 12px at 16px/1em */
+                padding-left: 0.75em;
+            }
+        }
+
+        & thead th {
+            /* .table-striped sets these borders with !important. */
+            border-top: 0 !important;
+            border-bottom: 1px solid var(--color-border-two-pane-settings) !important;
+            border-radius: 0;
+            background-color: var(
+                --color-background-two-pane-settings-table-header
+            );
+            font-weight: 600;
+
+            &[data-sort]:hover {
+                background-color: var(
+                    --color-background-table-header-sortable-hover
+                );
+            }
+        }
+
+        & td {
+            background-color: transparent;
+            border-top: 1px solid var(--color-border-two-pane-settings-row);
+        }
+
+        & tbody tr:first-child td {
+            border-top: 0;
+        }
+
+        & tbody tr:hover td {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+    }
+
+    /* Add subscribers / add members row: pill input and Add button
+       with an even gap, and a muted hint line below. */
+    .add_subscribers_container,
+    .add_members_container {
+        gap: 0.5em;
+
+        .add_subscriber_button_wrapper,
+        .add_member_button_wrapper {
+            padding-left: 0;
+        }
+    }
+
+    .add-subscribers-subtitle,
+    .add-members-subtitle {
+        opacity: 1;
+        color: var(--color-text-two-pane-settings-secondary);
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+    }
+
+    .settings_panel_list_header {
+        /* 12px at 16px/1em */
+        margin-top: 0.75em;
+    }
+}
