@@ -3552,6 +3552,8 @@ label.preferences-radio-choice-label {
         background-color: var(--color-background-settings-input-disabled);
         border-color: var(--color-border-settings-input-disabled);
         opacity: 1;
+        /* Without chip padding, the text needs the input's inset. */
+        padding-inline-start: 0.5em;
 
         .pill,
         .pill:hover {
@@ -3587,6 +3589,15 @@ label.preferences-radio-choice-label {
             color: var(--color-text-settings-input-disabled);
             opacity: 1;
         }
+    }
+
+    /* Table filter inputs fill their search container exactly;
+       the content-box sizing above would add the side padding on
+       top of the container's width and overflow the toolbar. */
+    .settings_panel_list_header .search-container .filter_text_input {
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--settings-control-height);
     }
 
     /* Keep input_pill.css's invalid state over the colours above. */
