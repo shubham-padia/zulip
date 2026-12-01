@@ -822,16 +822,22 @@
     .recent-view-participants-header {
         padding-right: 0;
         padding-left: var(--recent-view-participants-padding-x-start);
-        width: calc(
-            var(--recent-view-participants-padding-x-start) +
-                (var(--recent-view-max-avatars) + 1) *
-                (
-                    var(--recent-view-participant-item-width) + 2 *
-                        var(--recent-view-participant-item-padding-x)
-                ) -
-                /* First item start padding is --recent-view-participants-padding-x-start.
+        /* Never narrower than the column's header label, which
+           otherwise is cut to "Participa…" when only three avatars
+           fit. */
+        width: max(
+            calc(
+                var(--recent-view-participants-padding-x-start) +
+                    (var(--recent-view-max-avatars) + 1) *
+                    (
+                        var(--recent-view-participant-item-width) + 2 *
+                            var(--recent-view-participant-item-padding-x)
+                    ) -
+                    /* First item start padding is --recent-view-participants-padding-x-start.
                    Last item doesn't have end padding. */
-                2 * var(--recent-view-participant-item-padding-x)
+                    2 * var(--recent-view-participant-item-padding-x)
+            ),
+            6.5em /* 104px at 16px/1em */
         );
     }
 
