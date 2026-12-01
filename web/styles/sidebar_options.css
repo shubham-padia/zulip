@@ -164,6 +164,16 @@
         top: var(--line-height-sidebar-row-prominent);
     }
 
+    /* The 1px below a folder header keeps it off the channel below
+       it. A collapsed folder that shows no channel has nothing
+       below its header, so it drops that 1px, and collapsed
+       folders stack at the same gap as the views and direct
+       messages headers. */
+    .stream-list-section-container.collapsed:not(:has(.stream-expanded))
+        .stream-list-subsection-header {
+        margin-bottom: 0;
+    }
+
     .buddy-list-section-container {
         margin-bottom: 0.7143em; /* 10px at 14px/1em */
     }
