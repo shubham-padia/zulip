@@ -356,6 +356,9 @@
        of top and bottom margin needed for hover backgrounds to
        not touch the row outline. */
     --left-sidebar-header-icon-width: calc(1.7142em - 2px); /* 24px / 14px em */
+    /* Icon buttons in sidebar rows and headers show a 22px rounded
+       hover target. */
+    --height-sidebar-icon-button: 1.5714em; /* 22px at 14px/1em */
     /* Space between section in the left sidebar. */
     --left-sidebar-sections-vertical-gutter: 8px;
     /* The legacy value here is 25px; that's the unitless legacy line-height
