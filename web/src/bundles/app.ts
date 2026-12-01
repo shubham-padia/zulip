@@ -62,6 +62,7 @@ import "../../styles/color_picker.css";
 import "../../styles/animate.css";
 import "../../styles/restyle_switcher.css";
 import "../../styles/sidebar_options.css";
+import "../../styles/sidebar_sections.css";
 import "../../styles/feed_options.css";
 import "../../styles/topbar_options.css";
 import "@uppy/core/css/style.min.css";

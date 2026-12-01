@@ -1,0 +1,503 @@
+/* Design options for the left sidebar's section headers: Views,
+   Direct messages and the channel sections, chosen with the restyle
+   switcher. Each option is scoped to a root class, and works with
+   every sidebar option in sidebar_options.css.
+
+   In every option, a header is a taller row than a list row, its
+   title is in the row ink rather than a faded label, and there is
+   more room above a section than inside it. */
+
+:root:is(
+    .rs-sections-title,
+    .rs-sections-card,
+    .rs-sections-divider,
+    .rs-sections-icon
+) {
+    #left-sidebar {
+        --height-sidebar-section-header: 2.25em; /* 36px at 16px/1em */
+        --opacity-sidebar-heading-icon: 0.7;
+        --color-text-sidebar-heading: var(--color-text-sidebar-row);
+
+        .left-sidebar-title {
+            opacity: 1;
+            line-height: 1.25;
+        }
+
+        #views-label-container {
+            grid-template-rows: var(--height-sidebar-section-header);
+        }
+
+        #direct-messages-section-header {
+            grid-template-rows:
+                var(--height-sidebar-section-header)
+                minmax(0, max-content);
+        }
+
+        .stream-list-subsection-header {
+            grid-template-rows: var(--height-sidebar-section-header);
+        }
+
+        /* Channel section headers stick right under the direct
+           messages header, which is taller now. */
+        &:not(.direct-messages-hidden-by-filters)
+            .stream-list-subsection-header {
+            top: var(--height-sidebar-section-header);
+        }
+
+        /* A header's count is a quiet number, so that it does not
+           compete with the title. */
+        :is(#direct-messages-section-header, .stream-list-subsection-header)
+            .unread_count {
+            color: var(--color-text-sidebar-secondary);
+        }
+
+        /* The whole header is the toggle's target, so keyboard focus
+           on the toggle rings the whole header. */
+        :is(
+            #views-label-container,
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        ):has(.sidebar-heading-icon:focus-visible) {
+            outline: 2px solid var(--color-outline-focus);
+            outline-offset: -2px;
+
+            .sidebar-heading-icon:focus-visible {
+                outline: 0;
+            }
+        }
+    }
+
+    &.rs-sidebar-classic:not(.rs-sections-divider)
+        #left-sidebar
+        #left-sidebar-navigation-list {
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
+    }
+
+    /* In the classic sidebar, the divider below the direct messages
+       sticks too, between the direct messages header and the channel
+       section headers. */
+    &.rs-sidebar-classic #left-sidebar {
+        /* The classic sidebar sets sections apart with less room, so
+           the options give it the same gaps as the others. */
+        .stream-list-subsection-header {
+            margin-top: var(--left-sidebar-sections-vertical-gutter);
+        }
+
+        .direct-message-section-bottom-divider-container {
+            top: var(--height-sidebar-section-header);
+        }
+
+        &:not(.direct-messages-hidden-by-filters)
+            .stream-list-subsection-header {
+            top: calc(
+                var(--height-sidebar-section-header) + 1px + 2 *
+                    var(--left-sidebar-direct-messages-bottom-divider-padding)
+            );
+        }
+    }
+}
+
+/* Title: each header is a section title, as in the sidebars of
+   desktop mail and notes apps. The title is larger, in the row ink,
+   and starts at the left edge of the row icons below it. Its
+   chevron follows the title, and shows on hover, on keyboard focus
+   and while the section is collapsed. */
+:root.rs-sections-title #left-sidebar {
+    --font-size-sidebar-heading: 1.0625em; /* 17px at 16px/1em */
+    --letter-spacing-sidebar-heading: -0.012em;
+    --left-sidebar-sections-vertical-gutter: 0.75em; /* 12px at 16px/1em */
+
+    /* The toggle keeps its column, so that the title stays lined up
+       with the row icons, and stays focusable; the chevron after the
+       title stands in for it. */
+    .sidebar-heading-icon {
+        opacity: 0;
+    }
+
+    :is(
+            #views-label-container,
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        )
+        .left-sidebar-title {
+        position: relative;
+        justify-self: start;
+        max-width: 100%;
+        /* The chevron sits in the padding, so that a long title ends
+           in an ellipsis before it. */
+        padding-right: 1.25em;
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: 0.25em;
+            top: 50%;
+            width: 0.75em;
+            height: 0.75em;
+            translate: 0 -50%;
+            rotate: 90deg;
+            background-color: var(--color-text-sidebar-secondary);
+            mask: url("../icons/heading-triangle-right.svg") center / contain
+                no-repeat;
+            opacity: 0;
+            transition:
+                opacity 100ms ease-out,
+                rotate 140ms ease-out;
+        }
+    }
+
+    :is(
+            #views-label-container,
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        ):is(:hover, :focus-within, .highlighted_row)
+        .left-sidebar-title::after {
+        opacity: 1;
+    }
+
+    :is(
+            #views-label-container.showing-condensed-navigation,
+            #direct-messages-section-header:has(.rotate-icon-right),
+            .stream-list-subsection-header:has(.rotate-icon-right)
+        )
+        .left-sidebar-title::after {
+        opacity: 1;
+        rotate: 0deg;
+    }
+
+    &.zoom-in #views-label-container .left-sidebar-title::after {
+        rotate: 0deg;
+    }
+}
+
+/* Card: each section is its own rounded surface inside the sidebar,
+   and its header is the card's title row. A collapsed section is a
+   card of a single row. The cards sidebar option already draws such
+   cards on its own surface, so there this option only sets the
+   headers. */
+:root.rs-sections-card #left-sidebar {
+    --font-size-sidebar-heading: 0.9375em; /* 15px at 16px/1em */
+    --left-sidebar-sections-vertical-gutter: 0.5em; /* 8px at 16px/1em */
+}
+
+:root.rs-sections-card:not(.rs-sidebar-cards) #left-sidebar {
+    #left-sidebar-navigation-area,
+    .stream-list-section-container {
+        padding: 0 4px 4px;
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
+        border-radius: 12px;
+        background-color: var(--color-background-sidebar-section-card);
+    }
+
+    #left-sidebar-navigation-area {
+        margin-right: var(--left-sidebar-right-margin);
+
+        #views-label-container,
+        #left-sidebar-navigation-list {
+            margin-right: 0;
+        }
+
+        #left-sidebar-navigation-list {
+            margin-bottom: 0;
+        }
+    }
+
+    /* Cards are set apart by their own margins, and a header at
+       rest shows its card's fill. */
+    .stream-list-subsection-header {
+        margin-top: 0;
+
+        &:not(
+            :hover,
+            :has(.left_sidebar_menu_icon_visible),
+            .sidebar-header-drop-shadow
+        ) {
+            background-color: transparent;
+        }
+    }
+
+    /* A collapsed card with no row left to show is just its title
+       row. */
+    #left-sidebar-navigation-area:has(
+            #views-label-container.showing-condensed-navigation
+        ):not(:has(.top-left-active-filter)),
+    .stream-list-section-container.collapsed:not(:has(.stream-expanded)) {
+        padding-bottom: 0;
+    }
+
+    /* The direct messages header and list are two elements, drawn
+       as the top and bottom of one card. */
+    #direct-messages-section-header {
+        padding: 0 4px;
+
+        &,
+        &:hover {
+            border-radius: 12px 12px 0 0;
+            background-color: var(--color-background-sidebar-section-card);
+        }
+
+        &:hover {
+            background-image: linear-gradient(
+                var(--color-background-hover-narrow-filter),
+                var(--color-background-hover-narrow-filter)
+            );
+        }
+
+        &.active-direct-messages-section {
+            background-image: linear-gradient(
+                var(--color-background-active-narrow-filter),
+                var(--color-background-active-narrow-filter)
+            );
+        }
+    }
+
+    /* Simplebar wraps the scroll container's children, so this is a
+       descendant selector. */
+    #left_sidebar_scroll_container
+        .direct-messages-container.zoomed-out:not(
+            #direct-messages-section-header
+        ) {
+        padding: 0 4px 4px;
+        margin-bottom: var(--left-sidebar-sections-vertical-gutter);
+        border-radius: 0 0 12px 12px;
+        background-color: var(--color-background-sidebar-section-card);
+    }
+
+    &.direct-messages-hidden-by-filters .direct-messages-container.zoomed-out {
+        display: none;
+    }
+
+    /* An opaque header paints the card's fill over the solid
+       sidebar surface, so that it matches the card and hides what
+       scrolls under it. */
+    #direct-messages-section-header.sidebar-header-drop-shadow,
+    .stream-list-subsection-header:is(
+            .sidebar-header-drop-shadow,
+            .sidebar-header-pushed
+        ):not(:hover, :has(.left_sidebar_menu_icon_visible)) {
+        background-color: var(--color-background-sidebar-sticky);
+        background-image: linear-gradient(
+            var(--color-background-sidebar-section-card),
+            var(--color-background-sidebar-section-card)
+        );
+    }
+
+    .stream-list-subsection-header.sidebar-header-drop-shadow {
+        border-radius: 12px 12px 0 0;
+    }
+}
+
+/* Divider: a hairline runs above each section after the first,
+   and the header starts where the rows start: the chevron sits in
+   the column of the row icons, and the title in the column of the
+   row names. */
+:root.rs-sections-divider #left-sidebar {
+    --font-size-sidebar-heading: 1em;
+    --letter-spacing-sidebar-heading: -0.008em;
+}
+
+/* The cards sidebar option sets sections apart with its cards, so
+   it draws no hairlines. */
+:root.rs-sections-divider:not(.rs-sidebar-cards) #left-sidebar {
+    --left-sidebar-sections-vertical-gutter: 1.25em; /* 20px at 16px/1em */
+
+    :is(
+        #direct-messages-section-header,
+        .stream-list-subsection-header
+    )::before {
+        content: "";
+        position: absolute;
+        left: var(--left-sidebar-toggle-width-offset);
+        right: 0;
+        /* Halfway up the gap above the header. */
+        top: calc(var(--left-sidebar-sections-vertical-gutter) / -2);
+        border-top: 1px solid
+            color-mix(
+                in srgb,
+                var(--color-text-sidebar-secondary) 22%,
+                transparent
+            );
+        pointer-events: none;
+    }
+
+    /* A stuck header has its own hairline below it, and the one
+       above it would show over the header it sticks under. */
+    :is(
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        ).sidebar-header-drop-shadow::before {
+        display: none;
+    }
+
+    #direct-messages-section-header {
+        margin-top: var(--left-sidebar-sections-vertical-gutter);
+    }
+
+    #left-sidebar-navigation-list {
+        margin-bottom: 0;
+    }
+
+    /* The hairline above the first channel section stands in for
+       the classic sidebar's divider below the direct messages. */
+    .direct-message-section-bottom-divider {
+        border-width: 0;
+    }
+}
+
+/* The divider and icon options line every header up with the rows
+   below it, as the source sidebar option does. */
+:root:is(.rs-sections-divider, .rs-sections-icon) #left-sidebar {
+    #views-label-container {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 0.5fr) 0 minmax(0, 1fr)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    &.zoom-in #views-label-container {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) 0 minmax(0, max-content)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    #direct-messages-section-header {
+        grid-template-columns:
+            var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) minmax(0, max-content) minmax(0, max-content)
+            var(--left-sidebar-vdots-width) 0;
+    }
+
+    .stream-list-subsection-header {
+        grid-template:
+            "starting-offset arrow icon-content-gap row-content add-channel markers-and-unreads three-dot-placeholder"
+            var(--height-sidebar-section-header)
+            / var(--left-sidebar-toggle-width-offset)
+            var(--left-sidebar-icon-column-width)
+            var(--left-sidebar-icon-content-gap)
+            minmax(0, 1fr) minmax(0, max-content) minmax(0, max-content)
+            var(--left-sidebar-vdots-width);
+
+        .stream-list-section-toggle {
+            grid-area: arrow;
+        }
+
+        .left-sidebar-title {
+            grid-area: row-content;
+        }
+
+        .markers-and-unreads {
+            grid-area: markers-and-unreads;
+        }
+    }
+}
+
+/* Icon: each header is a parent row. A section icon sits in the
+   column of the row icons, in the row ink, and turns into the
+   section's chevron on hover and on keyboard focus, as in the
+   sidebars of note apps. */
+:root.rs-sections-icon #left-sidebar {
+    --font-size-sidebar-heading: 1em;
+    --letter-spacing-sidebar-heading: -0.008em;
+    --left-sidebar-sections-vertical-gutter: 0.625em; /* 10px at 16px/1em */
+
+    :is(
+        #views-label-container,
+        #direct-messages-section-header,
+        .stream-list-subsection-header
+    ) {
+        &::before {
+            content: "";
+            grid-row: 1;
+            justify-self: center;
+            width: 1.0625em; /* 17px at 16px/1em */
+            height: 1.0625em;
+            background-color: var(--color-text-sidebar-row);
+            mask: var(--mask-sidebar-section-icon) center / contain no-repeat;
+            pointer-events: none;
+            transition: opacity 100ms ease-out;
+        }
+
+        .sidebar-heading-icon {
+            opacity: 0;
+            transition: opacity 100ms ease-out;
+        }
+
+        &:is(:hover, :focus-within, .highlighted_row) {
+            &::before {
+                opacity: 0;
+            }
+
+            .sidebar-heading-icon {
+                opacity: var(--opacity-sidebar-heading-icon);
+            }
+        }
+    }
+
+    /* A collapsed section shows its chevron in place of its icon,
+       so that it reads as closed. */
+    :is(
+        #direct-messages-section-header:has(.rotate-icon-right),
+        .stream-list-subsection-header:has(.rotate-icon-right)
+    ) {
+        &::before {
+            opacity: 0;
+        }
+
+        .sidebar-heading-icon {
+            opacity: var(--opacity-sidebar-heading-icon);
+        }
+    }
+
+    #views-label-container {
+        --mask-sidebar-section-icon: url("../icons/house.svg");
+
+        &::before {
+            grid-column: 2;
+        }
+    }
+
+    #direct-messages-section-header {
+        --mask-sidebar-section-icon: url("../icons/message-square.svg");
+
+        &::before {
+            grid-column: 2;
+        }
+    }
+
+    .stream-list-subsection-header {
+        --mask-sidebar-section-icon: url("../icons/folder.svg");
+
+        &::before {
+            grid-area: arrow;
+        }
+    }
+
+    #stream-list-pinned-streams-container .stream-list-subsection-header {
+        --mask-sidebar-section-icon: url("../icons/pin.svg");
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root.rs-sections-title #left-sidebar .left-sidebar-title::after,
+    :root.rs-sections-icon
+        #left-sidebar
+        :is(
+            #views-label-container,
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        ),
+    :root.rs-sections-icon #left-sidebar .sidebar-heading-icon {
+        &,
+        &::before,
+        &::after {
+            transition: none;
+        }
+    }
+}
