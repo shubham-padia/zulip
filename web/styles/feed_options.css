@@ -37,6 +37,16 @@
         top: calc(var(--navbar-fixed-height) + var(--feed-group-gap) / 2);
     }
 
+    /* The notice at the top of the feed sits midway between the
+       column's top edge and the first recipient header: the gutter
+       adds a group gap above it, and the header's own gap overlaps
+       it from below. */
+    .all-messages-search-caution,
+    .combined-feed-notice {
+        padding-top: calc(1em - var(--feed-group-gap) / 2);
+        padding-bottom: calc(1em + var(--feed-group-gap) / 2);
+    }
+
     /* The first recipient header brings its own gap, so it overlaps
        the gutter rather than stacking a second gap under it. A
        header at the top of the feed then sits the same distance
