@@ -1992,6 +1992,87 @@ label.preferences-radio-choice-label {
     opacity: var(--opacity-readonly-modal-input);
 }
 
+/* Settings restyle: form controls.
+
+   Inside the three settings overlays (personal and organization
+   settings, and the right-hand detail pane of the channel and group
+   overlays), form controls take the look of Zulip's modern
+   `.input-element` (see inputs.css). We keep a 1px border, rather
+   than switching to an outline, so that the many existing width
+   calculations that subtract the border width still hold. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .settings_text_input,
+    .settings_url_input,
+    .settings-textarea,
+    .settings_select,
+    .list_select,
+    .time-limit-custom-input,
+    .realm_jitsi_server_url_custom_input,
+    .filter_text_input {
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: var(--input-border-width) solid var(--color-outline-input);
+        border-radius: 4px;
+        box-shadow: none;
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+    }
+
+    input:is(
+            .settings_text_input,
+            .settings_url_input,
+            .time-limit-custom-input,
+            .realm_jitsi_server_url_custom_input
+        ):disabled,
+    select:is(.settings_select, .list_select):disabled {
+        background-color: var(--color-background-disabled-settings-select);
+    }
+
+    .settings-textarea:disabled {
+        background-color: var(--background-color-disabled-textarea);
+    }
+
+    /* Keep the "approaching limit" warning outline on an empty
+       organization description; see the rule near the top of
+       this file. */
+    .admin-realm-description.empty-description:not(:disabled) {
+        border-color: var(
+            --color-message-content-container-border-approaching-limit
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .settings_text_input,
+        .settings_url_input,
+        .settings-textarea,
+        .settings_select,
+        .list_select,
+        .time-limit-custom-input,
+        .realm_jitsi_server_url_custom_input,
+        .filter_text_input {
+            transition: none;
+        }
+    }
+}
+/* End of settings restyle: form controls. */
+
 @media (width < $lg_min) {
     .settings-email-column {
         display: none;
