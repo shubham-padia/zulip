@@ -2581,8 +2581,8 @@
     /* Offline is a hollow ring, so it needs a strong stroke to be
        seen at all. */
     --color-user-circle-offline: light-dark(
-        hsl(226deg 12% 56%),
-        hsl(226deg 10% 48%)
+        hsl(226deg 14% 46%),
+        hsl(226deg 12% 60%)
     );
     --color-user-circle-offline-typeahead-highlight: light-dark(
         hsl(226deg 12% 50%),
