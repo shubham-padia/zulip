@@ -1,8 +1,10 @@
 /* common CSS for all image upload widget's */
 .image_upload_widget {
     position: relative;
-    border-radius: 5px;
-    box-shadow: 0 0 10px hsl(0deg 0% 0% / 10%);
+    border-radius: 6px;
+    /* A hairline ring, rather than a soft drop shadow, matches the
+       flat surfaces of the restyled settings overlay. */
+    box-shadow: 0 0 0 1px var(--color-border-settings-image-upload);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -32,7 +34,6 @@
         align-items: center;
         text-align: center;
         justify-content: center;
-        box-shadow: 0 0 10px hsl(0deg 0% 0% / 10%);
         z-index: 99;
     }
 
@@ -98,6 +99,7 @@
     .image-upload-text {
         cursor: pointer;
         font-size: 0.85rem;
+        font-weight: 500;
         color: hsl(0deg 0% 85%);
         position: absolute;
         z-index: 99;
@@ -125,7 +127,7 @@
         visibility: hidden;
         z-index: 99;
         cursor: pointer;
-        border-radius: 5px;
+        border-radius: 6px;
     }
 
     .hide {
@@ -178,7 +180,6 @@
 #realm-icon-upload-widget {
     width: 100px;
     height: 100px;
-    box-shadow: 0 0 10px hsl(0deg 0% 0% / 10%);
 
     .image-delete-button {
         top: 5px;

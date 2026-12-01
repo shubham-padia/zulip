@@ -2350,6 +2350,360 @@ label.preferences-radio-choice-label {
     opacity: var(--opacity-readonly-modal-input);
 }
 
+/* Settings restyle: form controls.
+
+   Inside the three settings overlays (personal and organization
+   settings, and the right-hand detail pane of the channel and group
+   overlays), form controls take the look of Zulip's modern
+   `.input-element` (see inputs.css). We keep a 1px border, rather
+   than switching to an outline, so that the many existing width
+   calculations that subtract the border width still hold. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .settings_text_input,
+    .settings_url_input,
+    .settings-textarea,
+    .settings_select,
+    .list_select,
+    .time-limit-custom-input,
+    .realm_jitsi_server_url_custom_input,
+    .filter_text_input {
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: var(--input-border-width) solid var(--color-outline-input);
+        border-radius: 4px;
+        box-shadow: none;
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+    }
+
+    input:is(
+            .settings_text_input,
+            .settings_url_input,
+            .time-limit-custom-input,
+            .realm_jitsi_server_url_custom_input
+        ):disabled,
+    select:is(.settings_select, .list_select):disabled {
+        background-color: var(--color-background-disabled-settings-select);
+    }
+
+    .settings-textarea:disabled {
+        background-color: var(--background-color-disabled-textarea);
+    }
+
+    /* Keep the "approaching limit" warning outline on an empty
+       organization description; see the rule near the top of
+       this file. */
+    .admin-realm-description.empty-description:not(:disabled) {
+        border-color: var(
+            --color-message-content-container-border-approaching-limit
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .settings_text_input,
+        .settings_url_input,
+        .settings-textarea,
+        .settings_select,
+        .list_select,
+        .time-limit-custom-input,
+        .realm_jitsi_server_url_custom_input,
+        .filter_text_input {
+            transition: none;
+        }
+    }
+}
+/* Dropdown widget buttons share the input look, so that they line
+   up with the selects and text inputs around them. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .dropdown-widget-button {
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-visible {
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+
+        &:disabled {
+            background-color: var(
+                --color-background-disabled-dropdown-widget-button
+            );
+        }
+
+        .zulip-icon-chevron-down {
+            color: var(--color-text-neutral-icon-button);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .dropdown-widget-button {
+            transition: none;
+        }
+    }
+}
+
+/* Checkboxes in the style of the todo widget's checkbox: an input
+   coloured box with a soft border that fills with the brand colour
+   and a white tick when checked. Keyboard focus keeps a clear
+   focus ring, but a mouse click no longer leaves one behind. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    label.checkbox input[type="checkbox"] {
+        ~ .rendered-checkbox {
+            background-color: var(--color-background-input);
+            border-color: var(--color-outline-input-hover);
+            transition: 0.1s linear;
+            transition-property: background-color, border-color;
+        }
+
+        &:checked ~ .rendered-checkbox {
+            background-color: var(--color-background-brand-solid-action-button);
+            background-image: url("../images/checkbox-white.svg");
+            background-size: 75%;
+            border-color: var(--color-background-brand-solid-action-button);
+        }
+
+        &:focus ~ .rendered-checkbox {
+            outline: none;
+        }
+
+        &:focus-visible ~ .rendered-checkbox {
+            outline: 2px solid var(--color-outline-focus);
+            outline-offset: 1px;
+        }
+    }
+
+    :is(label.checkbox, .settings-checkbox-wrapper):hover
+        input[type="checkbox"]:not(:disabled) {
+        &:not(:checked) ~ .rendered-checkbox {
+            border-color: var(--color-outline-input-focus);
+        }
+
+        &:checked ~ .rendered-checkbox {
+            background-color: var(
+                --color-background-brand-solid-action-button-hover
+            );
+            border-color: var(
+                --color-background-brand-solid-action-button-hover
+            );
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        label.checkbox input[type="checkbox"] ~ .rendered-checkbox {
+            transition: none;
+        }
+    }
+}
+
+/* Radio groups (emoji theme, user list style and default avatar)
+   become one input-like box: rows separated by hairlines, a row
+   hover like a sidebar row, and radios in the brand colour. */
+#settings_page {
+    .settings-highlight-box:is(
+        .emojiset_choices,
+        .user_list_style_values,
+        .default_avatar_source_values
+    ) {
+        padding: 0;
+        overflow: hidden;
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        border-radius: 4px;
+    }
+
+    label.preferences-radio-choice-label {
+        /* 7px 10px at 16px/1em */
+        padding: 0.4375em 0.625em;
+        border-bottom-color: var(--color-border-settings-radio-divider);
+        cursor: pointer;
+
+        &:not(:has(input:disabled)):hover {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        & input[type="radio"] {
+            accent-color: var(--color-background-brand-solid-action-button);
+
+            &:focus:not(:focus-visible) {
+                outline: none;
+            }
+        }
+    }
+
+    .user_list_style_values .preferences-radio-choice-label {
+        margin-right: 0;
+    }
+}
+
+/* The font size and line spacing steppers read as one input-like
+   control with square neutral buttons, matching the other inputs. */
+#settings_page .info-density-controls .button-group {
+    overflow: hidden;
+    background-color: var(--color-background-input);
+    border-color: var(--color-outline-input);
+    border-radius: 4px;
+
+    .info-density-button-container:is(:first-of-type, :last-of-type)
+        .info-density-button {
+        border-radius: 0;
+    }
+
+    .info-density-button {
+        background-color: transparent;
+
+        &:focus-visible {
+            outline: 2px solid var(--color-outline-focus);
+            outline-offset: -2px;
+        }
+    }
+
+    .display-value {
+        justify-content: center;
+        background-color: transparent;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Pill inputs (group permission settings, user profile fields, and
+   the add subscribers and add members forms) keep Zulip's pill
+   component, with the container taking the input look. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .pill-container.person_picker {
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover:not(
+                .invalid,
+                .not-editable-by-user,
+                .group_setting_disabled *
+            ) {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus-within {
+            background-color: var(--color-background-input-focus);
+            border-color: var(--color-outline-input-focus);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+    }
+
+    .group_setting_disabled .pill-container.person_picker,
+    .pill-container.person_picker.not-editable-by-user {
+        background-color: var(--color-background-pill-container-input-disabled);
+    }
+
+    /* Keep input_pill.css's invalid state over the colours above. */
+    .pill-container.person_picker.invalid {
+        border-color: var(--color-invalid-input-border);
+        box-shadow: var(--invalid-input-box-shadow);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .pill-container.person_picker {
+            transition: none;
+        }
+    }
+}
+
+/* An empty required profile field marks the input's own border in
+   the error colour, instead of drawing a second red box around it.
+   The wrapper's border is kept transparent so the layout does not
+   shift when the field is filled in. */
+#settings_page .empty-required-field {
+    border-color: transparent;
+
+    :is(
+        .settings_text_input,
+        .settings_url_input,
+        .settings-textarea,
+        .settings_select
+    ):not(:focus),
+    .pill-container:not(:focus-within) {
+        border-color: var(--color-outline-settings-input-error);
+    }
+}
+
+/* Field hints sit a step smaller than their labels, in the muted
+   hint colour, so a label, its hint and its input read as one
+   group. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .settings-profile-user-field-hint,
+    .settings-field-hint {
+        color: var(--color-text-settings-field-hint);
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        line-height: 1.3;
+    }
+}
+
+/* Legacy `.tip` boxes take the colours and shape of Zulip's info
+   banner, at the base font size, so they match the banners shown
+   elsewhere in settings. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .tip {
+        /* 6px 10px at 16px/1em */
+        padding: 0.375em 0.625em;
+        font-size: 1em;
+        line-height: 1.4;
+        color: var(--color-text-info-banner);
+        background-color: var(--color-background-info-banner);
+        border-color: var(--color-border-info-banner);
+        border-radius: 6px;
+    }
+}
+
+/* End of settings restyle: form controls. */
+
 @media (width < $lg_min) {
     .settings-email-column {
         display: none;
