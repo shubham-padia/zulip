@@ -318,6 +318,18 @@ a.help_link_widget {
         margin: 0;
     }
 
+    /* A hairline divider and spacing between consecutive
+       subsections. A subsection is a header or any element that
+       directly or indirectly contains one, so this works for the
+       different wrappers used across settings panels, and draws a
+       single divider at each boundary even when wrappers nest. */
+    :is(.subsection-header, :has(.subsection-header))
+        ~ :is(.subsection-header, :has(.subsection-header)) {
+        margin-top: 1.25em;
+        padding-top: 1.25em;
+        border-top: 1px solid var(--color-border-settings-subsection-divider);
+    }
+
     .table-sticky-headers {
         position: sticky;
         top: 0;
