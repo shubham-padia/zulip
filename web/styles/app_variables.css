@@ -1786,22 +1786,12 @@
     --color-settings-nav-temp-f-muted: hsl(230deg 12% 64%);
     --color-settings-nav-temp-f-accent: hsl(246deg 96% 79%);
     --color-settings-nav-temp-f-accent-hover: hsl(246deg 100% 88%);
-    /* G, Grape: Zulip brand purple with white text, like a
-       Slack sidebar, in both themes. */
-    --color-settings-nav-temp-g-top: light-dark(
-        hsl(256deg 60% 44%),
-        hsl(258deg 42% 27%)
-    );
-    --color-settings-nav-temp-g-bottom: light-dark(
-        hsl(264deg 56% 34%),
-        hsl(264deg 42% 19%)
-    );
-    --color-settings-nav-temp-g-text: hsl(0deg 0% 100% / 92%);
-    --color-settings-nav-temp-g-icon: hsl(250deg 100% 90% / 78%);
-    --color-settings-nav-temp-g-muted: hsl(250deg 60% 92% / 72%);
-    --color-settings-nav-temp-g-accent: hsl(250deg 100% 90%);
-    --color-settings-nav-temp-g-shadow: hsl(264deg 60% 10% / 30%);
-    /* Translucent layers shared by the dark navs (F, G). */
+    /* Translucent layers shared by the dark navs (F, G, J). G and
+       J take their text, icon and muted colours from these too. */
+    --color-settings-nav-temp-on-dark-text: hsl(0deg 0% 100% / 92%);
+    --color-settings-nav-temp-on-dark-icon: hsl(0deg 0% 100% / 72%);
+    --color-settings-nav-temp-on-dark-muted: hsl(0deg 0% 100% / 70%);
+    --color-settings-nav-temp-on-dark-shadow: hsl(250deg 60% 8% / 30%);
     --color-settings-nav-temp-on-dark-hover: hsl(0deg 0% 100% / 8%);
     --color-settings-nav-temp-on-dark-current: hsl(0deg 0% 100% / 14%);
     --color-settings-nav-temp-on-dark-current-hover: hsl(0deg 0% 100% / 18%);
@@ -1844,76 +1834,17 @@
         hsl(20deg 72% 50% / 22%),
         hsl(24deg 80% 66% / 28%)
     );
-    /* I, Sage: soft mint green with a green accent. */
-    --color-settings-nav-temp-i-background: light-dark(
-        hsl(140deg 18% 92%),
-        hsl(150deg 12% 13%)
+    /* J, Heading navy: Zulip's navy, i.e. the left sidebar
+       heading text colour (--color-text-sidebar-heading) in the
+       light theme and the dark theme's navy surface (the dark
+       value of --color-kbd-background) in the dark theme. Its
+       icons and links use the dark theme's folder header blue
+       (the dark value of --color-folder-header). */
+    --color-settings-nav-temp-j-background: light-dark(
+        hsl(216deg 65% 20%),
+        hsl(211deg 29% 14%)
     );
-    --color-settings-nav-temp-i-header: light-dark(
-        hsl(140deg 18% 97%),
-        hsl(150deg 8% 16%)
-    );
-    --color-settings-nav-temp-i-icon: light-dark(
-        hsl(152deg 22% 38%),
-        hsl(148deg 20% 62%)
-    );
-    --color-settings-nav-temp-i-hover: light-dark(
-        hsl(152deg 40% 25% / 8%),
-        hsl(148deg 40% 75% / 9%)
-    );
-    --color-settings-nav-temp-i-accent: light-dark(
-        hsl(158deg 60% 33%),
-        hsl(150deg 45% 60%)
-    );
-    --color-settings-nav-temp-i-accent-text: light-dark(
-        hsl(160deg 65% 24%),
-        hsl(145deg 50% 78%)
-    );
-    --color-settings-nav-temp-i-accent-text-hover: light-dark(
-        hsl(160deg 70% 17%),
-        hsl(145deg 60% 86%)
-    );
-    --color-settings-nav-temp-i-focus-ring: light-dark(
-        hsl(158deg 60% 33% / 22%),
-        hsl(150deg 45% 60% / 28%)
-    );
-    /* J, Sunset: peach fading to rose, with a rose accent. */
-    --color-settings-nav-temp-j-top: light-dark(
-        hsl(30deg 92% 92%),
-        hsl(24deg 30% 17%)
-    );
-    --color-settings-nav-temp-j-bottom: light-dark(
-        hsl(345deg 72% 93%),
-        hsl(338deg 24% 15%)
-    );
-    --color-settings-nav-temp-j-header: light-dark(
-        hsl(30deg 92% 97%),
-        hsl(24deg 18% 16%)
-    );
-    --color-settings-nav-temp-j-icon: light-dark(
-        hsl(352deg 38% 48%),
-        hsl(350deg 40% 70%)
-    );
-    --color-settings-nav-temp-j-hover: light-dark(
-        hsl(350deg 70% 40% / 8%),
-        hsl(350deg 70% 80% / 10%)
-    );
-    --color-settings-nav-temp-j-accent: light-dark(
-        hsl(345deg 72% 52%),
-        hsl(345deg 85% 74%)
-    );
-    --color-settings-nav-temp-j-accent-text: light-dark(
-        hsl(345deg 70% 36%),
-        hsl(345deg 90% 84%)
-    );
-    --color-settings-nav-temp-j-accent-text-hover: light-dark(
-        hsl(345deg 75% 27%),
-        hsl(345deg 95% 90%)
-    );
-    --color-settings-nav-temp-j-focus-ring: light-dark(
-        hsl(345deg 72% 52% / 22%),
-        hsl(345deg 85% 74% / 28%)
-    );
+    --color-settings-nav-temp-j-icon: hsl(216deg 50% 75%);
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(
         hsl(229deg 12% 88%),
