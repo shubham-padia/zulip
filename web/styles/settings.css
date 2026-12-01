@@ -2214,6 +2214,35 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* The font size and line spacing steppers read as one input-like
+   control with square neutral buttons, matching the other inputs. */
+#settings_page .info-density-controls .button-group {
+    overflow: hidden;
+    background-color: var(--color-background-input);
+    border-color: var(--color-outline-input);
+    border-radius: 4px;
+
+    .info-density-button-container:is(:first-of-type, :last-of-type)
+        .info-density-button {
+        border-radius: 0;
+    }
+
+    .info-density-button {
+        background-color: transparent;
+
+        &:focus-visible {
+            outline: 2px solid var(--color-outline-focus);
+            outline-offset: -2px;
+        }
+    }
+
+    .display-value {
+        justify-content: center;
+        background-color: transparent;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
