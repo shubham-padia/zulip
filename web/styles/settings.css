@@ -3492,6 +3492,15 @@ label.preferences-radio-choice-label {
         }
     }
 
+    /* Selects inside table cells (e.g. a topic's visibility) size to
+       their options rather than the standard field width, so the
+       table keeps its other columns in view. */
+    .progressive-table-wrapper td select:is(.list_select, .settings_select) {
+        width: auto;
+        min-width: 9em;
+        max-width: 14em;
+    }
+
     .dropdown-widget-button {
         display: flex;
         align-items: center;
@@ -5885,8 +5894,10 @@ input.settings_text_input:disabled {
             & thead th {
                 /* 40px at 13px/1em */
                 height: 3.0769em;
-                /* 4px 16px at 13px/1em */
-                padding: 0.3077em 1.2308em;
+                /* Only the vertical padding changes, so each table
+                   keeps its own side padding. 4px at 13px/1em. */
+                padding-top: 0.3077em;
+                padding-bottom: 0.3077em;
                 background-color: var(--color-background-settings-overlay);
                 border-bottom-color: var(
                     --color-border-settings-table-temp-header-strong
@@ -5896,8 +5907,10 @@ input.settings_text_input:disabled {
             & td {
                 /* 52px at 15px/1em */
                 height: 3.4667em;
-                /* 12px 16px at 15px/1em */
-                padding: 0.8em 1.0667em;
+                /* 12px at 15px/1em; the side padding stays each
+                   table's own. */
+                padding-top: 0.8em;
+                padding-bottom: 0.8em;
                 border-top: 0;
             }
 
@@ -5909,26 +5922,6 @@ input.settings_text_input:disabled {
 
             tbody > tr:hover > td:not(.empty-table-message) {
                 background-color: var(--color-background-navigation-item-hover);
-            }
-        }
-    }
-}
-
-/* On narrow overlays the table styles keep the 8px side padding
-   that settings tables use there. */
-@container settings-overlay (width < $settings_overlay_sidebar_collapse_breakpoint) {
-    #settings_page {
-        #settings_overlay_container:has(#settings-table-style-temp-4:checked) &
-            .progressive-table-wrapper
-            .table-striped {
-            & thead th {
-                /* 4px 8px at 13px/1em */
-                padding: 0.3077em 0.6154em;
-            }
-
-            & td {
-                /* 10px 8px at 15px/1em */
-                padding: 0.6667em 0.5333em;
             }
         }
     }
