@@ -1673,6 +1673,10 @@
         hsl(0deg 0% 95%),
         hsl(0deg 0% 16%)
     );
+    --color-text-settings-table-empty: light-dark(
+        hsl(0deg 0% 40%),
+        hsl(0deg 0% 64%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)

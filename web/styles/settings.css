@@ -1144,6 +1144,13 @@ input[type="checkbox"] {
         th.actions {
             padding-right: 0.75em;
         }
+
+        /* A quiet, body-sized empty state instead of a large heading. */
+        td.empty-table-message {
+            padding: 2.5em 1em !important;
+            font-size: 1em;
+            color: var(--color-text-settings-table-empty);
+        }
     }
 }
 
