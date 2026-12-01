@@ -143,6 +143,36 @@
                     {{/unless}}
                 </ul>
             </div>
+            {{!-- TEMPORARY: settings nav background colour switcher for
+                 design review. The radios only drive CSS (via :has), the
+                 choice resets on reload, and the strings are deliberately
+                 untranslated. Remove this block and the matching
+                 .settings-nav-bg-temp rules once a colour is picked. --}}
+            <div class="settings-nav-bg-temp" role="radiogroup" aria-labelledby="settings-nav-bg-temp-label">
+                <span class="settings-nav-bg-temp-label" id="settings-nav-bg-temp-label">Sidebar colour (temporary)</span>
+                <div class="settings-nav-bg-temp-options">
+                    <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="A: App background (current)">
+                        <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-a" value="a" checked />
+                        <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                        <span class="settings-nav-bg-temp-letter">A</span>
+                    </label>
+                    <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="B: Content surface">
+                        <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-b" value="b" />
+                        <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                        <span class="settings-nav-bg-temp-letter">B</span>
+                    </label>
+                    <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="C: Navbar grey">
+                        <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-c" value="c" />
+                        <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                        <span class="settings-nav-bg-temp-letter">C</span>
+                    </label>
+                    <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="D: Compose box lavender">
+                        <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-d" value="d" />
+                        <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                        <span class="settings-nav-bg-temp-letter">D</span>
+                    </label>
+                </div>
+            </div>
         </div>
     </div>
     <div class="content-wrapper right">

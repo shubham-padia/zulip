@@ -1741,6 +1741,24 @@
         hsl(229deg 12% 90%),
         hsl(0deg 0% 100% / 9%)
     );
+    /* Settings restyle: nav background (TEMPORARY switcher). On
+       the tinted nav backgrounds (navbar grey, compose lavender),
+       the dark theme's opaque "active narrow" chip is nearly the
+       same lightness as the column, so the current row is raised
+       with a translucent white layer instead. */
+    --color-background-settings-nav-current-row-raised: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(0deg 0% 100% / 9%)
+    );
+    --color-background-settings-nav-current-row-raised-hover: light-dark(
+        hsl(0deg 0% 97%),
+        hsl(0deg 0% 100% / 12%)
+    );
+    /* The ring around the selected swatch's 20px circle. */
+    --color-outline-settings-nav-bg-swatch: light-dark(
+        hsl(0deg 0% 0% / 18%),
+        hsl(0deg 0% 100% / 22%)
+    );
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(
         hsl(229deg 12% 88%),

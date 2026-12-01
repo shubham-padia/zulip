@@ -2408,6 +2408,21 @@ label.preferences-radio-choice-label {
        as tall as the header, so the nav list below fits exactly. */
     --settings-overlay-subheader-height: var(--settings-overlay-header-height);
     --settings-overlay-frame-height: min(88vh, 51.25em);
+    /* Nav column colours. Option A of the TEMPORARY background
+       switcher (see .settings-nav-bg-temp below); the other
+       options override these. */
+    --settings-nav-background: var(--color-background);
+    --settings-nav-row-hover: var(--color-background-navigation-item-hover);
+    --settings-nav-row-current: var(--color-background-active-narrow-filter);
+    --settings-nav-row-current-hover: var(
+        --color-background-hover-narrow-filter
+    );
+    --settings-nav-row-current-ring: var(
+        --color-outline-settings-nav-current-row
+    );
+    --settings-nav-row-current-shadow: var(
+        --color-shadow-settings-nav-current-row
+    );
 
     height: var(--settings-overlay-frame-height);
     width: 97vw;
@@ -2444,7 +2459,7 @@ label.preferences-radio-choice-label {
         box-sizing: border-box;
         width: var(--settings-sidebar-width);
         height: 100%;
-        background-color: var(--color-background);
+        background-color: var(--settings-nav-background);
         border-right: 1px solid var(--color-border-settings-overlay);
 
         .tab-container {
@@ -2571,7 +2586,7 @@ label.preferences-radio-choice-label {
             cursor: pointer;
 
             &:hover {
-                background-color: var(--color-background-navigation-item-hover);
+                background-color: var(--settings-nav-row-hover);
             }
 
             /* The current row is raised like the left sidebar's
@@ -2579,17 +2594,15 @@ label.preferences-radio-choice-label {
                hairline ring and a soft shadow, with its label and
                icon in the brand colour. */
             &.active {
-                background-color: var(--color-background-active-narrow-filter);
+                background-color: var(--settings-nav-row-current);
                 box-shadow:
-                    0 0 0 1px var(--color-outline-settings-nav-current-row),
-                    0 1px 2px var(--color-shadow-settings-nav-current-row);
+                    0 0 0 1px var(--settings-nav-row-current-ring),
+                    0 1px 2px var(--settings-nav-row-current-shadow);
                 color: var(--color-text-settings-nav-current-row);
                 font-weight: 500;
 
                 &:hover {
-                    background-color: var(
-                        --color-background-hover-narrow-filter
-                    );
+                    background-color: var(--settings-nav-row-current-hover);
                 }
 
                 .sidebar-item-icon {
@@ -4943,4 +4956,159 @@ input.settings_text_input:disabled {
 .profile-field-choices .choice-row input.modal_text_input:disabled {
     opacity: var(--opacity-disabled-profile-field-choice-input);
     color: var(--color-text-default);
+}
+
+/* TEMPORARY: settings nav background colour switcher for design
+   review (see settings_overlay.hbs). Four radio swatches at the
+   foot of the nav list pick the nav column's background; each
+   option reuses an existing Zulip colour and retunes the row
+   hover / current-row chip so they still read on it. Remove this
+   whole block, the template block and the
+   --color-*-settings-nav-*-raised / swatch variables once a colour
+   is chosen, keeping the chosen option's values as the defaults
+   in the #settings_page block. */
+#settings_page {
+    /* B: the content surface (white / overlay grey), so the nav
+       and content read as one sheet split by the hairline. A white
+       chip would vanish, so the current row uses the brand subtle
+       tint instead of the raised chip. */
+    &:has(#settings-nav-bg-temp-b:checked) {
+        --settings-nav-background: var(--color-background-settings-overlay);
+        --settings-nav-row-current: var(
+            --color-background-brand-subtle-action-button
+        );
+        --settings-nav-row-current-hover: var(
+            --color-background-brand-subtle-action-button-hover
+        );
+        --settings-nav-row-current-ring: transparent;
+        --settings-nav-row-current-shadow: transparent;
+    }
+
+    /* C: the navbar's lighter grey. */
+    &:has(#settings-nav-bg-temp-c:checked) {
+        --settings-nav-background: var(--color-background-navbar);
+        --settings-nav-row-current: var(
+            --color-background-settings-nav-current-row-raised
+        );
+        --settings-nav-row-current-hover: var(
+            --color-background-settings-nav-current-row-raised-hover
+        );
+    }
+
+    /* D: the compose box's lavender, a faint brand-family tint. */
+    &:has(#settings-nav-bg-temp-d:checked) {
+        --settings-nav-background: var(--color-compose-box-background);
+        --settings-nav-row-current: var(
+            --color-background-settings-nav-current-row-raised
+        );
+        --settings-nav-row-current-hover: var(
+            --color-background-settings-nav-current-row-raised-hover
+        );
+    }
+
+    /* Pinned to the foot of the scrolling nav list, on the nav
+       colour so rows scroll under it. */
+    .settings-nav-bg-temp {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375em; /* 6px at 16px/1em */
+        /* 8px 18px 10px at 16px/1em: the label lines up with the
+           nav row text inset. */
+        padding: 0.5em 1.125em 0.625em;
+        background-color: var(--settings-nav-background);
+        border-top: 1px solid var(--color-border-settings-subsection-divider);
+    }
+
+    .settings-nav-bg-temp-label {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1.2308;
+        font-weight: 500;
+        color: var(--color-text-settings-secondary);
+    }
+
+    .settings-nav-bg-temp-options {
+        display: flex;
+        gap: 0.75em; /* 12px at 16px/1em */
+    }
+
+    .settings-nav-bg-temp-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.25em; /* 4px at 16px/1em */
+        margin: 0;
+        cursor: pointer;
+
+        & input[type="radio"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: 0;
+            padding: 0;
+            opacity: 0;
+            appearance: none;
+            pointer-events: none;
+        }
+    }
+
+    .settings-nav-bg-temp-swatch {
+        box-sizing: border-box;
+        width: 1.25em; /* 20px at 16px/1em */
+        height: 1.25em;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px var(--color-outline-settings-nav-bg-swatch);
+    }
+
+    .settings-nav-bg-temp-letter {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1;
+        font-weight: 500;
+        color: var(--color-text-settings-secondary);
+    }
+
+    /* Each swatch shows its option's colour in the current theme. */
+    #settings-nav-bg-temp-a + .settings-nav-bg-temp-swatch {
+        background-color: var(--color-background);
+    }
+
+    #settings-nav-bg-temp-b + .settings-nav-bg-temp-swatch {
+        background-color: var(--color-background-settings-overlay);
+    }
+
+    #settings-nav-bg-temp-c + .settings-nav-bg-temp-swatch {
+        background-color: var(--color-background-navbar);
+    }
+
+    #settings-nav-bg-temp-d + .settings-nav-bg-temp-swatch {
+        background-color: var(--color-compose-box-background);
+    }
+
+    .settings-nav-bg-temp-option:hover .settings-nav-bg-temp-swatch {
+        box-shadow:
+            inset 0 0 0 1px var(--color-outline-settings-nav-bg-swatch),
+            0 0 0 2px var(--settings-nav-background),
+            0 0 0 3px var(--color-outline-settings-nav-bg-swatch);
+    }
+
+    /* The selected swatch gets a brand ring, set off from the
+       circle by a gap in the nav colour. */
+    .settings-nav-bg-temp-option input:checked + .settings-nav-bg-temp-swatch {
+        box-shadow:
+            inset 0 0 0 1px var(--color-outline-settings-nav-bg-swatch),
+            0 0 0 2px var(--settings-nav-background),
+            0 0 0 4px var(--color-outline-settings-input-focus);
+    }
+
+    .settings-nav-bg-temp-option input:checked ~ .settings-nav-bg-temp-letter {
+        color: var(--color-text-settings-nav-current-row);
+    }
+
+    .settings-nav-bg-temp-option
+        input:focus-visible
+        + .settings-nav-bg-temp-swatch {
+        outline: 2px solid var(--color-outline-settings-input-focus);
+        outline-offset: 4px;
+    }
 }
