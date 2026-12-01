@@ -497,11 +497,11 @@
         right: calc(var(--left-sidebar-right-margin) - 4px);
     }
 
-    /* The gap to the message column matches the left panel's, and
-       the right gutter holds the scrollbar. */
+    /* The gaps to the message column and to the window's edge match
+       the left panel's. */
     .app-main .column-right .right-sidebar::before {
         left: 8px;
-        right: 8px;
+        right: 4px;
     }
 
     /* The zoomed-in topic and conversation lists show on the panel

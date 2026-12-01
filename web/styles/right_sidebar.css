@@ -805,9 +805,9 @@
    touches the panel's edge. The filter field starts at the rows'
    left edge. */
 :root.rs-sidebar-floating #right-sidebar {
-    /* The panel's right gutter already keeps rows clear of the
-       scrollbar. */
-    --width-simplebar-scroll-hover: 12px;
+    /* Rows end 4px short of the panel's right edge, as they do on
+       the left panel. */
+    --width-simplebar-scroll-hover: 8px;
 
     .right-sidebar-items {
         padding-left: 7px;
@@ -819,14 +819,13 @@
 }
 
 /* With the attached top bar, the floating panel holds the top bar's
-   buttons. They step in from the window's edge, so that the toggle
-   sits over the column of the menu buttons below it, rather than
-   against the panel's edge. */
+   buttons. The last button ends at the panel's edge, so that its
+   icon sits 10px in from the edge, as far as from the panel's top. */
 :root.rs-sidebar-floating.rs-topbar-attached
     body:not(.hide-right-sidebar)
     .header-main
     .column-right {
     @container header-container (width >= $cq_xl_min) {
-        padding-right: 6px;
+        padding-right: 4px;
     }
 }
