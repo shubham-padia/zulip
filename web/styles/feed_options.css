@@ -123,7 +123,7 @@
    message list adds `slow_fade` or `fast_fade` to the row's marker
    as it removes the row's `unread` class.
 
-   - Dot: a small accent dot at the right end of the message's first
+   - Dot: an accent dot at the right end of the message's first
      line, after the time. That end is the same column on every row,
      with or without a sender line, and nothing else ever sits
      there: the left side holds the avatar, or the EDITED notice on
@@ -164,7 +164,7 @@
 
 :root.rs-unread-dot:is(.rs-feed-seamless, .rs-feed-cards, .rs-feed-bubbles)
     .message-feed {
-    --feed-unread-dot-size: 6px;
+    --feed-unread-dot-size: 7px;
 
     /* Room for the dot after the time, on every row, so that times
        line up whether or not a message is unread. */
