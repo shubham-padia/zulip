@@ -6,9 +6,6 @@
     min-height: 100vh;
 
     #inbox-pane {
-        /* Two 30px action buttons. */
-        --width-inbox-row-actions: 3.75em;
-
         max-width: 100%;
         display: flex;
         flex-direction: column;
@@ -457,13 +454,6 @@
                 display: flex;
                 flex: 1 1 auto;
                 min-width: 0;
-
-                /* Rows with no action buttons, like direct messages
-                   and folders, keep the buttons' space empty, so
-                   that every count lines up in one column. */
-                &:only-child {
-                    padding-right: var(--width-inbox-row-actions);
-                }
             }
 
             .inbox-left-part {
@@ -524,16 +514,30 @@
             }
         }
 
-        /* The action buttons sit at the row's right end, in a
-           column as wide as the two buttons a row can have, so the
-           counts left of them line up on every row. */
+        /* The action buttons sit at the row's right end, after the
+           count. At rest, a row shows only the markers for a
+           visibility policy that is set, so that no empty column of
+           buttons holds the counts away from the row's end. Hovering
+           or focusing the row, or opening one of its menus, shows
+           the rest. On touch screens, where there is no hover, the
+           buttons keep their place. */
         .inbox-right-part-wrapper {
             flex: none;
-            width: var(--width-inbox-row-actions);
 
             .inbox-right-part {
                 display: flex;
                 justify-content: flex-end;
+            }
+        }
+
+        @media (hover: hover) {
+            #inbox-list
+                :is(.inbox-row, .inbox-header):not(:hover, :focus-within)
+                :is(
+                    .inbox-action-button,
+                    .inbox-row-visibility-policy-inherit
+                ):not([class*="-popover-visible"]) {
+                display: none;
             }
         }
 
