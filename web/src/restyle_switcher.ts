@@ -31,6 +31,16 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "feed",
+        label: "Message feed",
+        options: [
+            ["seamless", "Seamless"],
+            ["cards", "Cards"],
+            ["bubbles", "Bubbles"],
+            ["current", "Current"],
+        ],
+    },
+    {
         key: "sidebar",
         label: "Sidebars",
         options: [

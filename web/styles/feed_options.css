@@ -1,0 +1,282 @@
+/* Message feed design options: how recipient groups, their headers
+   and the messages in them are framed inside the message column.
+
+   - Seamless: groups run edge to edge of the column with no side
+     borders; each recipient header is a full-width band with a
+     hairline above and below it.
+   - Cards: each group is a rounded card inset from the column
+     edges, with one hairline around it and a soft shadow below.
+   - Bubbles: each message is a rounded tile, under a floating
+     rounded recipient header.
+   - Current: the earlier treatment, with no rules here.
+
+   Every option keeps the recipient header colors from the `header`
+   option: these rules only change the header's frame, never its
+   background or its bottom border color. */
+
+:root:is(.rs-feed-seamless, .rs-feed-cards, .rs-feed-bubbles) {
+    /* The space above each recipient header, which is also the space
+       between groups and the space above a sticky header. */
+    --feed-group-gap: 0px;
+    /* Vertical padding around the message fill in each message row,
+       and in the first and last rows of a group. */
+    --feed-row-gap: 0px;
+    --feed-first-row-gap: 0.3125em; /* 5px at 16px/1em */
+    --feed-last-row-gap: 0.5em; /* 8px at 16px/1em */
+
+    #top-of-feed-gutter {
+        height: var(--feed-group-gap);
+    }
+
+    #top-of-feed-loading-indicator {
+        top: calc(var(--navbar-fixed-height) + var(--feed-group-gap) / 2);
+    }
+
+    /* The first recipient header brings its own gap, so it overlaps
+       the gutter rather than stacking a second gap under it. A
+       header at the top of the feed then sits the same distance
+       below the column's top edge as a sticky header does. */
+    #message-lists-container {
+        margin-top: calc(-1 * var(--feed-group-gap));
+    }
+
+    .message-feed {
+        .recipient_row {
+            margin-bottom: 0;
+        }
+
+        .message_header,
+        .message_header.sticky_header {
+            /* Nothing to cover: groups don't overlap. */
+            box-shadow: none;
+
+            .message-header-contents {
+                margin-top: 0;
+            }
+        }
+
+        .message_row {
+            border-inline: 0;
+        }
+
+        .messagebox {
+            padding-block: var(--feed-row-gap);
+        }
+
+        .recipient_row .message_header + .message_row .messagebox {
+            padding-top: var(--feed-first-row-gap);
+        }
+
+        .recipient_row .message_row:last-of-type {
+            border-bottom: 0;
+            border-radius: 0;
+
+            .messagebox {
+                padding-bottom: var(--feed-last-row-gap);
+                border-radius: 0;
+            }
+        }
+
+        /* The selected message is marked by its fill alone; an
+           outline would draw a second frame inside the group's. */
+        .selected_message .messagebox-content {
+            outline: 0;
+            background-color: var(--color-background-feed-selected-message);
+        }
+
+        /* The unread marker is a short rounded bar in the gutter left
+           of the message fill, as tall as the fill less a little at
+           each end, so that it never touches a border and each unread
+           message gets its own bar. */
+        .unread_marker {
+            margin-left: 0;
+            position: relative;
+            left: 2px;
+        }
+
+        .message_unread_marker {
+            padding-block: calc(var(--feed-row-gap) + 3px);
+        }
+
+        .recipient_row .message_header + .message_row .message_unread_marker {
+            padding-top: calc(var(--feed-first-row-gap) + 3px);
+        }
+
+        .recipient_row .message_row:last-of-type .message_unread_marker {
+            padding-bottom: calc(var(--feed-last-row-gap) + 3px);
+        }
+
+        .message_row .unread-marker-fill {
+            width: 3px;
+            height: 100%;
+            border-radius: 9999px;
+            background: var(--color-unread-marker);
+        }
+
+        /* Each unread message has its own bar, so no bar runs
+           through a date divider. */
+        .message_divider_unread_marker {
+            visibility: hidden;
+        }
+
+        /* Date dividers span exactly the width of the message fills. */
+        .message_feed_divider {
+            margin-inline: 6px 8px;
+        }
+
+        .bookend {
+            margin-inline: 8px;
+        }
+    }
+}
+
+:root.rs-feed-seamless {
+    .message-feed {
+        /* Messages sit straight on the column. */
+        --color-background-stream-message-content: var(--color-background);
+        --color-background-private-message-content: var(--color-background);
+
+        .message_header .message-header-contents {
+            border-inline-width: 0;
+            border-top-color: var(--color-border-feed);
+            border-radius: 0;
+        }
+    }
+
+    /* With no gap above the headers, the loading line runs just
+       under the column's top edge, over the sticky header. */
+    #top-of-feed-loading-indicator {
+        top: calc(var(--navbar-fixed-height) + 2px);
+    }
+}
+
+:root.rs-feed-cards {
+    --feed-group-gap: 0.5em; /* 8px at 16px/1em */
+
+    .message-feed {
+        --color-background-stream-message-content: var(
+            --color-background-feed-card
+        );
+        --color-background-private-message-content: var(
+            --color-background-feed-card
+        );
+
+        /* The header's box spans the column, so that a sticky header
+           covers what scrolls under it beside and around its rounded
+           corners. Its top gap is transparent, so the shadow of the
+           card above shows; when the header is sticky, the gutter
+           under that gap covers what scrolls there. */
+        .message_header {
+            padding: var(--feed-group-gap) var(--feed-group-gap) 0;
+            background: linear-gradient(
+                transparent var(--feed-group-gap),
+                var(--color-background) var(--feed-group-gap)
+            );
+
+            .message-header-contents {
+                border-top-color: var(--color-border-feed);
+                border-inline-color: var(--color-border-feed);
+                border-radius: 10px 10px 0 0;
+            }
+        }
+
+        .message_row {
+            margin-inline: var(--feed-group-gap);
+            border-inline: 1px solid var(--color-border-feed);
+        }
+
+        .recipient_row .message_row:last-of-type {
+            border-bottom: 1px solid var(--color-border-feed);
+            border-radius: 0 0 10px 10px;
+            box-shadow:
+                0 1px 2px var(--color-shadow-feed-card),
+                0 3px 8px -4px var(--color-shadow-feed-card);
+        }
+    }
+}
+
+:root.rs-feed-bubbles {
+    --feed-group-gap: 0.75em; /* 12px at 16px/1em */
+    --feed-row-gap: 1px;
+    --feed-first-row-gap: 1px;
+    --feed-last-row-gap: 1px;
+
+    .message-feed {
+        /* Raised recipient headers, and message tiles a step off the
+           column. Data previews inside a tile fade into its color. */
+        --color-background-message-header: var(--color-background-feed-pill);
+        --color-background-private-message-header: var(
+            --color-background-feed-pill
+        );
+        --color-background-stream-message-content: var(
+            --color-background-feed-tile
+        );
+        --color-background-private-message-content: var(
+            --color-background-feed-tile
+        );
+
+        /* The header floats over the column, aligned with the tiles;
+           the strip below it covers tiles scrolling under it. */
+        .message_header {
+            padding: var(--feed-group-gap) 8px 0.25em;
+
+            .message-header-contents {
+                border: 1px solid var(--color-border-feed);
+                border-radius: 8px;
+                box-shadow: 0 1px 2px var(--color-shadow-feed-card);
+            }
+        }
+
+        /* The tile carries the row's color, so that mentions stay
+           marked; the row itself is the column. */
+        .message_row {
+            --feed-tile: var(--color-background-feed-tile);
+
+            background-color: transparent;
+
+            &.direct_mention {
+                --feed-tile: var(--color-background-direct-mention);
+            }
+
+            &.group_mention {
+                --feed-tile: var(--color-background-group-mention);
+            }
+        }
+
+        .messagebox-content {
+            border-radius: 10px;
+            background-color: var(--feed-tile);
+        }
+
+        /* Hover and selection tint the tile's own color. */
+        @media (hover: hover) {
+            .message_row:not(.selected_message)
+                .messagebox:hover
+                .messagebox-content {
+                background-color: var(--feed-tile);
+                background-image: linear-gradient(
+                    var(--color-background-message-hover),
+                    var(--color-background-message-hover)
+                );
+            }
+        }
+
+        .selected_message .messagebox-content {
+            background-color: var(--feed-tile);
+            background-image: linear-gradient(
+                var(--color-background-feed-selected-message),
+                var(--color-background-feed-selected-message)
+            );
+        }
+    }
+
+    /* Keep the gradient header's top highlight under the shadow. */
+    &.rs-header-gradient
+        .message-feed
+        .message_header
+        .message-header-contents {
+        box-shadow:
+            inset 0 1px 0 var(--color-recipient-bar-highlight),
+            0 1px 2px var(--color-shadow-feed-card);
+    }
+}

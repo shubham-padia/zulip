@@ -943,6 +943,31 @@
         hsl(226deg 55% 52% / 5%),
         hsl(226deg 70% 74% / 6%)
     );
+    /* Message feed design options (feed_options.css). */
+    --color-background-feed-selected-message: light-dark(
+        hsl(226deg 55% 52% / 9%),
+        hsl(226deg 70% 74% / 10%)
+    );
+    --color-border-feed: light-dark(
+        hsl(228deg 40% 20% / 11%),
+        hsl(0deg 0% 100% / 7%)
+    );
+    --color-shadow-feed-card: light-dark(
+        hsl(228deg 40% 30% / 8%),
+        hsl(0deg 0% 0% / 35%)
+    );
+    --color-background-feed-card: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(230deg 12% 15.5%)
+    );
+    --color-background-feed-tile: light-dark(
+        hsl(228deg 33% 97%),
+        hsl(230deg 12% 16.5%)
+    );
+    --color-background-feed-pill: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(230deg 12% 19.5%)
+    );
     --color-selected-gif-in-grid-picker: light-dark(
         hsl(217deg 75% 59%),
         hsl(217deg 95% 59%)
