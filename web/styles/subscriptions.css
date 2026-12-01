@@ -2212,3 +2212,24 @@
         margin-top: 0.75em;
     }
 }
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Channel colour row: a plain subtle neutral action button with
+       a small rounded swatch, instead of a bordered button with an
+       edge-to-edge colour block. */
+    .stream-settings-color-selector {
+        border: none;
+        /* 8px at 16px/1em */
+        gap: 0.5em;
+    }
+
+    .stream-settings-color-preview {
+        flex: none;
+        /* 16px at 16px/1em */
+        width: 1em;
+        height: 1em;
+        margin: 0;
+        border-radius: 4px;
+        box-shadow: inset 0 0 0 1px var(--color-border-two-pane-settings-swatch);
+    }
+}
