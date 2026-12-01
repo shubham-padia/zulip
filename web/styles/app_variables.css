@@ -1655,6 +1655,11 @@
         hsl(0deg 0% 57%),
         hsl(0deg 0% 52%)
     );
+    /* Settings restyle: form controls */
+    --color-border-settings-radio-divider: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 100% / 7%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)

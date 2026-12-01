@@ -2174,6 +2174,46 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Radio groups (emoji theme, user list style and default avatar)
+   become one input-like box: rows separated by hairlines, a row
+   hover like a sidebar row, and radios in the brand colour. */
+#settings_page {
+    .settings-highlight-box:is(
+        .emojiset_choices,
+        .user_list_style_values,
+        .default_avatar_source_values
+    ) {
+        padding: 0;
+        overflow: hidden;
+        background-color: var(--color-background-input);
+        border-color: var(--color-outline-input);
+        border-radius: 4px;
+    }
+
+    label.preferences-radio-choice-label {
+        /* 7px 10px at 16px/1em */
+        padding: 0.4375em 0.625em;
+        border-bottom-color: var(--color-border-settings-radio-divider);
+        cursor: pointer;
+
+        &:not(:has(input:disabled)):hover {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        & input[type="radio"] {
+            accent-color: var(--color-background-brand-solid-action-button);
+
+            &:focus:not(:focus-visible) {
+                outline: none;
+            }
+        }
+    }
+
+    .user_list_style_values .preferences-radio-choice-label {
+        margin-right: 0;
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
