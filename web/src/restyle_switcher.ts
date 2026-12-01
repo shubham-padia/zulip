@@ -70,6 +70,14 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "counts",
+        label: "Sidebar counts",
+        options: [
+            ["quiet", "Quiet"],
+            ["accent", "Accent"],
+        ],
+    },
+    {
         key: "topbar",
         label: "Top bar",
         options: [

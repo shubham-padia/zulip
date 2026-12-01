@@ -754,3 +754,22 @@
         letter-spacing: var(--letter-spacing-sidebar-name, normal);
     }
 }
+
+/* Unread count options for both sidebars. With quiet counts, every
+   count is a neutral number at medium weight, so that a list of
+   conversations with unread messages does not fill with accent
+   color. Only counts of mentions keep the accent. The accent option
+   keeps the counts in app_components.css as they are. */
+:root.rs-counts-quiet {
+    :is(#left-sidebar, #right-sidebar, .condensed-views-popover-menu)
+        .unread_count:not(.quiet-count) {
+        color: var(--color-unread-counter-sidebar-normal);
+        font-weight: 500;
+    }
+
+    :is(#left-sidebar, .condensed-views-popover-menu)
+        :is(.top_left_mentions, .views-popover-menu-mentions)
+        .unread_count.normal-count {
+        color: var(--color-unread-counter-sidebar-prominent);
+    }
+}
