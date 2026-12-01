@@ -1154,6 +1154,55 @@ input[type="checkbox"] {
     }
 }
 
+/* The Users / Imported / Deactivated / Invitations, bot and export list
+   switchers inside settings sections use the look of Zulip's tab picker:
+   a tinted track with the selected tab raised on a white chip. */
+#settings_page .settings-section .tab-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap-tab-picker);
+    /* The top margin is left to the per-section rules, which space the
+       bot switcher away from the "Add a new bot" button above it. */
+    margin-right: 0;
+    margin-bottom: 0.5em;
+    margin-left: 0;
+    padding: 1px;
+    border-radius: 5px;
+    background-color: var(--color-background-tab-picker-container);
+
+    .ind-tab {
+        margin: 0;
+        padding: 3px 12px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background-color: transparent;
+        color: inherit;
+
+        &:not(.selected, .disabled):hover {
+            background-color: var(
+                --color-background-tab-picker-tab-option-hover
+            );
+        }
+
+        &:not(.selected, .disabled):active {
+            background-color: var(
+                --color-background-tab-picker-tab-option-active
+            );
+        }
+
+        &.selected {
+            border-color: var(--color-outline-tab-picker-tab-option);
+            background-color: var(--color-background-tab-picker-selected-tab);
+            color: inherit;
+        }
+
+        &.disabled {
+            border-color: transparent;
+            color: var(--color-text-tab-switcher-ind-tab-disabled);
+        }
+    }
+}
+
 /* Table toolbars: the title and the filters, dropdowns and "add" buttons
    sit on one centred row with even gaps, and the row keeps a consistent
    distance from the table below it, also when it wraps on narrow screens. */
