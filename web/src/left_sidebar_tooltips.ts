@@ -279,4 +279,28 @@ export function initialize(): void {
             instance.destroy();
         },
     });
+
+    tippy.delegate("body", {
+        target: "#left-sidebar .sidebar-topic-name-inner",
+        delay: LONG_HOVER_DELAY,
+        appendTo: () => document.body,
+        onShow(instance) {
+            // Topic names that wrap to two lines are cut only past the
+            // second line; this shows the full name of a topic cut at
+            // one line.
+            const topic_name_element = instance.reference;
+            assert(topic_name_element instanceof HTMLElement);
+
+            if (topic_name_element.offsetWidth < topic_name_element.scrollWidth) {
+                const topic_name = topic_name_element.textContent ?? "";
+                instance.setContent(topic_name);
+                return undefined;
+            }
+
+            return false;
+        },
+        onHidden(instance) {
+            instance.destroy();
+        },
+    });
 }
