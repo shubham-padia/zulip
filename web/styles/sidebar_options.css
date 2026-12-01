@@ -97,6 +97,19 @@
         }
     }
 
+    /* The filter icons sit in the column of the row icons and
+       avatars below them, and the filter text starts where the row
+       names start. */
+    #left-sidebar-search {
+        --input-icon-starting-offset: 1em; /* 16px at 16px/1em */
+        --input-icon-content-gap: 0.5em; /* 8px at 16px/1em */
+    }
+
+    #userlist-header {
+        --input-icon-starting-offset: 0.8125em; /* 13px at 16px/1em */
+        --input-icon-content-gap: 1em; /* 16px at 16px/1em */
+    }
+
     /* The filter inputs are soft fields until they are in use. */
     #left-sidebar-search,
     #userlist-header {
