@@ -2311,6 +2311,21 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Field hints sit a step smaller than their labels, in the muted
+   hint colour, so a label, its hint and its input read as one
+   group. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    .settings-profile-user-field-hint,
+    .settings-field-hint {
+        color: var(--color-text-settings-field-hint);
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        line-height: 1.3;
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
