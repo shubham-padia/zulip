@@ -807,7 +807,7 @@
 :root.rs-sidebar-floating #right-sidebar {
     /* Rows end 4px short of the panel's right edge, as they do on
        the left panel. */
-    --width-simplebar-scroll-hover: 8px;
+    --width-simplebar-scroll-hover: 12px;
 
     .right-sidebar-items {
         padding-left: 7px;
@@ -815,6 +815,12 @@
 
     #userlist-header {
         padding-left: 0;
+    }
+
+    /* The filter's menu button ends at the rows' right edge, as the
+       left panel's does. */
+    #buddy-list-menu-icon {
+        margin-right: 0;
     }
 }
 
@@ -826,6 +832,6 @@
     .header-main
     .column-right {
     @container header-container (width >= $cq_xl_min) {
-        padding-right: 4px;
+        padding-right: 8px;
     }
 }

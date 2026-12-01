@@ -510,7 +510,7 @@
        the left panel's. */
     .app-main .column-right .right-sidebar::before {
         left: 8px;
-        right: 4px;
+        right: 8px;
     }
 
     /* The zoomed-in topic and conversation lists show on the panel
