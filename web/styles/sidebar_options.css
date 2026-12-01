@@ -57,6 +57,15 @@
         --color-sidebar-action-hover: var(--color-text-sidebar-row);
         --box-shadow-sidebar-sticky-header-drop: 0 1px 0
             var(--color-border-sidebar-sticky);
+        /* The surface that sticky headers sit on, and a frosted
+           version of it for headers that are stuck while content
+           scrolls under them. */
+        --color-background-sidebar-surface: var(--color-background);
+        --color-background-sidebar-sticky: color-mix(
+            in srgb,
+            var(--color-background-sidebar-surface) 85%,
+            transparent
+        );
     }
 
     /* Rows and section headers share one corner radius. */
@@ -209,8 +218,10 @@
 :root.rs-sidebar-floating {
     #left-sidebar,
     #right-sidebar {
-        --color-background-sidebar-sticky: var(
-            --color-background-sidebar-panel-sticky
+        --color-background-sidebar-surface: color-mix(
+            in srgb,
+            var(--color-sidebar-panel-tint) 58%,
+            var(--color-background)
         );
     }
 
@@ -267,8 +278,10 @@
 :root.rs-sidebar-cards {
     #left-sidebar,
     #right-sidebar {
-        --color-background-sidebar-sticky: var(
-            --color-background-sidebar-card-sticky
+        --color-background-sidebar-surface: color-mix(
+            in srgb,
+            var(--color-sidebar-card-tint) 60%,
+            var(--color-background)
         );
     }
 

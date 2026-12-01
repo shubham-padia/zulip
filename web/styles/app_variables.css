@@ -1196,22 +1196,21 @@
         hsl(228deg 25% 40% / 16%),
         hsl(228deg 30% 90% / 16%)
     );
-    /* Sticky headers only fill in while content scrolls under them. */
-    --color-background-sidebar-sticky: light-dark(
-        hsl(228deg 33% 96% / 80%),
-        hsl(232deg 14% 8.5% / 80%)
-    );
     --color-border-sidebar-sticky: light-dark(
         hsl(228deg 25% 40% / 10%),
         hsl(228deg 30% 90% / 9%)
     );
-    --color-background-sidebar-panel: light-dark(
-        hsl(0deg 0% 100% / 58%),
-        hsl(232deg 14% 15% / 55%)
+    /* The floating panel and the cards are a tint at a fixed
+       strength, so that a sticky header can mix the same tint into
+       the canvas color and match them. */
+    --color-sidebar-panel-tint: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(232deg 14% 15%)
     );
-    --color-background-sidebar-panel-sticky: light-dark(
-        hsl(0deg 0% 100% / 80%),
-        hsl(232deg 14% 15% / 85%)
+    --color-background-sidebar-panel: color-mix(
+        in srgb,
+        var(--color-sidebar-panel-tint) 58%,
+        transparent
     );
     --color-border-sidebar-panel: light-dark(
         hsl(228deg 30% 30% / 9%),
@@ -1221,13 +1220,14 @@
         hsl(228deg 30% 25% / 8%),
         hsl(0deg 0% 0% / 35%)
     );
-    --color-background-sidebar-card: light-dark(
-        hsl(0deg 0% 100% / 60%),
-        hsl(232deg 14% 16% / 60%)
+    --color-sidebar-card-tint: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(232deg 14% 16%)
     );
-    --color-background-sidebar-card-sticky: light-dark(
-        hsl(0deg 0% 100% / 85%),
-        hsl(232deg 14% 16% / 88%)
+    --color-background-sidebar-card: color-mix(
+        in srgb,
+        var(--color-sidebar-card-tint) 60%,
+        transparent
     );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
