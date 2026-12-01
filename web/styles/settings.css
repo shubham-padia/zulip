@@ -1712,6 +1712,7 @@ label.preferences-radio-choice-label {
         }
 
         & h1 {
+            min-width: 0;
             margin: 0;
             text-align: center;
             /* 16px at 15px/1em */
