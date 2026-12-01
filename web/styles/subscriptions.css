@@ -1802,23 +1802,29 @@
     }
 }
 
-/* ===== Settings restyle ("Tidy"): channel and group settings overlays =====
+/* ===== Settings restyle: channel and group settings overlays =====
    These rules restyle #subscription_overlay and #groups_overlay with
    Zulip's newer components (tab picker, icon buttons, action buttons,
-   left-sidebar style rows). The ID scope keeps them from leaking into
-   other overlays and lets them win over the legacy rules above
-   without !important. */
+   left-sidebar style rows) and a few brand accents. The ID scope
+   keeps them from leaking into other overlays and lets them win over
+   the legacy rules above without !important. */
 :is(#subscription_overlay, #groups_overlay) {
-    /* Overlay frame: white surface, 8px radius, soft shadow. */
+    /* Overlay frame: a little smaller than before, with a 10px radius
+       and a soft layered shadow (hairline ring, close shadow, wide
+       ambient drop). */
     .two-pane-settings-container {
+        max-width: 1000px;
+        height: 88%;
+        max-height: 820px;
         background-color: var(--color-background-two-pane-settings);
-        border-radius: 8px;
+        border-radius: 10px;
         box-shadow:
             0 0 0 1px var(--color-shadow-two-pane-settings-ring),
-            0 12px 40px var(--color-shadow-two-pane-settings-drop);
+            0 2px 6px var(--color-shadow-two-pane-settings-near),
+            0 24px 56px -8px var(--color-shadow-two-pane-settings-drop);
     }
 
-    /* Header: sentence case, not shouty, title on the left. */
+    /* Header: sentence case title on the left, not shouty. */
     .two-pane-settings-header {
         text-transform: none;
         font-weight: 600;
@@ -1826,6 +1832,7 @@
         font-size: 1.0667em;
         background-color: var(--color-background-two-pane-settings);
         border-bottom: 1px solid var(--color-border-two-pane-settings);
+        /* 8px at 16px/1em */
         padding-right: 0.5em;
 
         .subscriptions-title,
@@ -1844,7 +1851,7 @@
             /* 32px at 16px/1em */
             width: 2em;
             height: 2em;
-            border-radius: 4px;
+            border-radius: 6px;
             color: var(--color-text-neutral-icon-button);
 
             &:hover {
@@ -1882,12 +1889,13 @@
        Your groups/All groups/Roles, the sort toggle, and the
        General/Personal/Subscribers and General/Members/Permissions
        tabs) is drawn as Zulip's tab picker: a tinted track with the
-       selected tab raised on a white, outlined chip. */
+       selected tab raised on a white, outlined chip, its label in the
+       brand colour. */
     .tab-switcher {
         box-sizing: border-box;
         gap: var(--grid-gap-tab-picker);
-        padding: 1px;
-        border-radius: 5px;
+        padding: 2px;
+        border-radius: 6px;
         background-color: var(--color-background-tab-picker-container);
 
         .ind-tab {
@@ -1912,7 +1920,7 @@
             }
 
             &.selected {
-                color: var(--color-text-default);
+                color: var(--color-text-brand-subtle-action-button);
                 background-color: var(
                     --color-background-tab-picker-selected-tab
                 );
@@ -1933,6 +1941,11 @@
 }
 
 @media (width < $md_min) {
+    /* On narrow screens, use nearly the full height again. */
+    :is(#subscription_overlay, #groups_overlay) .two-pane-settings-container {
+        height: 95%;
+    }
+
     /* On narrow screens the detail pane is the full overlay width,
        so let the General/Personal/Subscribers/Permissions tabs size
        to their labels instead of overflowing the pane. */
@@ -1950,29 +1963,30 @@
         border-bottom: none;
 
         .list-toggler-container {
-            /* 10px 10px 0 at 16px/1em */
-            padding: 0.625em 0.625em 0;
+            /* 12px 12px 0 at 16px/1em */
+            padding: 0.75em 0.75em 0;
             gap: 0.375em;
         }
     }
 
-    /* Create (+) button as a solid brand action button. */
+    /* Create (+) button: a quiet brand square, the same height as
+       the tab picker beside it. */
     .two-pane-settings-plus-button {
         border: none;
-        border-radius: 4px;
-        background-color: var(--color-background-brand-solid-action-button);
-        color: var(--color-text-brand-solid-action-button);
+        border-radius: 6px;
+        background-color: var(--color-background-brand-subtle-action-button);
+        color: var(--color-text-brand-subtle-action-button);
 
         &:hover {
             border: none;
             background-color: var(
-                --color-background-brand-solid-action-button-hover
+                --color-background-brand-subtle-action-button-hover
             );
         }
 
         &:active {
             background-color: var(
-                --color-background-brand-solid-action-button-active
+                --color-background-brand-subtle-action-button-active
             );
         }
 
@@ -1983,29 +1997,108 @@
 
     .stream_name_search_section,
     .group_name_search_section {
+        /* 8px 12px 10px at 16px/1em */
+        padding: 0.5em 0.75em 0.625em;
+        align-items: center;
         border-bottom-color: var(--color-border-two-pane-settings);
     }
 
-    /* List rows: compact, hairline separated, with the left
-       sidebar's hover colour and a soft brand tint when selected. */
+    /* Filter input: a 32px Zulip input with the clear (x) button
+       drawn inside its right edge. */
+    #search_stream_name,
+    #search_group_name {
+        grid-column: search-input-start / clear-search-end;
+        grid-row: 1;
+        box-sizing: border-box;
+        /* 32px at 15px/1em */
+        height: 2.1334em;
+        /* 15px at 16px/1em */
+        font-size: 0.9375em;
+        opacity: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        /* 10px at 15px/1em */
+        padding-left: 0.6667em;
+        color: var(--color-text-input);
+        background-color: var(--color-background-input);
+        border: 1px solid var(--color-outline-input);
+        border-radius: 6px;
+        box-shadow: none;
+        transition: 0.1s linear;
+        transition-property: border-color, box-shadow;
+
+        &:hover {
+            border-color: var(--color-outline-input-hover);
+        }
+
+        &:focus {
+            border-color: var(--color-outline-input-focus);
+            box-shadow: 0 0 5px var(--color-box-shadow-input-focus);
+        }
+
+        &::placeholder {
+            color: var(--color-text-two-pane-settings-secondary);
+        }
+    }
+
+    #clear_search_stream_name,
+    #clear_search_group_name {
+        grid-row: 1;
+        justify-content: center;
+    }
+
+    /* The list itself: rows inset from the pane edges with rounded
+       corners, like the rows of Zulip's left sidebar. */
     .stream-row,
     .group-row {
-        /* 8px 12px at 16px/1em */
-        padding: 0.5em 0.75em;
-        border-bottom-color: var(--color-border-two-pane-settings-row);
+        position: relative;
+        box-sizing: border-box;
+        /* 48px at 16px/1em */
+        min-height: 3em;
+        /* 1px 6px at 16px/1em */
+        margin: 0.0625em 0.375em;
+        /* 6px 10px at 16px/1em */
+        padding: 0.375em 0.625em;
+        border-bottom: none;
+        border-radius: 6px;
+
+        &:first-child {
+            /* 6px at 16px/1em */
+            margin-top: 0.375em;
+        }
 
         &:hover {
             background-color: var(--color-background-navigation-item-hover);
         }
 
+        /* Selected row: a soft brand tint with a short brand bar on
+           its left edge, so the open channel or group reads at a
+           glance. */
         &.active {
             background-color: var(
                 --color-background-two-pane-settings-row-selected
             );
+
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                /* 10px at 16px/1em */
+                top: 0.625em;
+                bottom: 0.625em;
+                width: 3px;
+                border-radius: 0 3px 3px 0;
+                background-color: var(
+                    --color-background-brand-solid-action-button
+                );
+            }
         }
 
         .check {
             flex: none;
+            /* 22px at 16px/1em */
+            width: 1.375em;
+            height: 1.375em;
             /* 10px at 16px/1em */
             margin-right: 0.625em;
         }
@@ -2027,70 +2120,179 @@
             flex: 1;
             min-width: 0;
             width: auto;
+        }
+
+        /* Two clear lines: the name in the default text colour, and
+           the description and counts smaller and muted. */
+        .top-bar {
+            align-items: baseline;
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
             line-height: 1.3;
         }
 
         .top-bar .stream-name,
         .top-bar .group-name {
             font-weight: 600;
+            color: var(--color-text-default);
         }
 
         .bottom-bar {
+            align-items: baseline;
+            /* 13px at 16px/1em */
+            font-size: 0.8125em;
             line-height: 1.3;
-            /* 15px at 16px/1em */
-            font-size: 0.9375em;
             color: var(--color-text-two-pane-settings-secondary);
         }
 
         .top-bar .subscriber-count,
         .bottom-bar .stream-message-count {
-            color: var(--color-text-settings-field-hint);
+            color: var(--color-text-two-pane-settings-secondary);
             font-variant-numeric: tabular-nums;
+        }
+
+        .top-bar .subscriber-count {
+            /* 13px at 15px/1em, matching the line below */
+            font-size: 0.8667em;
         }
     }
 
     .stream-row .sub-info-box .description:empty::after,
     .group-row .group-info-box .description:empty::after {
-        color: var(--color-text-settings-field-hint);
+        color: var(--color-text-two-pane-settings-secondary);
     }
 
     .no-streams-to-show,
     .no-groups-to-show {
         .settings-empty-option-text {
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            line-height: 1.45;
             color: var(--color-text-two-pane-settings-secondary);
         }
     }
 }
 
-:is(#subscription_overlay, #groups_overlay) .right {
-    /* Inset the intro banner to the 18px content margin, so it sits
-       as a card under the pane title instead of touching the edges. */
-    .stream-info-banner .banner {
-        margin: 0 1.125em;
+@media (prefers-reduced-motion: reduce) {
+    :is(#subscription_overlay, #groups_overlay) .left {
+        #search_stream_name,
+        #search_group_name {
+            transition: none;
+        }
     }
 }
 
 :is(#subscription_overlay, #groups_overlay) .right {
-    /* Detail pane header: the channel or group name on the left at
-       a calmer size, aligned with the content below it; the tabs
-       sit directly under it with no divider in between. */
+    /* Detail pane header: the channel or group name on the left,
+       aligned with the 24px content inset below it, with the
+       action buttons as one tidy group on the right. The tabs sit
+       directly under it with no divider in between. */
     .two-pane-settings-subheader {
         border-bottom: none;
 
         .display-type {
             justify-content: flex-start;
-            /* 12px 18px 6px at 16px/1em */
-            padding: 0.75em 1.125em 0.375em;
+            /* 16px 24px 8px at 16px/1em */
+            padding: 1em 1.5em 0.5em;
 
             .stream-info-title,
             .user-group-info-title {
                 justify-content: flex-start;
                 text-align: left;
                 font-size: 1.25em;
+                font-weight: 600;
                 line-height: 1.3;
 
                 .large-icon {
                     margin-left: 0;
+                }
+
+                .selected-stream-title,
+                .selected-group-title {
+                    align-items: center;
+                    /* 6px at 20px/1em */
+                    gap: 0.3em;
+                }
+
+                .selected-stream-title .selected-stream:hover {
+                    color: var(--color-text-brand-subtle-action-button);
+                }
+
+                .selected-group-buttons,
+                .stream-title-buttons {
+                    align-items: center;
+                    /* 6px at 20px/1em */
+                    gap: 0.3em;
+                }
+
+                .button-group {
+                    height: auto;
+                    align-items: center;
+                    /* 6px at 20px/1em */
+                    gap: 0.3em;
+
+                    /* Action buttons (Subscribe/Unsubscribe,
+                       Join/Leave group, and the view channel eye)
+                       share one 32px height and 6px radius. The
+                       buttons use the base pixel font size, so 1em
+                       here is the base font size. */
+                    .subscribe-button,
+                    .join_leave_button,
+                    #preview-stream-button {
+                        box-sizing: border-box;
+                        height: 2em;
+                        margin-left: 0;
+                        /* 0 12px at 16px/1em */
+                        padding: 0 0.75em;
+                        border-radius: 6px;
+
+                        &:active {
+                            clip-path: inset(1px round 6px);
+                        }
+                    }
+
+                    #preview-stream-button {
+                        aspect-ratio: 1;
+                        padding: 0;
+                    }
+
+                    /* Icon buttons (edit, archive, deactivate,
+                       unarchive, reactivate) become 32px squares
+                       with a hover background in their intent. */
+                    .icon-button {
+                        box-sizing: border-box;
+                        width: 2em;
+                        height: 2em;
+                        padding: 0;
+                        border-radius: 6px;
+
+                        &:active {
+                            clip-path: inset(1px round 6px);
+                        }
+
+                        .zulip-icon {
+                            /* 18px at 16px/1em */
+                            font-size: calc(1.125 * var(--base-font-size-px));
+                        }
+                    }
+
+                    .icon-button-neutral:is(:hover, :focus-visible) {
+                        background-color: var(
+                            --color-background-neutral-icon-button-square-hover
+                        );
+                    }
+
+                    .icon-button-danger:is(:hover, :focus-visible) {
+                        background-color: var(
+                            --color-background-danger-icon-button-square-hover
+                        );
+                    }
+
+                    .icon-button-success:is(:hover, :focus-visible) {
+                        background-color: var(
+                            --color-background-success-icon-button-square-hover
+                        );
+                    }
                 }
             }
         }
@@ -2098,33 +2300,72 @@
 
     .stream_settings_header,
     .group_settings_header {
-        margin: 0 1.125em;
+        /* 24px at 16px/1em */
+        margin: 0 1.5em;
 
         .tab-container {
             padding-top: 0.25em;
         }
     }
 
-    .settings-subsection-title,
-    .settings-table-title {
-        font-size: 1.25em;
-        font-weight: 500;
-        line-height: 1.4;
+    /* Detail content: 20px under the tabs, 24px from the pane edges. */
+    .inner-box {
+        /* 20px 24px 24px at 16px/1em */
+        margin: 1.25em 1.5em 1.5em;
     }
 
+    /* The intro banner in the empty state sits on the same inset. */
+    .stream-info-banner .banner {
+        /* 24px at 16px/1em */
+        margin: 0 1.5em;
+    }
+
+    /* "Created by ... on ...  Channel ID: 7." reads as quiet
+       secondary text. */
+    .creator_details {
+        /* 14px at 16px/1em */
+        font-size: 0.875em;
+        line-height: 1.45;
+        color: var(--color-text-two-pane-settings-secondary);
+    }
+
+    /* Section and subsection titles: crisp and a little smaller, in
+       the default text colour. */
     .group-assigned-permissions .group-permissions-section > h3 {
-        font-size: 1.375em;
+        font-size: 1.25em;
         font-weight: 600;
+        line-height: 1.3;
         margin: 0.5em 0 0.25em;
     }
 
-    /* Subsections are separated by a hairline and 24px of space. */
+    .settings-subsection-title,
+    .settings-table-title {
+        font-size: 1.0625em;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--color-text-default);
+    }
+
+    .subsection-header {
+        /* Fits the Save/Discard buttons, so content below does not
+           shift when they appear. 32px at 16px/1em */
+        min-height: 2em;
+        /* 12px at 16px/1em */
+        margin: 0 0 0.75em;
+
+        .settings-subsection-title {
+            margin: 0;
+        }
+    }
+
+    /* Subsections are separated by 32px of space and a hairline. */
     .settings-subsection-parent + .settings-subsection-parent,
     .subsection-parent + .subsection-parent,
     .stream_details_box + .settings-subsection-parent,
     .group_detail_box + .settings-subsection-parent {
-        margin-top: 1.5em;
-        padding-top: 0.75em;
+        /* 32px, then 20px under the divider, at 16px/1em */
+        margin-top: 2em;
+        padding-top: 1.25em;
         border-top: 1px solid var(--color-border-two-pane-settings-row);
     }
 }
@@ -2309,47 +2550,78 @@
 }
 
 :is(#subscription_overlay, #groups_overlay) .right {
-    /* Channel and group creation forms: content lined up with the
-       detail pane (18px side padding), and a sticky footer on the
-       same white surface with a hairline above it. */
+    /* Channel and group creation forms: content on the detail pane's
+       24px inset, and a sticky footer on the same white surface with
+       a hairline above it. The footer has one solid brand action
+       (Continue or Create); Cancel and Back stay quiet and neutral. */
     #stream-creation,
     #user-group-creation {
         .stream-creation-body,
         .user-group-creation-body {
-            /* 16px 18px 0 at 16px/1em */
-            padding: 1em 1.125em 0;
+            /* 20px 24px 0 at 16px/1em */
+            padding: 1.25em 1.5em 0;
         }
 
         .settings-sticky-footer {
-            /* 8px 18px at 16px/1em */
-            padding: 0.5em 1.125em;
+            align-items: center;
+            /* 12px 24px at 16px/1em */
+            padding: 0.75em 1.5em;
             background-color: var(--color-background-two-pane-settings);
             border-top-color: var(--color-border-two-pane-settings);
         }
-    }
 
-    /* Empty state: the Create channel / Create user group call to
-       action becomes a solid brand action button, with muted helper
-       text. */
-    .nothing-selected {
-        .create_stream_button,
-        .create_user_group_button {
-            /* 6px 14px at 16px/1em */
-            padding: 0.375em 0.875em;
-            border-radius: 4px;
-            font-weight: 500;
+        .settings-sticky-footer-left,
+        .settings-sticky-footer-right {
+            display: flex;
+            align-items: center;
+            /* 8px at 16px/1em */
+            gap: 0.5em;
+        }
+
+        .settings-sticky-footer .action-button {
+            box-sizing: border-box;
+            /* 32px at 16px/1em */
+            height: 2em;
+            /* 0 12px at 16px/1em */
+            padding: 0 0.75em;
+            border-radius: 6px;
+
+            &:active {
+                clip-path: inset(1px round 6px);
+            }
+        }
+
+        :is(
+            #stream_creation_go_to_configure_channel_settings,
+            #user_group_go_to_configure_settings
+        ) {
+            color: var(--color-text-neutral-subtle-action-button);
+            background-color: var(
+                --color-background-neutral-subtle-action-button
+            );
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(
+                    --color-background-neutral-subtle-action-button-hover
+                );
+            }
+        }
+
+        :is(
+            .finalize_create_stream,
+            #stream_creation_go_to_subscribers,
+            .finalize_create_user_group,
+            #user_group_go_to_members
+        ) {
             color: var(--color-text-brand-solid-action-button);
             background-color: var(--color-background-brand-solid-action-button);
 
             &:hover,
-            &:focus {
+            &:focus-visible {
                 background-color: var(
                     --color-background-brand-solid-action-button-hover
                 );
-            }
-
-            &:hover {
-                box-shadow: none;
             }
 
             &:active {
@@ -2358,8 +2630,78 @@
                 );
             }
         }
+    }
+
+    /* Empty state: a short, centred block of muted text under one
+       solid brand Create channel / Create user group button. */
+    .nothing-selected {
+        padding: 0;
+
+        .stream-info-banner {
+            /* 16px at 16px/1em */
+            margin-top: 1em;
+        }
+
+        .create-stream-button-container,
+        .create-group-button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 10px at 16px/1em */
+            gap: 0.625em;
+            margin-left: auto;
+            margin-right: auto;
+            /* 24px at 16px/1em */
+            padding: 0 1.5em;
+            max-width: 40ch;
+        }
+
+        .create_stream_button,
+        .create_user_group_button {
+            box-sizing: border-box;
+            /* 32px at 16px/1em */
+            height: 2em;
+            margin: 0;
+            /* 0 14px at 16px/1em */
+            padding: 0 0.875em;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            line-height: 2em;
+            color: var(--color-text-brand-solid-action-button);
+            background-color: var(--color-background-brand-solid-action-button);
+            box-shadow: none;
+
+            &:hover,
+            &:focus {
+                background-color: var(
+                    --color-background-brand-solid-action-button-hover
+                );
+                box-shadow: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--color-outline-focus);
+                outline-offset: 2px;
+            }
+
+            &:active {
+                background-color: var(
+                    --color-background-brand-solid-action-button-active
+                );
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+        }
 
         .settings-empty-option-text {
+            /* 14px at 16px/1em */
+            font-size: 0.875em;
+            line-height: 1.45;
+            text-align: center;
             color: var(--color-text-two-pane-settings-secondary);
         }
     }
