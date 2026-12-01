@@ -368,6 +368,29 @@
     }
 }
 
+/* A conversation's names wrap between people, not inside a name, so
+   that a person's name stays on one line. A name too long for a line
+   ends in an ellipsis of its own. The list keeps its gap to the
+   count as a margin, not padding, so that the ellipsis marking
+   names cut off after the second line is clipped when a cut-off
+   name already fills that line. The source option keeps names on
+   a single line. */
+:root:is(.rs-sidebar-native, .rs-sidebar-floating, .rs-sidebar-cards) {
+    #left-sidebar .conversation-partners-list {
+        padding-right: 0;
+        margin-right: var(--left-sidebar-before-unread-count-padding);
+    }
+
+    #left-sidebar .conversation-partner-name {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        vertical-align: top;
+    }
+}
+
 /* Each sidebar is a rounded glass panel, inset from the window
    edges. The panel is drawn behind the sidebar's content, so the
    sidebar keeps its size and layout. */

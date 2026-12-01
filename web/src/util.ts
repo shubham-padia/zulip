@@ -448,6 +448,33 @@ export function format_array_as_list(
     return list_formatter.format(array);
 }
 
+// Like format_array_as_list, but returns one string for each item,
+// with the separator that follows the item attached to it. A caller
+// can then keep each item on one line when the list wraps, so that
+// lines break between items, not inside them.
+export function format_array_as_list_items(
+    array: string[],
+    style: Intl.ListFormatStyle,
+    type: Intl.ListFormatType,
+): string[] {
+    if (Intl.ListFormat === undefined) {
+        return array.map((item, index) => (index < array.length - 1 ? `${item},` : item));
+    }
+
+    const list_formatter = new Intl.ListFormat(user_settings.default_language, {style, type});
+    const items: string[] = [];
+    for (const part of list_formatter.formatToParts(array)) {
+        if (part.type === "element") {
+            items.push(part.value);
+        } else {
+            // A separator ends the item before it. The caller puts
+            // the spaces between items back.
+            items.push((items.pop() ?? "") + part.value.trimEnd());
+        }
+    }
+    return items;
+}
+
 export function format_array_as_list_with_conjunction(
     array: string[],
     // long uses "and", narrow uses commas.

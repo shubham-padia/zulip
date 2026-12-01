@@ -7,6 +7,7 @@ import * as pm_conversations from "./pm_conversations.ts";
 import * as unread from "./unread.ts";
 import * as user_status from "./user_status.ts";
 import type {UserStatusEmojiInfo} from "./user_status.ts";
+import * as util from "./util.ts";
 
 // Maximum number of conversation threads to show in default view.
 const max_conversations_to_show = 8;
@@ -42,6 +43,7 @@ export type PMListConversation = {
 
 export type DisplayObject = {
     recipients: string;
+    recipient_items: string[];
     user_ids_string: string;
     is_current_user: boolean;
     unread: number;
@@ -88,6 +90,11 @@ export function get_conversations(search_string = ""): DisplayObject[] {
         }
 
         const recipients_string = people.format_recipients(user_ids_string, "narrow");
+        const recipient_items = util.format_array_as_list_items(
+            people.get_recipients(user_ids_string),
+            "narrow",
+            "conjunction",
+        );
 
         const num_unread = unread.num_unread_for_user_ids_string(user_ids_string);
         const has_unread_mention =
@@ -121,6 +128,7 @@ export function get_conversations(search_string = ""): DisplayObject[] {
 
         const display_object: DisplayObject = {
             recipients: recipients_string,
+            recipient_items,
             user_ids_string,
             unread: num_unread,
             is_zero: num_unread === 0,

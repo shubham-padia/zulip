@@ -122,6 +122,7 @@ test("get_conversations", ({override}) => {
             is_group: false,
             is_zero: false,
             recipients: "Me Myself",
+            recipient_items: ["Me Myself"],
             unread: 1,
             url: "#narrow/dm/103-Me-Myself",
             user_circle_class: "user-circle-offline",
@@ -133,6 +134,7 @@ test("get_conversations", ({override}) => {
         },
         {
             recipients: "Alice, Bob",
+            recipient_items: ["Alice,", "Bob"],
             is_current_user: false,
             user_ids_string: "101,102",
             unread: 1,
@@ -165,6 +167,7 @@ test("get_conversations", ({override}) => {
 
     expected_data.unshift({
         recipients: "Iago",
+        recipient_items: ["Iago"],
         user_ids_string: "106",
         unread: 0,
         is_zero: true,
@@ -207,6 +210,7 @@ test("get_conversations bot", ({override}) => {
     const expected_data = [
         {
             recipients: "Outgoing webhook",
+            recipient_items: ["Outgoing webhook"],
             user_ids_string: "314",
             is_current_user: false,
             unread: 1,
@@ -222,6 +226,7 @@ test("get_conversations bot", ({override}) => {
         },
         {
             recipients: "Alice, Bob",
+            recipient_items: ["Alice,", "Bob"],
             user_ids_string: "101,102",
             is_current_user: false,
             unread: 1,

@@ -445,6 +445,32 @@ run_test("format_array_as_list", () => {
     });
 });
 
+run_test("format_array_as_list_items", () => {
+    const array = ["apple", "banana", "orange"];
+    assert.deepEqual(util.format_array_as_list_items(array, "narrow", "conjunction"), [
+        "apple,",
+        "banana,",
+        "orange",
+    ]);
+    assert.deepEqual(util.format_array_as_list_items(array, "long", "conjunction"), [
+        "apple,",
+        "banana, and",
+        "orange",
+    ]);
+    assert.deepEqual(util.format_array_as_list_items(["apple"], "narrow", "conjunction"), [
+        "apple",
+    ]);
+
+    with_overrides(({override}) => {
+        override(global.Intl, "ListFormat", undefined);
+        assert.deepEqual(util.format_array_as_list_items(array, "narrow", "conjunction"), [
+            "apple,",
+            "banana,",
+            "orange",
+        ]);
+    });
+});
+
 run_test("get_remaining_time", () => {
     // When current time is less than start time
     // Set a random start time
