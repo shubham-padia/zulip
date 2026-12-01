@@ -75,8 +75,6 @@
         --color-left-sidebar-dm-partners-icon: var(--color-icon-sidebar-row);
         --color-vdots-visible: var(--color-text-sidebar-secondary);
         --color-vdots-hover: var(--color-text-sidebar-row);
-        --box-shadow-sidebar-sticky-header-drop: 0 1px 0
-            var(--color-border-sidebar-sticky);
         /* The surface that sticky headers sit on. Headers that are
            stuck while content scrolls under them paint it solid, so
            that no text shows through them. */
@@ -84,6 +82,15 @@
         --color-background-sidebar-sticky: var(
             --color-background-sidebar-surface
         );
+        /* The hairline under a stuck header is opaque too: a
+           translucent one lets a 1px sliver of the row under it show
+           through. */
+        --box-shadow-sidebar-sticky-header-drop: 0 1px 0
+            color-mix(
+                in srgb,
+                var(--color-text-sidebar-secondary) 16%,
+                var(--color-background-sidebar-sticky)
+            );
     }
 
     /* Rows and section headers share one corner radius. */

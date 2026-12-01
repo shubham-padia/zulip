@@ -1248,10 +1248,6 @@
         hsl(228deg 25% 40% / 16%),
         hsl(228deg 30% 90% / 16%)
     );
-    --color-border-sidebar-sticky: light-dark(
-        hsl(228deg 25% 40% / 10%),
-        hsl(228deg 30% 90% / 9%)
-    );
     /* The floating panel and the cards are a tint at a fixed
        strength, so that a sticky header can mix the same tint into
        the canvas color and match them. */
