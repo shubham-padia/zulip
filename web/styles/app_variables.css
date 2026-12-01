@@ -319,6 +319,10 @@
     /* 15px at 8px/1em (masked unreads are sized to 0.5em) */
     --left-sidebar-single-digit-unread-width: 1.875em;
     --left-sidebar-right-margin: 12px;
+    /* Space between the message column and the window edge where a
+       sidebar is hidden; as wide as the left sidebar's margin, so
+       the column reads as a card on both sides. */
+    --width-middle-column-gutter: 12px;
     /* 289px at 14px/1em */
     --left-sidebar-max-width: calc(
         20.6429em - var(--left-sidebar-right-margin)
