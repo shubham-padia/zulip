@@ -1147,6 +1147,85 @@ input[type="checkbox"] {
     }
 }
 
+/* Row action icon buttons get the square hover treatment of Zulip's
+   squared icon buttons, so the hover target is visible in dense rows. */
+#settings_page .progressive-table-wrapper td .icon-button {
+    &.icon-button-neutral {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-neutral-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-neutral-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-brand {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-brand-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-brand-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-info {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-info-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-info-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-success {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-success-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-success-icon-button-square-active
+            );
+        }
+    }
+
+    &.icon-button-danger {
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-danger-icon-button-square-hover
+            );
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-danger-icon-button-square-active
+            );
+        }
+    }
+}
+
 #admin-default-channels-list .pill {
     &:hover {
         background-color: var(--color-background-input-pill-hover);
