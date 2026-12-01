@@ -402,8 +402,10 @@ p.n-margin {
     box-shadow: 0 1px 0 0 var(--color-background-canvas);
 }
 
-/* The navbar belongs to the canvas, not to the message sheet. */
-#navbar-middle .column-middle {
+/* The navbar is a toolbar on the canvas: only .header paints it, so
+   none of its columns may paint the message sheet's color, which
+   `.column-middle` would otherwise give #navbar-middle. */
+#navbar-middle.column-middle {
     background-color: transparent;
 }
 
