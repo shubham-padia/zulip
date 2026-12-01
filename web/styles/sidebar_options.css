@@ -374,17 +374,19 @@
         );
     }
 
+    /* The panels line up with the message column: they start where
+       its card starts, under the navbar, and like it they run off
+       the bottom of the window. */
     .app-main .column-left .left-sidebar::before,
     .app-main .column-right .right-sidebar::before {
         content: "";
         position: absolute;
         z-index: -1;
-        top: calc(
-            var(--navbar-fixed-height) + var(--header-padding-bottom) - 8px
-        );
-        bottom: 8px;
+        top: var(--navbar-fixed-height);
+        bottom: 0;
         border: 1px solid var(--color-border-sidebar-panel);
-        border-radius: 14px;
+        border-bottom-width: 0;
+        border-radius: 14px 14px 0 0;
         background-color: var(--color-background-sidebar-panel);
         box-shadow: 0 8px 24px -8px var(--color-shadow-sidebar-panel);
         backdrop-filter: blur(20px) saturate(1.5);
@@ -399,9 +401,10 @@
         right: calc(var(--left-sidebar-right-margin) - 4px);
     }
 
-    /* The right gutter holds the scrollbar. */
+    /* The gap to the message column matches the left panel's, and
+       the right gutter holds the scrollbar. */
     .app-main .column-right .right-sidebar::before {
-        left: 3px;
+        left: 8px;
         right: 8px;
     }
 
@@ -413,11 +416,15 @@
         --color-left-sidebar-middle-box-shadow: transparent;
         --color-left-sidebar-outer-box-shadow: transparent;
     }
+}
 
-    /* The buddy list runs to the bottom of the window; clip it to
-       the bottom of the panel. */
-    #buddy_list_wrapper {
-        clip-path: inset(0 0 9px);
+/* With the attached top bar, the message column's card starts near
+   the top of the window and holds the title row, so the panels start
+   there too, and hold the logo and the top bar's buttons. */
+:root.rs-sidebar-floating.rs-topbar-attached {
+    .app-main .column-left .left-sidebar::before,
+    .app-main .column-right .right-sidebar::before {
+        top: calc(var(--navbar-fixed-height) - var(--header-height));
     }
 }
 
