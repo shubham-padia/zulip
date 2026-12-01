@@ -41,6 +41,29 @@
         }
     }
 
+    /* The title row stops 12px short of the search box, so that a
+       fading description never runs into it. */
+    --topbar-search-inset: 0px;
+
+    .top-navbar-container {
+        margin-right: calc(
+            var(--search-box-width) + var(--topbar-search-inset) + 12px
+        );
+    }
+
+    /* Room for fewer than about 10 characters would show only a stub
+       of the description, so it wraps onto a second line, which the
+       bar clips. */
+    #message_view_header:not(:has(.view-description-extended)) {
+        flex-wrap: wrap;
+        align-content: flex-start;
+        overflow: hidden;
+
+        .narrow_description {
+            min-width: 7em;
+        }
+    }
+
     /* A description too long for its room fades out, rather than
        ending in an ellipsis after a cut word. The box runs to the
        search box, so a short description never reaches the fade. */
@@ -141,6 +164,8 @@
 :root.rs-topbar-attached {
     /* The canvas above the card. */
     --topbar-inset: 8px;
+    /* The search box sits inside the card's right edge. */
+    --topbar-search-inset: 8px;
     --navbar-fixed-height: calc(
         var(--header-height) + var(--navbar-alerts-wrapper-height) +
             var(--topbar-inset)
@@ -257,16 +282,8 @@
         }
     }
 
-    /* The search box sits inside the card's right edge. */
-    .top-navbar-container {
-        margin-right: calc(
-            var(--search-box-width) + var(--navbar-content-righthand-offset) +
-                8px
-        );
-    }
-
     #searchbox .navbar-search:not(.expanded) {
-        right: 8px;
+        right: var(--topbar-search-inset);
         /* A field on the sheet: one neutral step off it, with a
            hairline. */
         background-color: var(--color-topbar-field);
