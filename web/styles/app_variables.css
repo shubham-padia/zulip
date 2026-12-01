@@ -1867,6 +1867,56 @@
     --color-background-settings-image-upload-hover: hsl(0deg 0% 0% / 45%);
     --color-background-settings-image-upload-chip: hsl(0deg 0% 0% / 50%);
     --color-background-settings-image-upload-chip-hover: hsl(0deg 0% 0% / 70%);
+    /* Settings restyle: dropdowns. Settings dropdowns (native
+       selects and dropdown widget buttons) are a raised, button-like
+       surface with an up/down chevron, distinct from the flat text
+       inputs around them and from dropdowns elsewhere in the app. */
+    --color-background-settings-select: light-dark(
+        hsl(240deg 20% 98.5%),
+        hsl(0deg 0% 100% / 5%)
+    );
+    --color-background-settings-select-hover: light-dark(
+        hsl(240deg 20% 96%),
+        hsl(0deg 0% 100% / 8%)
+    );
+    --color-border-settings-select: light-dark(
+        hsl(240deg 10% 84%),
+        hsl(0deg 0% 100% / 14%)
+    );
+    --color-border-settings-select-hover: light-dark(
+        hsl(240deg 8% 70%),
+        hsl(0deg 0% 100% / 26%)
+    );
+    --color-shadow-settings-select: light-dark(
+        hsl(240deg 20% 20% / 7%),
+        hsl(0deg 0% 0% / 30%)
+    );
+    /* The open dropdown list. */
+    --color-background-settings-dropdown-popover: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(240deg 5% 16%)
+    );
+    --color-border-settings-dropdown-popover: light-dark(
+        hsl(240deg 10% 20% / 12%),
+        hsl(0deg 0% 100% / 10%)
+    );
+    --color-shadow-settings-dropdown-popover: light-dark(
+        hsl(240deg 20% 15% / 14%),
+        hsl(0deg 0% 0% / 50%)
+    );
+    --color-background-settings-dropdown-selected: light-dark(
+        hsl(254deg 99% 68% / 10%),
+        hsl(246deg 96% 79% / 14%)
+    );
+    --color-outline-settings-dropdown-keyboard: light-dark(
+        hsl(254deg 99% 68% / 45%),
+        hsl(246deg 96% 79% / 45%)
+    );
+    /* The inline "custom value" row under a time limit select. */
+    --color-background-settings-dependent-field: light-dark(
+        hsl(240deg 20% 98.5%),
+        hsl(0deg 0% 100% / 2.5%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
@@ -2670,6 +2720,10 @@
         hsl(236deg 33% 90%)
     );
     --icon-chevron-down: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='%23333333' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath clip-rule='evenodd' d='M3.52977 5.52973C3.78947 5.27004 4.21053 5.27004 4.47023 5.52973L8 9.05951L11.5298 5.52973C11.7895 5.27004 12.2105 5.27004 12.4702 5.52973C12.7299 5.78943 12.7299 6.21049 12.4702 6.47019L8.47023 10.4702C8.21053 10.7299 7.78947 10.7299 7.52977 10.4702L3.52977 6.47019C3.27008 6.21049 3.27008 5.78943 3.52977 5.52973Z'/%3E%3C/svg%3E");
+    /* Settings restyle: dropdowns. The up/down chevron of settings
+       dropdowns, muted, and lighter still when disabled. */
+    --icon-settings-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='hsl(240deg 4%25 45%25)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.25 8 3.25l3 3M5 9.75l3 3 3-3'/%3E%3C/svg%3E");
+    --icon-settings-select-chevron-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='hsl(240deg 6%25 75%25)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.25 8 3.25l3 3M5 9.75l3 3 3-3'/%3E%3C/svg%3E");
 
     /* Button colors on modals and message editing. */
     /* Don't define light theme colors for modal here
@@ -3568,6 +3622,9 @@
         0 18.7257px 35.4802px 0 hsl(0deg 0% 0% / 15%),
         0 41px 80px 0 hsl(0deg 0% 0% / 20%);
     --icon-chevron-down: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='%23DEDEDE' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath clip-rule='evenodd' d='M3.52977 5.52973C3.78947 5.27004 4.21053 5.27004 4.47023 5.52973L8 9.05951L11.5298 5.52973C11.7895 5.27004 12.2105 5.27004 12.4702 5.52973C12.7299 5.78943 12.7299 6.21049 12.4702 6.47019L8.47023 10.4702C8.21053 10.7299 7.78947 10.7299 7.52977 10.4702L3.52977 6.47019C3.27008 6.21049 3.27008 5.78943 3.52977 5.52973Z'/%3E%3C/svg%3E");
+    /* Settings restyle: dropdowns. */
+    --icon-settings-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='hsl(240deg 5%25 65%25)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.25 8 3.25l3 3M5 9.75l3 3 3-3'/%3E%3C/svg%3E");
+    --icon-settings-select-chevron-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='hsl(240deg 4%25 40%25)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.25 8 3.25l3 3M5 9.75l3 3 3-3'/%3E%3C/svg%3E");
 
     /* Button colors on modals and message editing. */
     --color-exit-button-text: hsl(0deg 0% 100%);
