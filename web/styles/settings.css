@@ -2167,6 +2167,79 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Settings restyle: buttons and banners.
+   One clear button hierarchy in personal and organization settings:
+   every action button is 32px tall with a 6px radius, and quiet
+   (subtle) buttons get a hairline ring in their intent colour, so
+   the main "Add ..." action of a section reads as brand, secondary
+   actions as neutral, and destructive ones as danger, without
+   any solid fill. Only Save changes is solid. */
+#settings_page {
+    .action-button {
+        /* The button's font size is the base font size in px, so
+           these em values follow the user's font size setting.
+           32px tall at 16px/1em. */
+        min-height: 2em;
+        padding: 0 0.75em;
+        border-radius: 6px;
+        letter-spacing: 0;
+
+        &:active {
+            clip-path: inset(1px round 6px);
+        }
+    }
+
+    .action-button-subtle-neutral {
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-neutral);
+    }
+
+    .action-button-subtle-brand {
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-brand);
+    }
+
+    .action-button-subtle-danger {
+        box-shadow: inset 0 0 0 1px var(--color-border-settings-button-danger);
+    }
+
+    /* A section's main action button, placed between the lead
+       paragraph and the table or form below it. */
+    .settings-section > .action-button,
+    .settings-section > form > .action-button {
+        margin: 0 0 1.25em;
+    }
+
+    /* Save changes / Discard beside a subsection title: compact
+       28px buttons centred on the title. */
+    .save-button-controls {
+        gap: 0.375em;
+
+        .action-button {
+            /* 28px tall at 16px/1em */
+            min-height: 1.75em;
+            padding: 0 0.625em;
+        }
+    }
+
+    /* Buttons inside banners keep the banner component's own
+       sizing, which is matched to the banner label's height. */
+    .banner .action-button {
+        min-height: 0;
+        padding: 0.25em 0.625em;
+    }
+
+    /* Banners and tips sit on the 8px grid, with space before the
+       content they describe. */
+    .settings-section .banner-wrapper:has(> .banner) {
+        margin-bottom: 1em;
+    }
+
+    .settings-section .banner {
+        max-width: 47.5em; /* 760px at 16px/1em */
+    }
+}
+
+/* End of settings restyle: buttons and banners. */
+
 .time-limit-custom-input,
 .realm_jitsi_server_url_custom_input {
     padding: var(--input-vertical-padding) var(--input-horizontal-padding);
