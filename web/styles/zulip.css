@@ -25,6 +25,87 @@ html {
         0 0 12px -2px var(--color-shadow-message-sheet);
 }
 
+/* The message column is a card whose top edge is the navbar's bottom
+   edge: the window scrolls, so the column runs on under the opaque
+   navbar. This strip sticks just below the navbar and draws the
+   card's rounded top corners over whatever scrolls beneath: the
+   canvas outside the corners, and the sheet's hairline along the top
+   edge and around the corners. It reaches 1px past each side of the
+   column, over the column's own hairline, and starts 1px up behind
+   the navbar, so no gap opens at fractional zoom levels.
+
+   Corners have a 12px radius; the circles are centered 13px in from
+   the strip's sides and 14px down from its top. */
+.app-main .column-middle::before {
+    --color-message-sheet-edge: var(--color-border-message-sheet, transparent);
+
+    content: "";
+    display: block;
+    position: sticky;
+    top: calc(var(--navbar-fixed-height) - 1px);
+    /* Above sticky recipient bars, the gutter above them and the
+       loading line (z-index: 5). */
+    z-index: 6;
+    height: 14px;
+    /* Take no space in the layout. */
+    margin: 0 -1px -14px;
+    pointer-events: none;
+    background-color: var(--color-background-canvas);
+    background-image:
+        radial-gradient(
+            circle at 100% 100%,
+            transparent 11.5px,
+            var(--color-message-sheet-edge) 12px,
+            var(--color-message-sheet-edge) 13px,
+            transparent 13.5px
+        ),
+        radial-gradient(
+            circle at 0 100%,
+            transparent 11.5px,
+            var(--color-message-sheet-edge) 12px,
+            var(--color-message-sheet-edge) 13px,
+            transparent 13.5px
+        ),
+        linear-gradient(
+            var(--color-message-sheet-edge),
+            var(--color-message-sheet-edge)
+        ),
+        var(--background-image-canvas);
+    background-position:
+        left top,
+        right top,
+        0 1px,
+        0 0;
+    background-size:
+        13px 14px,
+        13px 14px,
+        100% 1px,
+        auto;
+    background-repeat: no-repeat;
+    background-attachment: scroll, scroll, scroll, fixed;
+    mask-image:
+        radial-gradient(
+            circle at 100% 100%,
+            transparent 11.5px,
+            hsl(0deg 0% 0%) 12px
+        ),
+        radial-gradient(
+            circle at 0 100%,
+            transparent 11.5px,
+            hsl(0deg 0% 0%) 12px
+        ),
+        linear-gradient(hsl(0deg 0% 0%), hsl(0deg 0% 0%));
+    mask-position:
+        left top,
+        right top,
+        0 0;
+    mask-size:
+        13px 14px,
+        13px 14px,
+        100% 2px;
+    mask-repeat: no-repeat;
+}
+
 #app-loading.loaded {
     display: none !important; /* We are now loaded, by definition. */
 }
