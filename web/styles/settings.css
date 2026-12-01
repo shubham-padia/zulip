@@ -2115,6 +2115,65 @@ label.preferences-radio-choice-label {
     }
 }
 
+/* Checkboxes in the style of the todo widget's checkbox: an input
+   coloured box with a soft border that fills with the brand colour
+   and a white tick when checked. Keyboard focus keeps a clear
+   focus ring, but a mouse click no longer leaves one behind. */
+#settings_page,
+#subscription_overlay .right,
+#groups_overlay .right {
+    label.checkbox input[type="checkbox"] {
+        ~ .rendered-checkbox {
+            background-color: var(--color-background-input);
+            border-color: var(--color-outline-input-hover);
+            transition: 0.1s linear;
+            transition-property: background-color, border-color;
+        }
+
+        &:checked ~ .rendered-checkbox {
+            background-color: var(--color-background-brand-solid-action-button);
+            background-image: url("../images/checkbox-white.svg");
+            background-size: 75%;
+            border-color: var(--color-background-brand-solid-action-button);
+        }
+
+        &:focus ~ .rendered-checkbox {
+            outline: none;
+        }
+
+        &:focus-visible ~ .rendered-checkbox {
+            outline: 2px solid var(--color-outline-focus);
+            outline-offset: 1px;
+        }
+    }
+
+    :is(label.checkbox, .settings-checkbox-wrapper):hover
+        input[type="checkbox"]:not(:disabled) {
+        &:not(:checked) ~ .rendered-checkbox {
+            border-color: var(--color-outline-input-focus);
+        }
+
+        &:checked ~ .rendered-checkbox {
+            background-color: var(
+                --color-background-brand-solid-action-button-hover
+            );
+            border-color: var(
+                --color-background-brand-solid-action-button-hover
+            );
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        label.checkbox input[type="checkbox"] ~ .rendered-checkbox {
+            transition: none;
+        }
+    }
+}
+
 /* End of settings restyle: form controls. */
 
 @media (width < $lg_min) {
