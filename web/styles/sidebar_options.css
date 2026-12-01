@@ -407,6 +407,33 @@
     }
 }
 
+/* While a channel row shows its buttons, its unread count steps
+   aside, so that the buttons and the menu sit together rather than
+   around the count. The current channel shows its buttons at rest,
+   except in the source option. */
+:root:is(
+        .rs-sidebar-native,
+        .rs-sidebar-source,
+        .rs-sidebar-floating,
+        .rs-sidebar-cards
+    )
+    #stream_filters
+    li.narrow-filter:is(
+        :hover,
+        :focus-within,
+        :has(> .bottom_left_row.highlighted_row),
+        :has(> .bottom_left_row .left_sidebar_menu_icon_visible)
+    )
+    > .bottom_left_row
+    .stream-markers-and-unreads,
+:root:is(.rs-sidebar-native, .rs-sidebar-floating, .rs-sidebar-cards)
+    #stream_filters
+    li.narrow-filter.stream-expanded
+    > .bottom_left_row
+    .stream-markers-and-unreads {
+    display: none;
+}
+
 /* A conversation's names wrap between people, not inside a name, so
    that a person's name stays on one line. A name too long for a line
    ends in an ellipsis of its own. The list keeps its gap to the
