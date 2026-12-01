@@ -481,3 +481,23 @@
         }
     }
 }
+
+/* In a narrow window, where the search box is collapsed to a button,
+   the controls on the right sit over the message column. Opened, the
+   search box covers them and runs to the column's right edge, so
+   that an operator and its description share a line. */
+:root:is(.rs-topbar-attached, .rs-topbar-centered, .rs-topbar-pill) {
+    @media (width >= $md_min) {
+        @container topbar-middle (width < 32em) {
+            #searchbox .navbar-search.expanded {
+                left: 0;
+                right: calc(
+                    var(--width-middle-column-gutter) -
+                        var(--right-column-collapsed-sidebar-width)
+                );
+                width: auto;
+                margin-inline: 0;
+            }
+        }
+    }
+}
