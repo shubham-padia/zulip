@@ -1567,44 +1567,56 @@ label.preferences-radio-choice-label {
             border-bottom: 1px solid var(--color-border-modal-bar);
         }
 
+        /* Rows look like the left sidebar's navigation rows:
+           borderless, rounded, with a tinted hover and the current
+           row raised on a white chip with a hairline ring. */
+        .sidebar-list {
+            /* 4px 8px 24px at 15px/1em */
+            padding: 0.2667em 0.5333em 1.6em;
+        }
+
         .sidebar-item {
             display: grid;
-            /* 3.5714em is 50px at 14px/1em -- the legacy height of these rows. */
-            /* 2.8571em is 40px at 14px/1em */
             grid-template:
-                "starting-anchor-element row-content ending-anchor-element" 3.5714em / 2.8571em minmax(
-                    0,
-                    1fr
-                )
-                minmax(34px, auto);
+                "starting-anchor-element row-content ending-anchor-element" auto /
+                1.25em minmax(0, 1fr) auto;
             align-items: center;
+            column-gap: 0.5em;
+            margin-bottom: 1px;
+            /* 5px 8px at 15px/1em */
+            padding: 0.3333em 0.5333em;
+            border-radius: 5px;
+            line-height: 1.25;
+            color: var(--color-text-sidebar-row);
             outline: none;
             cursor: pointer;
-            transition:
-                background-color 0.2s ease,
-                border-bottom 0.2s ease;
-            border-bottom: 1px solid var(--color-border-modal-bar);
 
-            &:last-of-type .text {
-                border-bottom: none;
+            &:hover {
+                background-color: var(--color-background-navigation-item-hover);
             }
 
             &.active {
-                /* TODO: Check with Vlad about highlight
-                   colors such as this. */
-                background-color: var(--color-active-row-modal);
+                background-color: var(--color-background-active-narrow-filter);
+                box-shadow: 0 0 0 1px
+                    var(--color-outline-settings-nav-current-row);
+                color: var(--color-text-active-narrow-filter);
+
+                &:hover {
+                    background-color: var(
+                        --color-background-hover-narrow-filter
+                    );
+                }
             }
 
             &:focus-visible {
-                border-radius: 4px;
                 outline: 1px solid var(--color-outline-focus);
-                outline-offset: -2px;
+                outline-offset: -1px;
             }
 
             .sidebar-item-icon {
-                font-size: 1.4em;
+                font-size: 1.0667em; /* 16px at 15px/1em */
                 text-align: center;
-                color: hsl(0deg 0% 53%);
+                color: var(--color-left-sidebar-navigation-icon);
             }
 
             .text {
@@ -1613,9 +1625,9 @@ label.preferences-radio-choice-label {
             }
 
             .locked {
-                font-size: 1em;
+                font-size: 0.9333em; /* 14px at 15px/1em */
                 text-align: center;
-                color: hsl(0deg 0% 62%);
+                color: var(--color-text-settings-field-hint);
             }
         }
 
@@ -2179,12 +2191,19 @@ label.preferences-radio-choice-label {
 
         .sidebar-wrapper {
             width: 100%;
+            border-right: none;
         }
 
         .sidebar {
             position: absolute;
             width: 100%;
             border: none;
+
+            /* Taller rows for touch when the nav list fills the
+               overlay. 8px 10px at 15px/1em */
+            .sidebar-item {
+                padding: 0.5333em 0.6667em;
+            }
             height: calc(
                 100% - var(--settings-overlay-header-height) -
                     var(--settings-overlay-subheader-height)
