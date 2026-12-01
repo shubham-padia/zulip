@@ -311,8 +311,34 @@ p.n-margin {
     .combined-feed-notice-info {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
-        gap: 6px;
+        gap: 6px 10px;
+        text-align: center;
+    }
+
+    /* A ghost pill, like the other quiet controls in the feed. */
+    .search-shared-history {
+        padding: 0.3125em 0.875em; /* 5px 14px at 16px/1em */
+        border-radius: 9999px;
+        background-color: transparent;
+        box-shadow: inset 0 0 0 1px var(--color-border-feed);
+        clip-path: none;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(
+                --color-background-neutral-subtle-action-button-hover
+            );
+            clip-path: none;
+        }
+
+        &:active {
+            background-color: var(
+                --color-background-neutral-subtle-action-button-active
+            );
+            clip-path: none;
+        }
     }
 }
 
@@ -326,6 +352,12 @@ p.n-margin {
         margin: 0;
         padding: 4px;
     }
+}
+
+.all-messages-search-caution,
+.combined-feed-notice {
+    padding: 1em 8px; /* 16px at 16px/1em */
+    margin-bottom: 0;
 }
 
 .history-limited-box {
