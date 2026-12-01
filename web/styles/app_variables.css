@@ -1684,15 +1684,16 @@
         hsl(0deg 0% 0% / 14%),
         hsl(0deg 0% 0% / 45%)
     );
-    /* The current settings nav row: a quiet tint of Zulip's brand
-       purple, with a solid brand accent bar and brand icon. */
-    --color-background-settings-nav-current-row: light-dark(
-        hsl(254deg 99% 68% / 12%),
-        hsl(246deg 96% 79% / 13%)
+    /* The current settings nav row: raised on the left sidebar's
+       white "active narrow" chip with a hairline ring and a soft
+       shadow, its label and icon in Zulip's brand purple. */
+    --color-outline-settings-nav-current-row: light-dark(
+        hsl(0deg 0% 0% / 7%),
+        hsl(0deg 0% 100% / 7%)
     );
-    --color-background-settings-nav-current-row-hover: light-dark(
-        hsl(254deg 99% 68% / 17%),
-        hsl(246deg 96% 79% / 18%)
+    --color-shadow-settings-nav-current-row: light-dark(
+        hsl(0deg 0% 0% / 6%),
+        hsl(0deg 0% 0% / 30%)
     );
     --color-accent-settings-nav-current-row: light-dark(
         hsl(254deg 99% 68%),
@@ -1728,6 +1729,17 @@
     --color-border-settings-subsection-divider: light-dark(
         hsl(0deg 0% 0% / 8%),
         hsl(0deg 0% 100% / 7%)
+    );
+    /* Section lead blocks: the worked example under a section's
+       intro text (e.g. the Rust code playground) sits on a faint
+       card. */
+    --color-background-settings-lead-example: light-dark(
+        hsl(230deg 25% 98%),
+        hsl(0deg 0% 100% / 3%)
+    );
+    --color-border-settings-lead-example: light-dark(
+        hsl(229deg 12% 90%),
+        hsl(0deg 0% 100% / 9%)
     );
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(

@@ -345,27 +345,82 @@ a.help_link_widget {
         border-top: 1px solid var(--color-border-settings-subsection-divider);
     }
 
-    /* Section intro paragraphs (e.g. "Configure regular expression
-       patterns ...") read as a quiet lead: muted, at a comfortable
-       line length, with a clear gap before the controls. */
+    /* Section lead: the intro text at the top of a section (e.g.
+       "Configure regular expression patterns ..." or "Code
+       playgrounds are interactive ..."). It explains what the
+       section is for, so it is set as body text in the default
+       colour at the settings font size, with a relaxed line height
+       and a readable measure, and a clear gap before the controls. */
     > p,
     > form > .alert-word-settings-note,
     &#playground-settings > div > p,
     &#realm-user-default-settings > div:first-child:not([class]) {
-        max-width: 62ch;
-        /* 6px between paragraphs at 14px/1em */
-        margin: 0 0 0.4286em;
-        font-size: 0.875em; /* 14px at 16px/1em */
-        line-height: 1.45;
-        color: var(--color-text-settings-secondary);
+        max-width: 70ch;
+        /* 8px between paragraphs at 16px/1em */
+        margin: 0 0 0.5em;
+        font-size: 1em;
+        line-height: 1.55;
+        color: var(--color-text-default);
+        text-wrap: pretty;
     }
 
     > p:not(:has(+ p)),
     > form > .alert-word-settings-note,
-    &#playground-settings > div > p:not(:has(+ p)),
+    &#playground-settings > div > p:not(:has(+ p, + ul)),
     &#realm-user-default-settings > div:first-child:not([class]) {
-        /* 16px after the last paragraph at 14px/1em */
-        margin-bottom: 1.1429em;
+        /* 20px after the lead at 16px/1em */
+        margin-bottom: 1.25em;
+    }
+
+    /* The worked example in a lead (the Rust code playground) is a
+       real list on a faint card: one row per field, the field name
+       followed by its example value in an inline code chip. */
+    &#playground-settings > div > ul {
+        box-sizing: border-box;
+        max-width: 70ch;
+        /* 4px 0 at 16px/1em; 8px before the next paragraph */
+        margin: 0 0 0.5em;
+        padding: 0.25em 0;
+        list-style: none;
+        border: 1px solid var(--color-border-settings-lead-example);
+        border-radius: 8px;
+        background-color: var(--color-background-settings-lead-example);
+
+        > li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.25em 0.5em;
+            /* 6px 12px at 16px/1em */
+            padding: 0.375em 0.75em;
+            line-height: 1.5;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+
+            & + li {
+                border-top: 1px solid
+                    var(--color-border-settings-lead-example);
+            }
+
+            .rendered_markdown {
+                min-width: 0;
+                font-weight: 400;
+            }
+        }
+    }
+
+    /* Example values in lead text read as inline code chips. */
+    &#playground-settings > div > ul .rendered_markdown code,
+    > p code {
+        /* 1px 6px at 14px/1em */
+        padding: 0.0714em 0.4286em;
+        font-size: 0.875em;
+        border: none;
+        border-radius: 4px;
+        color: var(--color-markdown-code-text);
+        background-color: var(--color-markdown-code-background);
+        overflow-wrap: anywhere;
+        white-space: normal;
     }
 
     /* Links in settings text use Zulip's link colour, underlined
@@ -1741,7 +1796,7 @@ input[type="checkbox"] {
     margin-bottom: 0.5em;
     margin-left: 0;
     padding: 2px;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: var(--color-background-tab-picker-container);
 
     .ind-tab {
@@ -1751,7 +1806,7 @@ input[type="checkbox"] {
         font-size: 0.9375em; /* 15px at 16px/1em */
         line-height: 1.3333;
         border: none;
-        border-radius: 6px;
+        border-radius: 4px;
         background-color: transparent;
         color: var(--color-text-settings-secondary);
 
@@ -2140,6 +2195,10 @@ label.preferences-radio-choice-label {
        which share these variables, are not affected. */
     --settings-sidebar-width: 15em; /* 240px at 16px/1em */
     --settings-overlay-header-height: 3em; /* 48px at 16px/1em */
+    /* In the single-column layout, the Personal / Organization
+       switch row is the sub-header under the mobile header; it is
+       as tall as the header, so the nav list below fits exactly. */
+    --settings-overlay-subheader-height: var(--settings-overlay-header-height);
     --settings-overlay-frame-height: min(88vh, 51.25em);
 
     height: var(--settings-overlay-frame-height);
@@ -2185,32 +2244,42 @@ label.preferences-radio-choice-label {
             height: var(--settings-overlay-header-height);
             display: flex;
             align-items: center;
-            /* 0 12px at 16px/1em */
-            padding: 0 0.75em;
+            /* 0 8px at 16px/1em: the same inset as the nav rows
+               below, so the switch and the rows share both edges. */
+            padding: 0 0.5em;
 
-            /* The Personal / Organization switch, styled like
-               Zulip's tab picker component (.tab-picker), with the
-               selected tab's label in the brand colour. */
+            /* The Personal / Organization switch: a full-width
+               segmented control in the style of Zulip's tab picker.
+               A 32px track with two equal halves; the selected half
+               is a white segment on a soft shadow with a brand
+               label, the other half is muted. */
             .tab-switcher {
                 flex: 1 1 auto;
                 display: flex;
+                box-sizing: border-box;
+                height: 2em; /* 32px at 16px/1em */
                 gap: 2px;
                 margin: 0;
                 padding: 2px;
-                border-radius: 8px;
+                border-radius: 6px;
                 background-color: var(--color-background-tab-picker-container);
 
                 .ind-tab {
                     flex: 1 1 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
                     width: auto;
                     min-width: 0;
+                    height: 100%;
                     margin: 0;
-                    /* 28px tall: 4px 8px at 15px/1em, 20px line */
-                    padding: 0.2667em 0.5333em;
+                    padding: 0 0.5333em; /* 0 8px at 15px/1em */
                     font-size: 0.9375em; /* 15px at 16px/1em */
                     line-height: 1.3333;
+                    font-weight: 500;
                     border: none;
-                    border-radius: 6px;
+                    border-radius: 4px;
                     background-color: transparent;
                     color: var(--color-text-settings-secondary);
 
@@ -2227,14 +2296,21 @@ label.preferences-radio-choice-label {
                         );
                     }
 
+                    &:focus-visible {
+                        outline: 2px solid
+                            var(--color-outline-settings-input-focus);
+                        outline-offset: -2px;
+                    }
+
                     &.selected {
                         background-color: var(
                             --color-background-tab-picker-selected-tab
                         );
-                        box-shadow: 0 1px 2px
-                            var(--color-shadow-settings-tab-selected);
+                        box-shadow:
+                            0 0 0 1px
+                                var(--color-outline-settings-nav-current-row),
+                            0 1px 3px var(--color-shadow-settings-tab-selected);
                         color: var(--color-text-settings-nav-current-row);
-                        font-weight: 500;
                     }
                 }
             }
@@ -2270,7 +2346,6 @@ label.preferences-radio-choice-label {
         }
 
         .sidebar-item {
-            position: relative;
             display: grid;
             grid-template:
                 "starting-anchor-element row-content ending-anchor-element" auto /
@@ -2291,32 +2366,21 @@ label.preferences-radio-choice-label {
                 background-color: var(--color-background-navigation-item-hover);
             }
 
-            /* The current row: a quiet brand tint, a brand icon, and
-               a short brand accent bar on its leading edge, so the
-               active section reads at a glance. */
+            /* The current row is raised like the left sidebar's
+               active view: the white "active narrow" chip with a
+               hairline ring and a soft shadow, with its label and
+               icon in the brand colour. */
             &.active {
-                background-color: var(
-                    --color-background-settings-nav-current-row
-                );
+                background-color: var(--color-background-active-narrow-filter);
+                box-shadow:
+                    0 0 0 1px var(--color-outline-settings-nav-current-row),
+                    0 1px 2px var(--color-shadow-settings-nav-current-row);
                 color: var(--color-text-settings-nav-current-row);
                 font-weight: 500;
 
-                &::before {
-                    content: "";
-                    position: absolute;
-                    left: 0;
-                    top: 0.4667em;
-                    bottom: 0.4667em;
-                    width: 3px;
-                    border-radius: 0 3px 3px 0;
-                    background-color: var(
-                        --color-accent-settings-nav-current-row
-                    );
-                }
-
                 &:hover {
                     background-color: var(
-                        --color-background-settings-nav-current-row-hover
+                        --color-background-hover-narrow-filter
                     );
                 }
 
@@ -2327,7 +2391,7 @@ label.preferences-radio-choice-label {
 
             /* Zulip moves focus to the current row when the section
                changes, so a ring there would be shown all the time;
-               the brand tint already marks it. Other rows get a
+               the raised chip already marks it. Other rows get a
                brand ring for keyboard focus. */
             &:focus-visible:not(.active) {
                 outline: 2px solid var(--color-outline-settings-input-focus);
@@ -3642,27 +3706,213 @@ label.preferences-radio-choice-label {
     }
 }
 
-/* Legacy `.tip` boxes take the colours and shape of Zulip's info
-   banner, a step smaller than body text, so they match the banners
-   shown elsewhere in settings. */
+/* End of settings restyle: form controls. */
+
+/* Settings restyle: notes, tips and permission banners.
+
+   Every inline note in the settings overlays reads as one modern
+   Zulip info banner: the info banner colours, an 8px radius, compact
+   10px 12px padding, text at a readable size, and a leading icon
+   that hangs beside the text when it wraps. Permission notes ("Only
+   organization owners can edit these settings.", "You do not have
+   permission to ...") get a lock; other notes an info circle. The
+   icons come from FontAwesome, as the nav's lock icons do. */
 #settings_page,
 #subscription_overlay .right,
 #groups_overlay .right {
-    .tip {
-        max-width: 62ch;
-        /* 8px 12px at 15px/1em */
-        padding: 0.5333em 0.8em;
-        /* 14px at 15px/1em */
-        font-size: 0.9333em;
-        line-height: 1.45;
+    /* Zulip banners (.banner) in a section: the info and permission
+       banners get the compact padding and the 8px radius. */
+    .admin-permissions-banner,
+    .settings-section .banner.banner-info {
+        /* 6px above and below the label's own 4px padding gives
+           10px; 12px at the sides. All at 16px/1em. */
+        --banner-grid-template-rows: 0.375em auto 0.375em;
+        --banner-grid-template-columns: 0.75em minmax(0, 1fr)
+            minmax(0, auto) 0.75em;
+
+        border-radius: 8px;
+
+        .banner-label {
+            position: relative;
+            /* Room for the hanging icon: 16px icon + 8px gap. */
+            padding-left: 1.5em;
+            font-size: 0.9375em; /* 15px at 16px/1em */
+            line-height: 1.3333; /* 20px at 15px/1em */
+
+            &::before {
+                content: "\f05a"; /* fa-info-circle */
+                position: absolute;
+                /* The label's 4px top padding at 15px/1em. */
+                top: 0.2667em;
+                left: 0;
+                width: 1.0667em; /* 16px at 15px/1em */
+                font-family: FontAwesome;
+                font-weight: 400;
+                line-height: 1.3333;
+                text-align: center;
+                opacity: 0.8;
+            }
+        }
+    }
+
+    .banner.admin-permissions-banner {
+        /* Notes about permissions are as wide as their text, up to
+           a readable measure. */
+        width: fit-content;
+        max-width: min(100%, 62ch);
+        margin-bottom: 0;
+
+        .banner-label::before {
+            content: "\f023"; /* fa-lock */
+        }
+    }
+
+    /* The banner wrapper owns the space below a permission banner
+       (see .settings-section .banner-wrapper above); the overlays
+       have no such wrapper, so space the banner itself there. */
+    .stream-settings-tip-container .banner.admin-permissions-banner {
+        margin-bottom: 1em;
+    }
+
+    /* Legacy notes: `.tip` boxes ("You do not have permission to add
+       custom emoji.", "AI summaries are not enabled ...") and the
+       channel `.admin-permissions-tip` ("Organization administrators
+       can administer ...") take the same banner look. */
+    .tip,
+    .admin-permissions-tip {
+        position: relative;
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: min(100%, 62ch);
+        /* 10px 12px 10px 36px at 15px/1em */
+        padding: 0.6667em 0.8em 0.6667em 2.4em;
+        font-size: 0.9375em; /* 15px at 16px/1em */
+        line-height: 1.3333;
         color: var(--color-text-info-banner);
         background-color: var(--color-background-info-banner);
-        border-color: var(--color-border-info-banner);
+        border: 1px solid var(--color-border-info-banner);
         border-radius: 8px;
+
+        &::before {
+            content: "\f05a"; /* fa-info-circle */
+            position: absolute;
+            /* 10px 12px at 15px/1em, minus the 1px border */
+            top: 0.6em;
+            left: 0.7333em;
+            width: 1.0667em; /* 16px at 15px/1em */
+            margin: 0;
+            font-family: FontAwesome;
+            font-weight: 400;
+            line-height: 1.3333;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        a.help_link_widget {
+            color: inherit;
+        }
+    }
+
+    /* Permission tips get the lock. */
+    .emoji-settings-tip-container .tip::before {
+        content: "\f023"; /* fa-lock */
+    }
+
+    /* Save status messages ("Saved", errors) are small, quiet pills
+       in Zulip's success and danger banner colours, instead of the
+       legacy hard-coded green and red outlines. The inline statuses
+       beside profile fields stay as plain coloured text. */
+    .alert-notification:not(:empty) {
+        /* 2px 8px at 14px/1em */
+        padding: 0.1429em 0.5714em;
+        font-size: 0.875em;
+        line-height: 1.4286;
+        color: var(--color-text-success-banner);
+        background-color: var(--color-background-success-banner);
+        border: 1px solid var(--color-border-success-banner);
+        border-radius: 6px;
+
+        &.alert-error {
+            color: var(--color-text-danger-banner);
+            background-color: var(--color-background-danger-banner);
+            border-color: var(--color-border-danger-banner);
+        }
+
+        &:is(
+                .custom-field-status,
+                .full-name-status,
+                .timezone-setting-status
+            ) {
+            padding: 0;
+            background-color: transparent;
+            border: none;
+        }
+    }
+
+    /* The nav's lock icons (shown on sections the user cannot
+       edit) are muted, turning to the default text colour on hover
+       to hint at their tooltip. */
+    .sidebar-item .locked {
+        transition: color 0.1s ease-out;
+
+        &:hover {
+            color: var(--color-text-default);
+        }
     }
 }
 
-/* End of settings restyle: form controls. */
+@media (prefers-reduced-motion: reduce) {
+    #settings_page,
+    #subscription_overlay .right,
+    #groups_overlay .right {
+        .sidebar-item .locked {
+            transition: none;
+        }
+    }
+}
+
+/* End of settings restyle: notes, tips and permission banners. */
+
+/* Settings restyle: responsive frame.
+
+   Wide and medium screens keep the compact, centred 960px frame.
+   On tablets and narrow windows the frame uses nearly the whole
+   viewport, matching the channel and group overlays, and on phones
+   it fills the screen edge to edge, like a native settings screen. */
+@media (width < $md_min) {
+    #settings_page {
+        --settings-overlay-frame-height: 95dvh;
+
+        width: calc(100vw - 1em);
+        margin-top: calc((100dvh - var(--settings-overlay-frame-height)) / 2);
+    }
+}
+
+@media (width < $sm_min) {
+    #settings_overlay_container #settings_page {
+        box-shadow: none;
+    }
+
+    #settings_page {
+        --settings-overlay-frame-height: 100dvh;
+
+        width: 100vw;
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    :is(#subscription_overlay, #groups_overlay) .two-pane-settings-container {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* End of settings restyle: responsive frame. */
 
 @media (width < $lg_min) {
     .settings-email-column {
