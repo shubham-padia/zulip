@@ -274,23 +274,50 @@
         display: none;
     }
 
-    /* An opaque header paints the card's fill over the solid
-       sidebar surface, so that it matches the card and hides what
-       scrolls under it. */
+    /* An opaque header paints the card's fill, and the colors of
+       its title row, over the solid sidebar surface, so that it
+       matches its card and hides what scrolls under it. */
     #direct-messages-section-header.sidebar-header-drop-shadow,
     .stream-list-subsection-header:is(
-            .sidebar-header-drop-shadow,
-            .sidebar-header-pushed
-        ):not(:hover, :has(.left_sidebar_menu_icon_visible)) {
+        .sidebar-header-drop-shadow,
+        .sidebar-header-pushed
+    ) {
+        --background-image-sidebar-section-stuck-header:
+            linear-gradient(
+                var(--color-sidebar-section-head-top, transparent),
+                var(--color-sidebar-section-head-bottom, transparent)
+            ),
+            linear-gradient(
+                var(--color-background-sidebar-section-card),
+                var(--color-background-sidebar-section-card)
+            );
+
         background-color: var(--color-background-sidebar-sticky);
-        background-image: linear-gradient(
-            var(--color-background-sidebar-section-card),
-            var(--color-background-sidebar-section-card)
-        );
+        background-image: var(--background-image-sidebar-section-stuck-header);
+
+        &:is(:hover, :has(.left_sidebar_menu_icon_visible)) {
+            background-image:
+                linear-gradient(
+                    var(--color-background-hover-narrow-filter),
+                    var(--color-background-hover-narrow-filter)
+                ),
+                var(--background-image-sidebar-section-stuck-header);
+        }
     }
 
-    .stream-list-subsection-header.sidebar-header-drop-shadow {
-        border-radius: 12px 12px 0 0;
+    /* A stuck channel section header spans its card's full width,
+       as its title row does. */
+    .stream-list-subsection-header:is(
+        .sidebar-header-drop-shadow,
+        .sidebar-header-pushed
+    ) {
+        margin-inline: -4px;
+        padding-inline: 4px;
+
+        &,
+        &:hover {
+            border-radius: 12px 12px 0 0;
+        }
     }
 }
 
@@ -367,6 +394,177 @@
     --color-sidebar-title-chevron: var(--color-icon-sidebar-row);
 }
 
+/* Section colors of the card option. Each card has a hue, and the
+   color options mix it into the card: into its title row (the head)
+   and into the rows below it (the body). The head colors run from
+   the top of the title row to its bottom, and the body colors from
+   the top of the first row to 4em below it. */
+:root.rs-sections-card:not(.rs-sidebar-cards) #left-sidebar {
+    #left-sidebar-navigation-area {
+        --color-sidebar-section-hue: var(--color-sidebar-section-hue-views);
+    }
+
+    .direct-messages-container {
+        --color-sidebar-section-hue: var(--color-recipient-bar-dm-swatch);
+    }
+
+    .stream-list-section-container {
+        &:nth-child(5n + 1) {
+            --color-sidebar-section-hue: var(
+                --color-sidebar-section-hue-folder-1
+            );
+        }
+
+        &:nth-child(5n + 2) {
+            --color-sidebar-section-hue: var(
+                --color-sidebar-section-hue-folder-2
+            );
+        }
+
+        &:nth-child(5n + 3) {
+            --color-sidebar-section-hue: var(
+                --color-sidebar-section-hue-folder-3
+            );
+        }
+
+        &:nth-child(5n + 4) {
+            --color-sidebar-section-hue: var(
+                --color-sidebar-section-hue-folder-4
+            );
+        }
+
+        &:nth-child(5n + 5) {
+            --color-sidebar-section-hue: var(
+                --color-sidebar-section-hue-folder-5
+            );
+        }
+    }
+
+    #stream-list-pinned-streams-container {
+        --color-sidebar-section-hue: var(--color-sidebar-section-hue-pinned);
+    }
+
+    #stream-list-normal-streams-container {
+        --color-sidebar-section-hue: var(--color-recipient-bar-neutral-swatch);
+    }
+}
+
+/* Tint: the whole card takes a soft wash of its hue. */
+:root.rs-sections-card.rs-sectiontint-tint
+    #left-sidebar
+    :is(
+        #left-sidebar-navigation-area,
+        .direct-messages-container,
+        .stream-list-section-container
+    ) {
+    --color-sidebar-section-head-top: light-dark(
+        color-mix(in srgb, var(--color-sidebar-section-hue) 8%, transparent),
+        color-mix(in srgb, var(--color-sidebar-section-hue) 10%, transparent)
+    );
+    --color-sidebar-section-head-bottom: var(--color-sidebar-section-head-top);
+    --color-sidebar-section-body: var(--color-sidebar-section-head-top);
+    --color-sidebar-section-body-end: var(--color-sidebar-section-head-top);
+}
+
+/* Band: only the title row takes its hue, a step stronger, as the
+   recipient headers of the message feed do. */
+:root.rs-sections-card.rs-sectiontint-band
+    #left-sidebar
+    :is(
+        #left-sidebar-navigation-area,
+        .direct-messages-container,
+        .stream-list-section-container
+    ) {
+    --color-sidebar-section-head-top: light-dark(
+        color-mix(in srgb, var(--color-sidebar-section-hue) 15%, transparent),
+        color-mix(in srgb, var(--color-sidebar-section-hue) 17%, transparent)
+    );
+    --color-sidebar-section-head-bottom: var(--color-sidebar-section-head-top);
+    --color-sidebar-section-body: transparent;
+    --color-sidebar-section-body-end: transparent;
+}
+
+/* Glow: the hue is strongest at the top of the card, and fades out
+   over its first rows. */
+:root.rs-sections-card.rs-sectiontint-glow
+    #left-sidebar
+    :is(
+        #left-sidebar-navigation-area,
+        .direct-messages-container,
+        .stream-list-section-container
+    ) {
+    --color-sidebar-section-head-top: light-dark(
+        color-mix(in srgb, var(--color-sidebar-section-hue) 18%, transparent),
+        color-mix(in srgb, var(--color-sidebar-section-hue) 20%, transparent)
+    );
+    --color-sidebar-section-head-bottom: light-dark(
+        color-mix(in srgb, var(--color-sidebar-section-hue) 10%, transparent),
+        color-mix(in srgb, var(--color-sidebar-section-hue) 11%, transparent)
+    );
+    --color-sidebar-section-body: var(--color-sidebar-section-head-bottom);
+    --color-sidebar-section-body-end: transparent;
+}
+
+:root.rs-sections-card:not(.rs-sidebar-cards, .rs-sectiontint-plain)
+    #left-sidebar {
+    /* Header counts take the row icons' darker ink, so that they
+       keep AA contrast on the colored title rows. */
+    :is(#direct-messages-section-header, .stream-list-subsection-header)
+        .unread_count {
+        color: var(--color-icon-sidebar-row);
+    }
+
+    #left-sidebar-navigation-area,
+    .stream-list-section-container {
+        background-image: linear-gradient(
+            var(--color-sidebar-section-head-top),
+            var(--color-sidebar-section-head-bottom)
+                var(--height-sidebar-section-header),
+            var(--color-sidebar-section-body)
+                var(--height-sidebar-section-header),
+            var(--color-sidebar-section-body-end)
+                calc(var(--height-sidebar-section-header) + 4em)
+        );
+    }
+
+    #direct-messages-section-header {
+        --background-image-sidebar-section-head: linear-gradient(
+            var(--color-sidebar-section-head-top),
+            var(--color-sidebar-section-head-bottom)
+        );
+
+        background-image: var(--background-image-sidebar-section-head);
+
+        &:hover {
+            background-image:
+                linear-gradient(
+                    var(--color-background-hover-narrow-filter),
+                    var(--color-background-hover-narrow-filter)
+                ),
+                var(--background-image-sidebar-section-head);
+        }
+
+        &.active-direct-messages-section {
+            background-image:
+                linear-gradient(
+                    var(--color-background-active-narrow-filter),
+                    var(--color-background-active-narrow-filter)
+                ),
+                var(--background-image-sidebar-section-head);
+        }
+    }
+
+    #left_sidebar_scroll_container
+        .direct-messages-container.zoomed-out:not(
+            #direct-messages-section-header
+        ) {
+        background-image: linear-gradient(
+            var(--color-sidebar-section-body),
+            var(--color-sidebar-section-body-end) 4em
+        );
+    }
+}
+
 /* Divider: a hairline runs above each section after the first,
    and the header starts where the rows start: the chevron sits in
    the column of the row icons, and the title in the column of the
@@ -424,9 +622,8 @@
     }
 }
 
-/* The divider and icon options, and the card option's icon column
-   and disc toggles, line every header up with the rows below it, as
-   the source sidebar option does. */
+/* The divider and icon options line every header up with the rows
+   below it, as the source sidebar option does. */
 :root:is(
         .rs-sections-divider,
         .rs-sections-icon,

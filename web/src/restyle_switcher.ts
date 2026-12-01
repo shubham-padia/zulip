@@ -79,6 +79,16 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "sectiontint",
+        label: "Section color",
+        options: [
+            ["band", "Band"],
+            ["tint", "Tint"],
+            ["glow", "Glow"],
+            ["plain", "Plain"],
+        ],
+    },
+    {
         key: "sidebarfont",
         label: "Sidebar font",
         options: [

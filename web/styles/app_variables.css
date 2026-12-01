@@ -1293,6 +1293,40 @@
         hsl(0deg 0% 100% / 62%),
         hsl(228deg 30% 90% / 5%)
     );
+    /* The hues of the section colors of the card option for
+       sidebar sections. Views take the accent's blue, direct
+       messages the violet of direct message headers, pinned
+       channels amber, and other channels the slate of headers with
+       no channel color; the channel folders take five hues in turn.
+       The section cards mix in a little of their hue. */
+    --color-sidebar-section-hue-views: light-dark(
+        hsl(222deg 70% 55%),
+        hsl(222deg 75% 70%)
+    );
+    --color-sidebar-section-hue-pinned: light-dark(
+        hsl(36deg 85% 48%),
+        hsl(38deg 80% 62%)
+    );
+    --color-sidebar-section-hue-folder-1: light-dark(
+        hsl(174deg 55% 38%),
+        hsl(174deg 50% 58%)
+    );
+    --color-sidebar-section-hue-folder-2: light-dark(
+        hsl(346deg 62% 55%),
+        hsl(346deg 70% 72%)
+    );
+    --color-sidebar-section-hue-folder-3: light-dark(
+        hsl(200deg 70% 45%),
+        hsl(200deg 70% 66%)
+    );
+    --color-sidebar-section-hue-folder-4: light-dark(
+        hsl(142deg 42% 40%),
+        hsl(142deg 40% 62%)
+    );
+    --color-sidebar-section-hue-folder-5: light-dark(
+        hsl(282deg 45% 55%),
+        hsl(282deg 50% 72%)
+    );
     /* The round button of the disc section toggle. */
     --color-background-sidebar-section-disc: light-dark(
         hsl(228deg 25% 40% / 8%),
