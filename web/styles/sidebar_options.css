@@ -58,14 +58,12 @@
         --color-sidebar-action-hover: var(--color-text-sidebar-row);
         --box-shadow-sidebar-sticky-header-drop: 0 1px 0
             var(--color-border-sidebar-sticky);
-        /* The surface that sticky headers sit on, and a frosted
-           version of it for headers that are stuck while content
-           scrolls under them. */
+        /* The surface that sticky headers sit on. Headers that are
+           stuck while content scrolls under them paint it solid, so
+           that no text shows through them. */
         --color-background-sidebar-surface: var(--color-background);
-        --color-background-sidebar-sticky: color-mix(
-            in srgb,
-            var(--color-background-sidebar-surface) 85%,
-            transparent
+        --color-background-sidebar-sticky: var(
+            --color-background-sidebar-surface
         );
     }
 
@@ -199,8 +197,10 @@
         margin-bottom: 0.7143em; /* 10px at 14px/1em */
     }
 
-    /* Sticky headers sit on the canvas, and fill in with a frosted
-       backdrop only while content scrolls under them. */
+    /* Sticky headers sit on the canvas, and fill in only while
+       content scrolls under them. A stuck header ends in a short fade
+       rather than a hard edge, so that a row cut off below it fades
+       out instead of showing as a sliver of text. */
     #direct-messages-section-header,
     .stream-list-subsection-header,
     .buddy-list-subsection-header {
@@ -213,7 +213,11 @@
 
         &.sidebar-header-drop-shadow {
             background-color: var(--color-background-sidebar-sticky);
-            backdrop-filter: blur(12px) saturate(1.4);
+
+            &:not(:hover, :has(.left_sidebar_menu_icon_visible)) {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
 
             &:hover {
                 background-image: linear-gradient(
@@ -221,7 +225,31 @@
                     var(--color-background-hover-narrow-filter)
                 );
             }
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                /* Below the 1px hairline of the drop shadow. */
+                top: calc(100% + 1px);
+                height: 1.25em;
+                background-image: linear-gradient(
+                    var(--color-background-sidebar-sticky),
+                    transparent
+                );
+                pointer-events: none;
+            }
         }
+    }
+
+    /* A folder header stuck right under the direct messages header
+       would sit under that header's fade. */
+    #left_sidebar_scroll_container:has(
+            .stream-list-subsection-header.sidebar-header-drop-shadow
+        )
+        #direct-messages-section-header::after {
+        display: none;
     }
 
     #direct-messages-section-header.active-direct-messages-section {
