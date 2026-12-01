@@ -2905,7 +2905,7 @@ label.preferences-radio-choice-label {
             cursor: not-allowed;
 
             .zulip-icon-chevron-down {
-                opacity: 0.5;
+                opacity: 0.35;
             }
         }
 
@@ -2977,8 +2977,10 @@ label.preferences-radio-choice-label {
     /* Disabled settings keep a readable, muted label instead of
        the legacy flat grey. */
     .control-label-disabled,
-    .group_setting_disabled .group-setting-label {
+    .group_setting_disabled .group-setting-label,
+    .settings-checkbox-wrapper:has(input:disabled) label.inline {
         color: var(--color-text-settings-label-disabled);
+        opacity: 1;
     }
 }
 
@@ -3129,16 +3131,20 @@ label.preferences-radio-choice-label {
 }
 
 /* The theme picker in Preferences: Zulip's tab picker at the
-   control height, with 6px corners and brand icons. */
+   control height, an 8px container with 2px padding, and the
+   selected tab as a white surface with a soft shadow (no outline)
+   and a brand icon. */
 #settings_page .tab-picker {
     /* 32px at 16px/1em, the tab picker's own font size */
     height: 2em;
     padding: 2px;
-    border-radius: var(--settings-control-radius);
+    gap: 2px;
+    border-radius: 8px;
 
     .tab-option-content {
         padding-block: 0;
-        border-radius: 4px;
+        border: none;
+        border-radius: 6px;
 
         & .zulip-icon {
             color: var(--color-text-settings-field-description);
@@ -3155,7 +3161,64 @@ label.preferences-radio-choice-label {
     }
 
     .slider {
+        border: none;
+        border-radius: 6px;
+        box-shadow: 0 1px 2px var(--color-shadow-settings-overlay-contact);
+    }
+}
+
+/* The read-only Email field on Account & privacy reads as a value:
+   a transparent field with a light border and secondary text, with
+   the edit (pencil) button sitting as a 28px ghost icon button at
+   the field's right end. */
+#settings_page #account-settings .change-email {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+
+    #email_field_container .settings_text_input:disabled {
+        color: var(--color-text-settings-field-description);
+        -webkit-text-fill-color: var(--color-text-settings-field-description);
+        background-color: transparent;
+        border-color: var(--color-border-settings-input-disabled);
+        cursor: default;
+    }
+
+    &:has(#change_email_button:not(.hide))
+        #email_field_container
+        .settings_text_input {
+        /* Reserve room for the 28px button inside the field, keeping
+           the field's outer width unchanged. */
+        padding-right: calc(var(--input-horizontal-padding) + 1.8667em);
+        width: calc(
+            var(--modal-input-width) - 2 * var(--input-horizontal-padding) -
+                1.8667em - 2 * var(--input-border-width)
+        );
+    }
+
+    /* `:not(.hide)` keeps the shared `.hide` class working, since the
+       `display` below would otherwise win over it. */
+    #change_email_button:not(.hide) {
+        position: absolute;
+        /* (32px control - 28px button) / 2, at 15px/1em */
+        top: 0.1333em;
+        right: 0.1333em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* 28px at 15px/1em */
+        width: 1.8667em;
+        height: 1.8667em;
+        padding: 0;
         border-radius: 4px;
+        background-color: transparent;
+        color: var(--color-text-settings-field-description);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-text-default);
+            background-color: var(--color-background-navigation-item-hover);
+        }
     }
 }
 
@@ -3247,18 +3310,45 @@ label.preferences-radio-choice-label {
         }
     }
 
+    /* Pills in enabled pickers: the usual soft chip in the light
+       theme, and a neutral chip in the dark theme rather than a
+       saturated navy one. */
+    .pill-container.person_picker .pill {
+        background-color: var(--color-background-settings-pill);
+
+        &:not(:focus) {
+            box-shadow: inset 0 0 0 1px var(--color-border-settings-pill);
+        }
+
+        &:hover {
+            background-color: var(--color-background-settings-pill-hover);
+        }
+    }
+
     /* Disabled pickers: a quiet tinted surface and lighter hairline,
-       with the pills kept in shape but muted, and no remove button. */
+       with the pills shown as plain muted text (no chip, no remove
+       button), so the picker reads as a value, not a grey slab. */
     .group_setting_disabled .pill-container.person_picker,
     .pill-container.person_picker.not-editable-by-user {
         background-color: var(--color-background-settings-input-disabled);
         border-color: var(--color-border-settings-input-disabled);
         opacity: 1;
 
-        .pill {
+        .pill,
+        .pill:hover {
             color: var(--color-text-settings-input-disabled);
-            background-color: var(--color-background-settings-pill-disabled);
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
             cursor: not-allowed;
+
+            .pill-label {
+                margin: 0;
+            }
+
+            .pill-image-border {
+                border-color: transparent;
+            }
 
             .exit {
                 display: none;
@@ -3267,6 +3357,11 @@ label.preferences-radio-choice-label {
             .pill-image {
                 opacity: 0.7;
             }
+        }
+
+        /* Without chips, a comma keeps several values apart. */
+        .pill:has(+ .pill)::after {
+            content: ",";
         }
 
         .input:first-child:empty::before {
