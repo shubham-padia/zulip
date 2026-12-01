@@ -1664,6 +1664,10 @@
         hsl(3deg 57% 45%),
         hsl(3deg 73% 74%)
     );
+    --color-border-settings-image-upload: light-dark(
+        hsl(0deg 0% 0% / 10%),
+        hsl(0deg 0% 100% / 10%)
+    );
     --color-text-clear-search-button: light-dark(
         hsl(0deg 0% 80%),
         hsl(236deg 33% 80%)
