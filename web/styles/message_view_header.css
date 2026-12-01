@@ -51,7 +51,9 @@
         }
 
         .navbar-icon {
-            margin: 0 8px 0 5px;
+            /* Centers the icon over the recipient bar's icon below
+               it, without moving the title. */
+            margin: 0 6px 0 7px;
             /* Align all icons to center. */
             align-self: center;
         }
