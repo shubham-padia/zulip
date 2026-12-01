@@ -1723,13 +1723,17 @@
         hsl(0deg 0% 0% / 10%),
         hsl(0deg 0% 100% / 8%)
     );
+    --color-shadow-two-pane-settings-near: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 0% / 30%)
+    );
     --color-shadow-two-pane-settings-drop: light-dark(
-        hsl(0deg 0% 0% / 22%),
+        hsl(0deg 0% 0% / 20%),
         hsl(0deg 0% 0% / 55%)
     );
     --color-text-two-pane-settings-secondary: light-dark(
-        hsl(0deg 0% 40%),
-        hsl(0deg 0% 64%)
+        hsl(0deg 0% 42%),
+        hsl(0deg 0% 65%)
     );
     --color-background-two-pane-settings-row-selected: light-dark(
         color-mix(in oklch, hsl(254deg 99% 68%) 12%, transparent),

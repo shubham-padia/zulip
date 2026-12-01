@@ -1801,23 +1801,29 @@
     }
 }
 
-/* ===== Settings restyle ("Tidy"): channel and group settings overlays =====
+/* ===== Settings restyle: channel and group settings overlays =====
    These rules restyle #subscription_overlay and #groups_overlay with
    Zulip's newer components (tab picker, icon buttons, action buttons,
-   left-sidebar style rows). The ID scope keeps them from leaking into
-   other overlays and lets them win over the legacy rules above
-   without !important. */
+   left-sidebar style rows) and a few brand accents. The ID scope
+   keeps them from leaking into other overlays and lets them win over
+   the legacy rules above without !important. */
 :is(#subscription_overlay, #groups_overlay) {
-    /* Overlay frame: white surface, 8px radius, soft shadow. */
+    /* Overlay frame: a little smaller than before, with a 10px radius
+       and a soft layered shadow (hairline ring, close shadow, wide
+       ambient drop). */
     .two-pane-settings-container {
+        max-width: 1000px;
+        height: 88%;
+        max-height: 820px;
         background-color: var(--color-background-two-pane-settings);
-        border-radius: 8px;
+        border-radius: 10px;
         box-shadow:
             0 0 0 1px var(--color-shadow-two-pane-settings-ring),
-            0 12px 40px var(--color-shadow-two-pane-settings-drop);
+            0 2px 6px var(--color-shadow-two-pane-settings-near),
+            0 24px 56px -8px var(--color-shadow-two-pane-settings-drop);
     }
 
-    /* Header: sentence case, not shouty, title on the left. */
+    /* Header: sentence case title on the left, not shouty. */
     .two-pane-settings-header {
         text-transform: none;
         font-weight: 600;
@@ -1825,6 +1831,7 @@
         font-size: 1.0667em;
         background-color: var(--color-background-two-pane-settings);
         border-bottom: 1px solid var(--color-border-two-pane-settings);
+        /* 8px at 16px/1em */
         padding-right: 0.5em;
 
         .subscriptions-title,
@@ -1843,7 +1850,7 @@
             /* 32px at 16px/1em */
             width: 2em;
             height: 2em;
-            border-radius: 4px;
+            border-radius: 6px;
             color: var(--color-text-neutral-icon-button);
 
             &:hover {
@@ -1881,12 +1888,13 @@
        Your groups/All groups/Roles, the sort toggle, and the
        General/Personal/Subscribers and General/Members/Permissions
        tabs) is drawn as Zulip's tab picker: a tinted track with the
-       selected tab raised on a white, outlined chip. */
+       selected tab raised on a white, outlined chip, its label in the
+       brand colour. */
     .tab-switcher {
         box-sizing: border-box;
         gap: var(--grid-gap-tab-picker);
-        padding: 1px;
-        border-radius: 5px;
+        padding: 2px;
+        border-radius: 6px;
         background-color: var(--color-background-tab-picker-container);
 
         .ind-tab {
@@ -1911,7 +1919,7 @@
             }
 
             &.selected {
-                color: var(--color-text-default);
+                color: var(--color-text-brand-subtle-action-button);
                 background-color: var(
                     --color-background-tab-picker-selected-tab
                 );
@@ -1932,6 +1940,11 @@
 }
 
 @media (width < $md_min) {
+    /* On narrow screens, use nearly the full height again. */
+    :is(#subscription_overlay, #groups_overlay) .two-pane-settings-container {
+        height: 95%;
+    }
+
     /* On narrow screens the detail pane is the full overlay width,
        so let the General/Personal/Subscribers/Permissions tabs size
        to their labels instead of overflowing the pane. */
