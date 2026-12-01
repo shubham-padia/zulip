@@ -282,6 +282,9 @@
 
 :root.rs-feed-cards {
     --feed-group-gap: 0.5em; /* 8px at 16px/1em */
+    /* The message fills sit 8px inside the card on every side, so
+       that the selected message's fill has an even frame. */
+    --feed-first-row-gap: 0.5em; /* 8px at 16px/1em */
 
     .message-feed {
         --color-background-stream-message-content: var(
