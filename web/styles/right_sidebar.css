@@ -799,3 +799,21 @@
         }
     }
 }
+
+/* On the floating panel, rows sit 4px in from the panel's sides,
+   as they do on the left panel, so that a hovered row's fill never
+   touches the panel's edge. The filter field starts at the rows'
+   left edge. */
+:root.rs-sidebar-floating #right-sidebar {
+    /* The panel's right gutter already keeps rows clear of the
+       scrollbar. */
+    --width-simplebar-scroll-hover: 12px;
+
+    .right-sidebar-items {
+        padding-left: 7px;
+    }
+
+    #userlist-header {
+        padding-left: 0;
+    }
+}
