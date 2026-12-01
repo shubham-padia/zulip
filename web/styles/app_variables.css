@@ -3869,15 +3869,15 @@
 :root.rs-bg-aurora {
     --color-canvas-gradient-start: light-dark(
         hsl(218deg 75% 94%),
-        hsl(226deg 38% 10%)
+        hsl(226deg 55% 11%)
     );
     --color-canvas-gradient-middle: light-dark(
         hsl(258deg 70% 95%),
-        hsl(258deg 26% 10.5%)
+        hsl(258deg 40% 11.5%)
     );
     --color-canvas-gradient-end: light-dark(
         hsl(330deg 75% 95.5%),
-        hsl(312deg 22% 10%)
+        hsl(312deg 38% 11%)
     );
 }
 
@@ -3899,15 +3899,15 @@
 :root.rs-bg-mist {
     --color-canvas-gradient-start: light-dark(
         hsl(216deg 32% 94%),
-        hsl(218deg 22% 9%)
+        hsl(218deg 34% 10.5%)
     );
     --color-canvas-gradient-middle: light-dark(
         hsl(198deg 30% 93.5%),
-        hsl(200deg 22% 9%)
+        hsl(200deg 32% 10.5%)
     );
     --color-canvas-gradient-end: light-dark(
         hsl(176deg 28% 92.5%),
-        hsl(178deg 20% 8.5%)
+        hsl(178deg 30% 10%)
     );
 }
 
