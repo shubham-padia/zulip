@@ -266,11 +266,11 @@ a.help_link_widget {
 .settings-section {
     display: none;
     box-sizing: border-box;
-    /* Keep settings at a readable line length. 760px at 15px/1em */
-    max-width: 50.6667em;
+    /* Keep settings at a readable line length. 760px at 16px/1em */
+    max-width: 47.5em;
     margin: 0;
-    /* 16px 26px 40px at 15px/1em */
-    padding: 1.0667em 1.7333em 2.6667em;
+    /* 24px 32px 40px at 16px/1em */
+    padding: 1.5em 2em 2.5em;
 
     &.show {
         display: block;
@@ -290,18 +290,21 @@ a.help_link_widget {
         padding: 0;
     }
 
-    /* Section, subsection and table titles share one heading
-       style in the settings overlay. */
+    /* Crisp, compact headings: a section title, and a smaller
+       subsection (and table) title, all in the default text colour
+       at weight 600. */
     .settings-section-title,
     .settings-subsection-title,
     .settings-table-title {
-        font-size: 1.25em;
-        font-weight: 500;
-        line-height: 1.25;
+        color: var(--color-text-default);
+        font-weight: 600;
+        letter-spacing: -0.005em;
     }
 
     .settings-section-title {
-        margin: 10px 0;
+        margin: 0 0 0.6em;
+        font-size: 1.25em; /* 20px at 16px/1em */
+        line-height: 1.3;
 
         &.transparent {
             background-color: transparent;
@@ -309,31 +312,113 @@ a.help_link_widget {
         }
     }
 
+    .settings-subsection-title,
+    .settings-table-title {
+        font-size: 1.0625em; /* 17px at 16px/1em */
+        line-height: 1.4;
+    }
+
     /* A subsection header holds the title, its help icon, and the
        save/discard buttons and status, all vertically centred. The
-       minimum height fits the action buttons, so the content below
-       does not shift when they appear. */
+       minimum height fits the 28px save/discard buttons, so the
+       content below does not shift when they appear. */
     .subsection-header {
-        /* 30px at 15px/1em */
-        min-height: 2em;
-        margin: 0 0 0.5em;
-        gap: 0.25em 0.625em;
+        min-height: 1.75em;
+        /* 12px under the header at 16px/1em */
+        margin: 0 0 0.75em;
+        gap: 0.25em 0.75em;
     }
 
     .settings-subsection-title {
         margin: 0;
     }
 
-    /* A hairline divider and spacing between consecutive
-       subsections. A subsection is a header or any element that
+    /* A hairline divider and 32px of space before each following
+       subsection. A subsection is a header or any element that
        directly or indirectly contains one, so this works for the
        different wrappers used across settings panels, and draws a
        single divider at each boundary even when wrappers nest. */
     :is(.subsection-header, :has(.subsection-header))
         ~ :is(.subsection-header, :has(.subsection-header)) {
-        margin-top: 1.25em;
-        padding-top: 1.25em;
+        margin-top: 2em;
+        padding-top: 1.5em;
         border-top: 1px solid var(--color-border-settings-subsection-divider);
+    }
+
+    /* Section intro paragraphs (e.g. "Configure regular expression
+       patterns ...") read as a quiet lead: muted, at a comfortable
+       line length, with a clear gap before the controls. */
+    > p,
+    > form > .alert-word-settings-note,
+    &#playground-settings > div > p,
+    &#realm-user-default-settings > div:first-child:not([class]) {
+        max-width: 62ch;
+        margin: 0 0 0.5em;
+        font-size: 0.9375em; /* 15px at 16px/1em */
+        line-height: 1.5;
+        color: var(--color-text-settings-secondary);
+    }
+
+    > p:not(:has(+ p)),
+    > form > .alert-word-settings-note,
+    &#playground-settings > div > p:not(:has(+ p)),
+    &#realm-user-default-settings > div:first-child:not([class]) {
+        margin-bottom: 1em;
+    }
+
+    /* Links in settings text use Zulip's link colour, underlined
+       only on hover. */
+    a:not(
+        .action-button,
+        .icon-button,
+        .help_link_widget,
+        .banner-link,
+        .modal__button,
+        .your-bots-link,
+        [role="button"]
+    ) {
+        color: var(--color-text-link);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-text-link-hover);
+            text-decoration: underline;
+            text-decoration-color: var(--color-text-link-decoration-hover);
+            text-underline-offset: 0.15em;
+        }
+    }
+
+    /* The (?) help icons beside titles and labels: small and muted,
+       turning brand on hover. */
+    a.help_link_widget,
+    i.settings-info-icon {
+        opacity: 1;
+        color: var(--color-text-settings-secondary);
+        transition: color 0.1s ease-out;
+
+        &:hover {
+            color: var(--color-text-brand-text-action-button);
+        }
+    }
+
+    a.help_link_widget {
+        margin-left: 0.25em;
+
+        .zulip-icon-help {
+            font-size: 0.875em;
+            vertical-align: -0.12em;
+        }
+    }
+
+    i.settings-info-icon {
+        font-size: 0.875em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        a.help_link_widget,
+        i.settings-info-icon {
+            transition: none;
+        }
     }
 
     .table-sticky-headers {
@@ -2801,9 +2886,9 @@ label.preferences-radio-choice-label {
 
     #settings_page {
         /* Narrower side padding when the section fills a small
-           overlay. 16px 14px 40px at 15px/1em */
+           overlay. 16px 16px 40px at 16px/1em */
         .settings-section {
-            padding: 1.0667em 0.9333em 2.6667em;
+            padding: 1em 1em 2.5em;
         }
 
         .settings-header.mobile {
