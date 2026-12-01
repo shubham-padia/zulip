@@ -5915,9 +5915,15 @@ input.settings_text_input:disabled {
     /* Pinned to the foot of the scrolling nav list, on a solid
        colour matching the foot of the nav so rows scroll under
        it. */
-    .settings-nav-bg-temp {
+    /* Both temporary switchers sit together, pinned to the foot of
+       the scrolling nav list. */
+    .settings-temp-switchers {
         position: sticky;
         bottom: 0;
+        z-index: 1;
+    }
+
+    .settings-nav-bg-temp {
         display: flex;
         flex-direction: column;
         gap: 0.375em; /* 6px at 16px/1em */
