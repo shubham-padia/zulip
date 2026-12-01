@@ -695,3 +695,107 @@
     padding-right: var(--width-simplebar-scroll-hover);
     padding-top: 30px;
 }
+
+/* In the redesigned sidebars, buddy list rows have the left
+   sidebar's 32px rhythm: a 24px avatar with rounded corners, like
+   the message avatars, on a row as tall as a left sidebar row. The
+   avatar hangs from the column where section headers start, as the
+   left sidebar's row icons do, and the name starts where the filter
+   placeholder does. */
+:root:is(
+        .rs-sidebar-native,
+        .rs-sidebar-source,
+        .rs-sidebar-floating,
+        .rs-sidebar-cards
+    )
+    #right-sidebar {
+    --right-sidebar-avatar-width: 1.5em; /* 24px at 16px/1em */
+    --right-sidebar-avatar-height: var(--right-sidebar-avatar-width);
+    --right-sidebar-avatar-right-margin: 0.5em; /* 8px at 16px/1em */
+    --right-sidebar-text-indent-with-avatar: calc(
+        var(--right-sidebar-header-icon-toggle-width) +
+            var(--right-sidebar-avatar-width) +
+            var(--right-sidebar-avatar-right-margin)
+    );
+    /* The presence dot sits on the avatar's bottom right corner,
+       a little past it, in a 2px cutout of the avatar. The cutout
+       is transparent, so it takes the color of the row under it,
+       hovered or not, on every sidebar surface. */
+    --right-sidebar-presence-dot-size: 0.5625em; /* 9px at 16px/1em */
+    --right-sidebar-presence-dot-overhang: 1.5px;
+    --right-sidebar-presence-dot-ring: 2px;
+
+    #userlist-header {
+        --input-icon-starting-offset: 1.5em; /* 24px at 16px/1em */
+        --input-icon-content-gap: 0.75em; /* 12px at 16px/1em */
+    }
+
+    #user-list.with_avatars .invite-user-link {
+        padding-left: var(--right-sidebar-header-icon-toggle-width);
+    }
+
+    .buddy-list-section .user_sidebar_entry.with_avatar {
+        .selectable_sidebar_block {
+            padding-left: var(--right-sidebar-header-icon-toggle-width);
+        }
+
+        /* The image carries the shape, so that the presence dot can
+           sit past the avatar's edge. */
+        .user-profile-picture-container .user-profile-picture {
+            overflow: visible;
+            border-radius: 0;
+            background-color: transparent;
+
+            > img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border-radius: 6px;
+                background-color: var(--color-buddy-list-avatar-loading);
+            }
+        }
+
+        .user-profile-picture-container:not(:has(.user-circle-offline))
+            .user-profile-picture
+            > img {
+            --presence-dot-center: calc(
+                100% - var(--right-sidebar-presence-dot-size) / 2 +
+                    var(--right-sidebar-presence-dot-overhang)
+            );
+            --presence-cutout-radius: calc(
+                var(--right-sidebar-presence-dot-size) / 2 +
+                    var(--right-sidebar-presence-dot-ring)
+            );
+
+            mask-image: radial-gradient(
+                circle at var(--presence-dot-center) var(--presence-dot-center),
+                transparent var(--presence-cutout-radius),
+                hsl(0deg 0% 0%) calc(var(--presence-cutout-radius) + 0.5px)
+            );
+        }
+
+        .user-circle:not(.user-circle-offline) {
+            display: block;
+            right: calc(-1 * var(--right-sidebar-presence-dot-overhang));
+            bottom: calc(-1 * var(--right-sidebar-presence-dot-overhang));
+            width: 1em;
+            height: 1em;
+            font-size: var(--right-sidebar-presence-dot-size);
+            line-height: 1;
+            border: 0;
+            background-color: transparent;
+
+            &::before {
+                display: block;
+                line-height: 1;
+            }
+        }
+
+        /* The idle dot fades into the cutout, rather than into the
+           page color that the upstream ring paints. */
+        .user-circle-idle {
+            background: var(--gradient-user-circle-idle);
+            background-clip: text;
+        }
+    }
+}
