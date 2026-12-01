@@ -927,15 +927,28 @@ input[type="checkbox"] {
     padding: 4px 14px;
 }
 
+/* The notification triggers grid is the same card as the other
+   settings tables: an outer hairline border with an 8px radius,
+   hairlines between rows only (no vertical gridlines), small muted
+   headers, centred checkboxes and ~40px rows. */
 #user-notification-settings,
 #realm-user-default-settings {
     .notification-table {
-        thead {
-            background-color: var(--color-background-notification-table-thead);
+        border: 1px solid var(--color-border-settings-table);
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 8px;
+
+        & thead {
+            background-color: transparent;
         }
 
         & th,
-        td {
+        & td {
+            /* Override the vertical and top gridlines of .table-bordered. */
+            border-top: 0;
+            border-left: 0;
+            border-bottom: 1px solid var(--color-border-settings-table-row);
             text-align: center;
             vertical-align: middle;
             cursor: default;
@@ -950,10 +963,60 @@ input[type="checkbox"] {
             }
         }
 
+        & th {
+            /* 6px 12px at 13px/1em */
+            padding: 0.4615em 0.9231em;
+            border-bottom-color: var(--color-border-settings-table);
+            /* 13px at 16px/1em */
+            font-size: 0.8125em;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--color-text-settings-table-muted);
+        }
+
+        /* The "Desktop" group label sits over its Visual and Audible
+           columns with a lighter hairline below it. */
+        & thead tr:first-child th[colspan] {
+            border-bottom-color: var(--color-border-settings-table-row);
+        }
+
+        & td {
+            box-sizing: border-box;
+            /* A minimum row height of 40px at 15px/1em. */
+            height: 2.6667em;
+            /* 6px 12px at 15px/1em */
+            padding: 0.4em 0.8em;
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            line-height: 1.4;
+
+            & label.checkbox {
+                margin: 0;
+            }
+        }
+
         & td:first-child {
             text-align: left;
-            font-weight: bold;
-            word-break: break-all;
+            font-weight: 400;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
+        & tbody tr:hover > td {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        & tbody:last-child > tr:last-child > td {
+            border-bottom: 0;
+        }
+
+        /* Round the hover background into the card's bottom corners. */
+        & tbody:last-child > tr:last-child > td:first-child {
+            border-bottom-left-radius: 7px;
+        }
+
+        & tbody:last-child > tr:last-child > td:last-child {
+            border-bottom-right-radius: 7px;
         }
     }
 }
@@ -1348,17 +1411,45 @@ input[type="checkbox"] {
         }
     }
 
-    .bot-list-table .user_row {
-        td.user_name {
-            width: 28%;
+    /* The bots table has six columns, so every cell stays on one line
+       and inner cells use 8px side padding. Role, bot type and the
+       actions take their natural width; the name gets the most of
+       what is left, then the email (truncated first), then the owner. */
+    .bot-list-table {
+        & th,
+        & td {
+            white-space: nowrap;
         }
 
-        td.settings-email-column {
-            width: 26%;
+        & th:not(:first-child, :last-child) {
+            /* 8px at 13px/1em */
+            padding-right: 0.6154em;
+            padding-left: 0.6154em;
         }
 
-        td:has(> .owner) {
-            width: 20%;
+        & td:not(:first-child, :last-child) {
+            /* 8px at 15px/1em */
+            padding-right: 0.5333em;
+            padding-left: 0.5333em;
+        }
+
+        .user_row {
+            td.user_name {
+                width: 34%;
+            }
+
+            td.settings-email-column {
+                width: 20%;
+            }
+
+            td:has(> .owner) {
+                width: 16%;
+            }
+
+            /* The avatar already marks the row as a bot. */
+            td.user_name .pill:has(.pill-image) .zulip-icon-bot {
+                display: none;
+            }
         }
     }
 
@@ -1367,6 +1458,32 @@ input[type="checkbox"] {
         display: flex;
         justify-content: flex-end;
         gap: 2px;
+    }
+}
+
+/* Linkifier and playground patterns and URL templates are code: a
+   small monospace face that breaks anywhere, instead of wrapping
+   awkwardly at slashes and braces. The linkifier "Example" column,
+   which also holds the drag handle, stays narrow. */
+#settings_page {
+    .admin_linkifiers_table .linkifier_pattern,
+    .admin_linkifiers_table .linkifier_url_template,
+    .admin_playgrounds_table .playground_url_template {
+        font-family: "Source Code Pro", monospace;
+        /* 13px at 15px/1em */
+        font-size: 0.8667em;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+    }
+
+    .admin_linkifiers_table td:first-child {
+        /* A fixed share of the width; see the user and bot tables
+           above for how `max-width: 0` makes the cell truncate. */
+        width: 18%;
+        max-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
@@ -1554,6 +1671,14 @@ input[type="checkbox"] {
                 --color-background-danger-icon-button-square-active
             );
         }
+    }
+
+    /* Disabled actions fade well back and get no hover, so they
+       clearly read as unavailable next to the enabled ones. */
+    &:disabled {
+        opacity: 0.3;
+        color: var(--color-text-neutral-icon-button);
+        background-color: transparent;
     }
 }
 
