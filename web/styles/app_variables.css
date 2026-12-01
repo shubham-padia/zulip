@@ -1769,17 +1769,9 @@
         hsl(0deg 0% 0% / 8%),
         hsl(0deg 0% 100% / 7%)
     );
-    --color-shadow-two-pane-settings-ring: light-dark(
-        hsl(0deg 0% 0% / 10%),
-        hsl(0deg 0% 100% / 8%)
-    );
     --color-shadow-two-pane-settings-near: light-dark(
         hsl(0deg 0% 0% / 8%),
         hsl(0deg 0% 0% / 30%)
-    );
-    --color-shadow-two-pane-settings-drop: light-dark(
-        hsl(0deg 0% 0% / 20%),
-        hsl(0deg 0% 0% / 55%)
     );
     --color-text-two-pane-settings-secondary: light-dark(
         hsl(0deg 0% 42%),
