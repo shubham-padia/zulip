@@ -1278,16 +1278,16 @@
         hsl(0deg 0% 100%),
         hsl(232deg 13% 14%)
     );
-    /* The closed search field is one neutral step off the
-       navbar canvas, so it reads as a field without a heavy
-       border. */
+    /* The closed search field sits on the navbar canvas, which may
+       be a gradient, so it is a translucent lift of whatever is
+       behind it, with a hairline. */
     --color-background-search-collapsed: light-dark(
-        hsl(228deg 24% 92%),
-        hsl(232deg 12% 12.5%)
+        hsl(0deg 0% 100% / 60%),
+        hsl(0deg 0% 100% / 7%)
     );
     --color-border-search: light-dark(
-        hsl(228deg 25% 25% / 11%),
-        hsl(228deg 30% 92% / 9%)
+        hsl(228deg 30% 30% / 8%),
+        hsl(0deg 0% 100% / 9%)
     );
     --color-border-search-hover: light-dark(
         hsl(228deg 25% 25% / 22%),

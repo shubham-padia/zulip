@@ -104,6 +104,11 @@
         #searchbox-input-container {
             width: var(--search-box-width);
 
+            /* Don't paint the translucent field color a second time. */
+            &.pill-container {
+                background: transparent;
+            }
+
             @media (width < $md_min) {
                 /* Square off the icon-only presentation. */
                 width: var(--search-box-height);
