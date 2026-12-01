@@ -107,6 +107,14 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "topicwrap",
+        label: "Long topic names",
+        options: [
+            ["wrap", "Wrap"],
+            ["single", "One line"],
+        ],
+    },
+    {
         key: "topbar",
         label: "Top bar",
         options: [

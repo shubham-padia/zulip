@@ -737,13 +737,6 @@
         }
     }
 
-    /* Topic names stay on one line. */
-    #stream_filters .sidebar-topic-name-inner {
-        display: block;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
     #left-sidebar .conversation-partners-list {
         display: block;
         white-space: nowrap;
@@ -872,4 +865,13 @@
         .unread_count.normal-count {
         color: var(--color-unread-counter-sidebar-prominent);
     }
+}
+
+/* Long topic names: "Wrap" keeps Zulip's two-line clamp, and "One
+   line" cuts a long name at one line with an ellipsis, in the
+   channel list and in a channel's zoomed-in topic list. */
+:root.rs-topicwrap-single #left-sidebar .sidebar-topic-name-inner {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
