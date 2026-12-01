@@ -293,13 +293,20 @@
         }
     }
 
-    /* Opened, the search box grows to the left from where it was,
-       up to a readable width, rather than across the whole card. */
+    /* Opened, the search box becomes the card's title row: it covers
+       the row from edge to edge, flush with the card's rounded top,
+       and the suggestions drop down from it. */
     @media (width >= $md_min) {
         #searchbox .navbar-search.expanded {
-            left: auto;
-            right: 8px;
-            width: min(calc(100% - 16px), 45em);
+            left: 0;
+            right: 0;
+            width: auto;
+            margin: 0;
+            border-radius: 12px;
+
+            #searchbox-input-container {
+                grid-template-rows: var(--header-height) auto;
+            }
         }
     }
 }
