@@ -26,7 +26,6 @@ const SWITCHES: Switch[] = [
         options: [
             ["gradient", "Gradient"],
             ["tint", "Tint"],
-            ["band", "Color band"],
             ["neutral", "Neutral"],
         ],
     },

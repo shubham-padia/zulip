@@ -1041,7 +1041,7 @@
 
 /* Channel header designs matching the recipient header options in
    the message feed; see message_header.css. */
-:root:is(.rs-header-gradient, .rs-header-tint, .rs-header-band)
+:root:is(.rs-header-gradient, .rs-header-tint)
     #inbox-pane
     #inbox-list
     .inbox-header:not(.inbox-folder) {
@@ -1117,19 +1117,5 @@
 
     .inbox-header-name-text {
         color: var(--color-recipient-bar-name);
-    }
-}
-
-:root.rs-header-band #inbox-pane #inbox-list .inbox-header:not(.inbox-folder) {
-    position: relative;
-
-    &::before {
-        content: "";
-        position: absolute;
-        left: 3px;
-        inset-block: 0.625em; /* 10px at 16px em */
-        width: 3px;
-        border-radius: 9999px;
-        background-color: var(--color-recipient-bar-accent);
     }
 }

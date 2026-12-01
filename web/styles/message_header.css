@@ -434,7 +434,7 @@
    when the channel color or the theme changes. All mixes are into
    the opaque header surface, so sticky headers stay opaque over the
    messages scrolling under them. */
-:root:is(.rs-header-gradient, .rs-header-tint, .rs-header-band) {
+:root:is(.rs-header-gradient, .rs-header-tint) {
     .message_header .message-header-contents {
         --color-recipient-bar-accent: var(
             --color-recipient-bar-swatch,
@@ -527,22 +527,6 @@
 
     .message-header-stream-name {
         color: var(--color-recipient-bar-name);
-    }
-}
-
-:root.rs-header-band {
-    .message_header .message-header-contents {
-        position: relative;
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 4px;
-            inset-block: 0.4em; /* 6px at 15px em */
-            width: 3px;
-            border-radius: 9999px;
-            background-color: var(--color-recipient-bar-accent);
-        }
     }
 }
 
