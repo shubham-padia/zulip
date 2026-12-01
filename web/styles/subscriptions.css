@@ -1875,3 +1875,58 @@
         background-color: var(--color-background-two-pane-settings);
     }
 }
+
+:is(#subscription_overlay, #groups_overlay) {
+    /* Every tab switcher in these overlays (Subscribed/Available/All,
+       Your groups/All groups/Roles, the sort toggle, and the
+       General/Personal/Subscribers and General/Members/Permissions
+       tabs) is drawn as Zulip's tab picker: a tinted track with the
+       selected tab raised on a white, outlined chip. */
+    .tab-switcher {
+        box-sizing: border-box;
+        gap: var(--grid-gap-tab-picker);
+        padding: 1px;
+        border-radius: 5px;
+        background-color: var(--color-background-tab-picker-container);
+
+        .ind-tab {
+            margin: 0;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background-color: transparent;
+            color: var(--color-text-two-pane-settings-secondary);
+            font-weight: 500;
+
+            &:hover:not(.selected, .disabled) {
+                color: var(--color-text-default);
+                background-color: var(
+                    --color-background-tab-picker-tab-option-hover
+                );
+            }
+
+            &:active:not(.selected, .disabled) {
+                background-color: var(
+                    --color-background-tab-picker-tab-option-active
+                );
+            }
+
+            &.selected {
+                color: var(--color-text-default);
+                background-color: var(
+                    --color-background-tab-picker-selected-tab
+                );
+                border-color: var(--color-outline-tab-picker-tab-option);
+            }
+
+            &.disabled {
+                color: var(--color-text-tab-switcher-ind-tab-disabled);
+                border-color: transparent;
+            }
+        }
+    }
+
+    /* The sort toggle holds icons only; keep its tabs compact. */
+    .tab-switcher.stream_sorter_toggle .ind-tab {
+        padding: 0 0.5em;
+    }
+}
