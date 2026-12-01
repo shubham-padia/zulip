@@ -1770,12 +1770,13 @@
 
 #stream_members_list,
 #user_group_settings .member-list {
+    /* Fits a 28px icon button with 12px cell padding on each side. */
     .remove-button-column {
-        width: 3em;
+        width: 3.5em;
     }
 
     .settings-email-column {
-        width: calc(50% - 3em);
+        width: calc(50% - 3.5em);
     }
 }
 
@@ -2129,21 +2130,22 @@
 }
 
 :is(#subscription_overlay, #groups_overlay) {
-    /* Subscriber and member tables: one bordered, rounded container
-       with a lightly tinted header row, hairline row separators
+    /* Subscriber and member tables: the same card as the tables in
+       the settings overlay, with an 8px radius, a quiet sticky
+       header of small muted labels, ~44px rows divided by hairlines
        instead of zebra stripes, and the left sidebar's hover colour
        on rows. */
     .member-list-box,
     .subscriber-list-box {
         border-left: none;
         border-right: none;
-        border-radius: 6px;
+        border-radius: 8px;
     }
 
     .member_list_container,
     .subscriber_list_container {
-        border: 1px solid var(--color-border-two-pane-settings);
-        border-radius: 6px;
+        border: 1px solid var(--color-border-settings-table);
+        border-radius: 8px;
     }
 
     /* Match the specificity of the flex-layout rules above, which
@@ -2156,52 +2158,106 @@
         .member-list-box {
         .subscriber_list_container,
         .member_list_container {
-            border: 1px solid var(--color-border-two-pane-settings);
-            border-radius: 6px;
+            border: 1px solid var(--color-border-settings-table);
+            border-radius: 8px;
         }
     }
 
     .member-list,
     .subscriber-list {
-        & th,
-        & td {
-            /* 6px 10px at 16px/1em */
-            padding: 0.375em 0.625em;
-
-            &:first-of-type {
-                /* 12px at 16px/1em */
-                padding-left: 0.75em;
-            }
-        }
-
         & thead th {
+            box-sizing: border-box;
+            /* 36px at 13px/1em */
+            height: 2.7692em;
+            /* 4px 12px at 13px/1em */
+            padding: 0.3077em 0.9231em;
             /* .table-striped sets these borders with !important. */
             border-top: 0 !important;
-            border-bottom: 1px solid var(--color-border-two-pane-settings) !important;
+            border-bottom: 1px solid var(--color-border-settings-table) !important;
             border-radius: 0;
-            background-color: var(
-                --color-background-two-pane-settings-table-header
-            );
+            background-color: var(--color-background-settings-table-header);
+            /* 13px at 16px/1em */
+            font-size: 0.8125em;
             font-weight: 600;
+            line-height: 1.3;
+            color: var(--color-text-settings-table-muted);
+            vertical-align: middle;
+
+            .table-sortable-arrow {
+                color: var(--color-text-settings-table-muted);
+            }
+
+            &.active {
+                color: var(--color-text-default);
+            }
 
             &[data-sort]:hover {
+                color: var(--color-text-default);
                 background-color: var(
-                    --color-background-table-header-sortable-hover
+                    --color-background-settings-table-header-sortable-hover
                 );
             }
         }
 
         & td {
+            box-sizing: border-box;
+            /* A minimum row height of 44px at 15px/1em. */
+            height: 2.9333em;
+            /* 8px 12px at 15px/1em */
+            padding: 0.5333em 0.8em;
+            margin: 0;
+            border-top: 1px solid var(--color-border-settings-table-row);
             background-color: transparent;
-            border-top: 1px solid var(--color-border-two-pane-settings-row);
+            /* 15px at 16px/1em */
+            font-size: 0.9375em;
+            line-height: 1.4;
+            vertical-align: middle;
         }
 
         & tbody tr:first-child td {
             border-top: 0;
         }
 
-        & tbody tr:hover td {
+        & tbody tr:hover td:not(.empty-table-message) {
             background-color: var(--color-background-navigation-item-hover);
+        }
+
+        /* Emails are secondary, and truncate with an ellipsis instead
+           of wrapping, as the columns have fixed widths. */
+        td.settings-email-column,
+        td.hidden-subscriber-email {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--color-text-settings-table-muted);
+        }
+
+        .remove-button-column,
+        .action-column {
+            text-align: right;
+        }
+
+        td.empty-table-message {
+            height: auto;
+            padding: 2.5em 1em !important;
+            font-size: 0.9375em;
+            color: var(--color-text-settings-table-muted);
+            text-align: center;
+        }
+    }
+
+    /* Table toolbar: the title and the filter input centred on one
+       row, with an even gap to the table below. */
+    .settings_panel_list_header {
+        gap: 0.5em 0.75em;
+        margin-bottom: 0.75em;
+
+        .settings-table-title {
+            margin: 0;
+        }
+
+        .user_filters {
+            margin: 0;
         }
     }
 

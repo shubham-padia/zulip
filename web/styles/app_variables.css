@@ -1721,25 +1721,30 @@
     );
     /* Settings restyle: tables */
     --color-border-settings-table: light-dark(
-        hsl(0deg 0% 87%),
-        hsl(0deg 0% 100% / 9%)
+        hsl(229deg 12% 88%),
+        hsl(0deg 0% 100% / 10%)
     );
     --color-border-settings-table-row: light-dark(
-        hsl(0deg 0% 0% / 8%),
+        hsl(229deg 20% 20% / 8%),
         hsl(0deg 0% 100% / 7%)
+    );
+    --color-border-settings-table-avatar: light-dark(
+        hsl(0deg 0% 0% / 8%),
+        hsl(0deg 0% 100% / 8%)
     );
     /* Opaque, because the sticky header row covers rows scrolling under it. */
     --color-background-settings-table-header: light-dark(
-        hsl(0deg 0% 98%),
-        hsl(0deg 0% 12%)
+        hsl(230deg 25% 98.5%),
+        hsl(0deg 0% 16.5%)
     );
     --color-background-settings-table-header-sortable-hover: light-dark(
-        hsl(0deg 0% 95%),
-        hsl(0deg 0% 16%)
+        hsl(230deg 22% 95.5%),
+        hsl(0deg 0% 19.5%)
     );
-    --color-text-settings-table-empty: light-dark(
-        hsl(0deg 0% 40%),
-        hsl(0deg 0% 64%)
+    /* Header labels, emails, dates and the empty state. */
+    --color-text-settings-table-muted: light-dark(
+        hsl(229deg 8% 43%),
+        hsl(229deg 8% 66%)
     );
     /* Settings restyle: channel and group settings overlays */
     --color-background-two-pane-settings: light-dark(
