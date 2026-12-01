@@ -1198,8 +1198,8 @@
     /* The vertical line that ties a channel's topics together in
        the left sidebar. */
     --color-topic-guide-line: light-dark(
-        hsl(222deg 47% 11% / 13%),
-        hsl(0deg 0% 100% / 12%)
+        hsl(222deg 47% 11% / 20%),
+        hsl(0deg 0% 100% / 18%)
     );
     /* The current topic gets a soft accent fill; the channel color
        marks it on the guide line. */
