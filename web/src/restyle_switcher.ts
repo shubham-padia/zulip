@@ -24,8 +24,8 @@ const SWITCHES: Switch[] = [
         key: "header",
         label: "Recipient headers",
         options: [
-            ["gradient", "Gradient"],
             ["tint", "Tint"],
+            ["gradient", "Gradient"],
             ["neutral", "Neutral"],
         ],
     },
@@ -33,8 +33,8 @@ const SWITCHES: Switch[] = [
         key: "feed",
         label: "Message feed",
         options: [
-            ["seamless", "Seamless"],
             ["cards", "Cards"],
+            ["seamless", "Seamless"],
             ["bubbles", "Bubbles"],
             ["current", "Current"],
         ],
@@ -52,9 +52,9 @@ const SWITCHES: Switch[] = [
         key: "sidebar",
         label: "Sidebars",
         options: [
+            ["floating", "Floating"],
             ["native", "Native"],
             ["source", "Source list"],
-            ["floating", "Floating"],
             ["cards", "Cards"],
             ["classic", "Classic"],
         ],
