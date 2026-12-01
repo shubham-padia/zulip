@@ -130,8 +130,19 @@
        avatars below them, and the filter text starts where the row
        names start. */
     #left-sidebar-search {
-        --input-icon-starting-offset: 1em; /* 16px at 16px/1em */
+        --input-icon-starting-offset: 1.3125em; /* 21px at 16px/1em */
         --input-icon-content-gap: 0.5em; /* 8px at 16px/1em */
+
+        /* The field starts at the left edge of the rows below it. */
+        padding-left: 0;
+
+        /* The menu button has the same 22px target as the add button
+           beside it. */
+        .channel-folders-sidebar-menu-icon {
+            align-self: center;
+            height: var(--height-sidebar-icon-button);
+            margin-block: 0;
+        }
     }
 
     #userlist-header {
