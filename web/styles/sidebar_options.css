@@ -489,11 +489,20 @@
         pointer-events: none;
     }
 
-    /* The content starts 8px into the left sidebar and stops
+    /* The content starts 12px into the left sidebar and stops
        --left-sidebar-right-margin short of its right edge; the
-       panel adds 4px of room on each side. */
+       panel adds 4px of room on each side. So the panel sits 8px
+       from the window's left edge, as far as it sits below its top
+       edge and from the message column. The extra 4px of padding
+       comes out of the content's width, so that the column keeps
+       its width. */
+    .app-main .column-left:not(.expanded) .left-sidebar {
+        width: calc(var(--left-sidebar-width) - 4px);
+        padding-left: 12px;
+    }
+
     .app-main .column-left .left-sidebar::before {
-        left: 4px;
+        left: 8px;
         right: calc(var(--left-sidebar-right-margin) - 4px);
     }
 
