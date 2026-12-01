@@ -144,76 +144,6 @@
                 </ul>
             </div>
         </div>
-        {{!-- TEMPORARY: floating design-review panel. Its radios only
-             drive CSS (via #settings_page:has(...)), the choice resets on
-             reload, and the strings are deliberately untranslated.
-             Remove this block, the .settings-design-temp rules and the
-             --color-*-temp-* variables once the options are picked. --}}
-        <details class="settings-design-temp" open>
-            <summary class="settings-design-temp-header">Design options (temporary)</summary>
-            <div class="settings-design-temp-body">
-                <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-nav-bg-temp-label">
-                    <span class="settings-design-temp-group-label" id="settings-nav-bg-temp-label">Sidebar colour</span>
-                    <div class="settings-design-temp-options">
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-a" value="a" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">App grey</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-b" value="b" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">White</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-d" value="d" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Compose lavender</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-e" value="e" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Aurora</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-g" value="g" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Soft purple</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-i" value="i" />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Mention lavender</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-m" value="m" checked />
-                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Lavender wash</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-table-style-temp-label">
-                    <span class="settings-design-temp-group-label" id="settings-table-style-temp-label">Table style</span>
-                    <div class="settings-design-temp-options">
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-1" value="1" />
-                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Card</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-2" value="2" />
-                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Brand header</span>
-                        </label>
-                        <label class="settings-design-temp-option">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-4" value="4" checked />
-                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-design-temp-name">Soft zebra</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </details>
     </div>
     <div class="content-wrapper right">
         <div class="settings-header">
@@ -231,3 +161,73 @@
         </div>
     </div>
 </div>
+{{!-- TEMPORARY: floating design-review panel. Its radios only
+     drive CSS (via #settings_overlay_container:has(...)), the choice resets on
+     reload, and the strings are deliberately untranslated.
+     Remove this block, the .settings-design-temp rules and the
+     --color-*-temp-* variables once the options are picked. --}}
+<details class="settings-design-temp" open>
+    <summary class="settings-design-temp-header">Design options (temporary)</summary>
+    <div class="settings-design-temp-body">
+        <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-nav-bg-temp-label">
+            <span class="settings-design-temp-group-label" id="settings-nav-bg-temp-label">Sidebar colour</span>
+            <div class="settings-design-temp-options">
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-a" value="a" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">App grey</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-b" value="b" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">White</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-d" value="d" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Compose lavender</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-e" value="e" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Aurora</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-g" value="g" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Soft purple</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-i" value="i" />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Mention lavender</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-m" value="m" checked />
+                    <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Lavender wash</span>
+                </label>
+            </div>
+        </div>
+        <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-table-style-temp-label">
+            <span class="settings-design-temp-group-label" id="settings-table-style-temp-label">Table style</span>
+            <div class="settings-design-temp-options">
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-1" value="1" />
+                    <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Card</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-2" value="2" />
+                    <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Brand header</span>
+                </label>
+                <label class="settings-design-temp-option">
+                    <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-4" value="4" checked />
+                    <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                    <span class="settings-design-temp-name">Soft zebra</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</details>

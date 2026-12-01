@@ -5755,7 +5755,7 @@ input.settings_text_input:disabled {
 
     /* App grey: the app background, with the left sidebar's own
        white "active narrow" chip for the current row. */
-    &:has(#settings-nav-bg-temp-a:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-a:checked) & {
         --settings-nav-background: var(--settings-nav-temp-a);
         --settings-nav-row-current: var(
             --color-background-active-narrow-filter
@@ -5768,7 +5768,7 @@ input.settings_text_input:disabled {
     /* White: the content surface, so the nav and content read as
        one sheet split by the hairline. A white chip would vanish,
        so the current row uses the brand subtle tint instead. */
-    &:has(#settings-nav-bg-temp-b:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-b:checked) & {
         --settings-nav-background: var(--settings-nav-temp-b);
         --settings-nav-row-current: var(
             --color-background-brand-subtle-action-button
@@ -5781,25 +5781,25 @@ input.settings_text_input:disabled {
     }
 
     /* Compose lavender: the compose box's background. */
-    &:has(#settings-nav-bg-temp-d:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-d:checked) & {
         --settings-nav-background: var(--settings-nav-temp-d);
     }
 
     /* Aurora: lavender to soft teal, with a faint lavender header
        strip. */
-    &:has(#settings-nav-bg-temp-e:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-e:checked) & {
         --settings-nav-background: var(--settings-nav-temp-e);
         --settings-header-background: var(--color-settings-nav-temp-e-header);
     }
 
     /* Soft purple: the pale brand tint above. */
-    &:has(#settings-nav-bg-temp-g:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-g:checked) & {
         --settings-nav-background: var(--settings-nav-temp-g);
     }
 
     /* Mention lavender: the background of messages that mention
        you. */
-    &:has(#settings-nav-bg-temp-i:checked) {
+    #settings_overlay_container:has(#settings-nav-bg-temp-i:checked) & {
         --settings-nav-background: var(--settings-nav-temp-i);
     }
 
@@ -5827,7 +5827,7 @@ input.settings_text_input:disabled {
     /* 2: Brand header. Sticky headers need an opaque background,
        so the translucent brand tint is layered over the overlay
        surface. */
-    &:has(#settings-table-style-temp-2:checked) .progressive-table-wrapper {
+    #settings_overlay_container:has(#settings-table-style-temp-2:checked) & .progressive-table-wrapper {
         .table-striped {
             & thead {
                 background-color: var(--color-background-settings-overlay);
@@ -5876,7 +5876,7 @@ input.settings_text_input:disabled {
     /* 4: Zebra soft. Even rows carry a soft tint instead of row
        hairlines; the header sits on the surface over a stronger
        rule; rows are 52px. */
-    &:has(#settings-table-style-temp-4:checked) .progressive-table-wrapper {
+    #settings_overlay_container:has(#settings-table-style-temp-4:checked) & .progressive-table-wrapper {
         .table-striped {
             & thead {
                 background-color: var(--color-background-settings-overlay);
@@ -5918,7 +5918,7 @@ input.settings_text_input:disabled {
    that settings tables use there. */
 @container settings-overlay (width < $settings_overlay_sidebar_collapse_breakpoint) {
     #settings_page {
-        &:has(#settings-table-style-temp-4:checked)
+        #settings_overlay_container:has(#settings-table-style-temp-4:checked) &
             .progressive-table-wrapper
             .table-striped {
             & thead th {
@@ -5935,34 +5935,24 @@ input.settings_text_input:disabled {
 }
 
 /* TEMPORARY: the floating design options panel holding both
-   design-review pickers above (sidebar colour, table style). It
-   floats over the foot of the settings nav column, so it covers
-   neither the content's Save / Discard buttons nor the close
-   button, and it has its own fixed colours so it does not take on
-   the nav colour being previewed. It is a <details> element, so its
-   header collapses and expands it without JavaScript. The radios
-   stay inside #settings_page for the :has() rules. Remove this
+   design-review pickers above (sidebar colour, table style). It is
+   rendered next to #settings_page, not inside it, and floats at
+   the bottom right of the window outside the settings frame, with
+   its own fixed colours so it does not take on the nav colour being
+   previewed. It is a <details> element, so its header collapses and
+   expands it without JavaScript. The option rules match its radios
+   with #settings_overlay_container:has(). Remove this
    block with the template block. */
-#settings_page {
-    /* Room under the last nav row, so every row can scroll clear of
-       the panel. 304px (open) / 48px (collapsed) at 16px/1em. */
-    &:has(.settings-design-temp[open]) .sidebar-list {
-        padding-bottom: 19em;
-    }
-
-    &:has(.settings-design-temp:not([open])) .sidebar-list {
-        padding-bottom: 3em;
-    }
-
+#settings_overlay_container {
     .settings-design-temp {
-        position: absolute;
-        /* 8px at 16px/1em */
-        right: 0.5em;
-        bottom: 0.5em;
-        left: 0.5em;
-        z-index: 2;
+        position: fixed;
+        /* 16px at 16px/1em */
+        right: 1em;
+        bottom: 1em;
+        z-index: 110;
+        width: 15em;
         box-sizing: border-box;
-        max-width: 20em;
+        max-width: calc(100vw - 2em);
         margin: 0;
         border: 1px solid var(--color-border-settings-overlay);
         border-radius: 10px;
