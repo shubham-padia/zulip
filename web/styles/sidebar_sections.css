@@ -321,6 +321,32 @@
     }
 }
 
+/* The rows sit 4px into the cards, so the filter's icon and text
+   move 4px too, to stay in the columns of the row icons and names:
+   the icon is centered in the row icons' column. The filter's menu
+   button ends at the cards' right edge. */
+:root.rs-sections-card:is(
+        .rs-sidebar-native,
+        .rs-sidebar-floating,
+        .rs-sidebar-cards
+    )
+    #left-sidebar-search {
+    --input-icon-starting-offset: calc(
+        4px + var(--left-sidebar-toggle-width-offset) +
+            (var(--left-sidebar-icon-column-width) - 1em) / 2
+    );
+}
+
+:root.rs-sections-card.rs-sidebar-source #left-sidebar-search {
+    --input-icon-starting-offset: calc(0.5625em + 4px);
+}
+
+:root.rs-sections-card:not(.rs-sidebar-classic)
+    #left-sidebar-search
+    .channel-folders-sidebar-menu-icon {
+    margin-right: 0;
+}
+
 /* The card option's section toggles are chevrons in the ink of the
    row icons. */
 :root.rs-sections-card #left-sidebar {
