@@ -9,6 +9,7 @@
     align-items: baseline;
     white-space: nowrap;
     cursor: default;
+    container: message-view-header / inline-size;
 
     .hidden {
         display: none;
@@ -131,6 +132,14 @@
             vertical-align: middle;
             /* Unlike .fa, .zulip-icon inherits the link's underline. */
             text-decoration: none;
+        }
+    }
+
+    /* With too little room, the description would shrink to a lone
+       ellipsis, so leave the room to the title. */
+    @container message-view-header (width < 360px) {
+        .narrow_description {
+            display: none;
         }
     }
 
