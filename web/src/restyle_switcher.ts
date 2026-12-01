@@ -66,6 +66,7 @@ const SWITCHES: Switch[] = [
         label: "Top bar",
         options: [
             ["attached", "Attached"],
+            ["centered", "Centered search"],
             ["current", "Current"],
         ],
     },

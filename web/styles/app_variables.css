@@ -1365,6 +1365,24 @@
         hsl(228deg 30% 94%),
         hsl(230deg 12% 19%)
     );
+    /* A search field on the canvas: a raised, solid surface with a
+       hairline and a soft shadow, so it reads on any background. */
+    --color-topbar-search-raised: light-dark(
+        hsl(0deg 0% 100%),
+        hsl(230deg 12% 16%)
+    );
+    --color-topbar-search-raised-border: light-dark(
+        hsl(228deg 30% 30% / 14%),
+        hsl(0deg 0% 100% / 11%)
+    );
+    --color-topbar-search-raised-border-hover: light-dark(
+        hsl(228deg 30% 30% / 26%),
+        hsl(0deg 0% 100% / 20%)
+    );
+    --color-topbar-search-shadow: light-dark(
+        hsl(228deg 40% 25% / 10%),
+        hsl(0deg 0% 0% / 40%)
+    );
     /* The neutral tile or chip behind a view or conversation icon
        in the title; channels use a tint of their own color. */
     --color-topbar-icon-tile: light-dark(

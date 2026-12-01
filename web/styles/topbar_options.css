@@ -5,7 +5,7 @@
    as they are. */
 
 /* Shared by the redesigned options. */
-:root.rs-topbar-attached {
+:root:is(.rs-topbar-attached, .rs-topbar-centered) {
     /* A description too long for its room fades out, rather than
        ending in an ellipsis after a cut word. The box runs to the
        search box, so a short description never reaches the fade. */
@@ -42,7 +42,7 @@
 
 /* Icons in the title sit on a small rounded tile: neutral for views
    and conversations, a tint of the channel color for channels. */
-:root.rs-topbar-attached #message_view_header {
+:root:is(.rs-topbar-attached, .rs-topbar-centered) #message_view_header {
     .message-header-stream-settings-button,
     .navbar_title {
         /* Room after the title, for the hover fill below. */
@@ -248,6 +248,67 @@
             left: auto;
             right: 8px;
             width: min(calc(100% - 16px), 45em);
+        }
+    }
+}
+
+/* Centered search: the title on the left, the controls on the
+   right, and between them a wide search field in the middle of the
+   message column, like a command bar. The field is a raised, solid
+   surface with a hairline and a soft shadow, so it reads clearly on
+   any canvas. */
+:root.rs-topbar-centered {
+    /* As wide as 42% of the middle of the navbar, which lines up
+       with the message column. */
+    --width-topbar-search-centered: clamp(16em, 42cqi, 34em);
+
+    #searchbox .navbar-search:not(.expanded) {
+        background-color: var(--color-topbar-search-raised);
+        outline-color: var(--color-topbar-search-raised-border);
+        box-shadow:
+            0 1px 2px var(--color-topbar-search-shadow),
+            0 2px 8px -2px var(--color-topbar-search-shadow);
+
+        &:hover {
+            outline-color: var(--color-topbar-search-raised-border-hover);
+        }
+    }
+
+    #navbar-middle .column-middle-inner {
+        container: topbar-middle / inline-size;
+    }
+
+    /* With too little room for the title on both sides of a
+       centered field, the field stays at the right, as it is in
+       the current top bar. */
+    @media (width >= $md_min) {
+        @container topbar-middle (width >= 40em) {
+            .top-navbar-container {
+                /* The title stops 12px short of the field. */
+                margin-right: calc(
+                    50% + var(--width-topbar-search-centered) / 2 + 12px
+                );
+            }
+
+            #searchbox .navbar-search:not(.expanded) {
+                left: 0;
+                right: 0;
+                width: fit-content;
+                margin-inline: auto;
+
+                #searchbox-input-container {
+                    width: var(--width-topbar-search-centered);
+                }
+            }
+        }
+
+        /* Opened, the search box stays centered, up to a readable
+           width, rather than covering the whole column. */
+        #searchbox .navbar-search.expanded {
+            left: 0;
+            right: 0;
+            width: min(calc(100% - 16px), 45em);
+            margin-inline: auto;
         }
     }
 }
