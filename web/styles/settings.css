@@ -2168,6 +2168,12 @@ label.preferences-radio-choice-label {
     }
 
     #settings_page {
+        /* Narrower side padding when the section fills a small
+           overlay. 16px 14px 40px at 15px/1em */
+        .settings-section {
+            padding: 1.0667em 0.9333em 2.6667em;
+        }
+
         .settings-header.mobile {
             display: flex;
             justify-content: space-between;
