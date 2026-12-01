@@ -389,6 +389,13 @@
         }
     }
 
+    /* When the left sidebar filter hides the direct messages header,
+       the list below it is empty; hide the bottom of its card too. */
+    #left-sidebar.direct-messages-hidden-by-filters
+        .direct-messages-container.zoomed-out {
+        display: none;
+    }
+
     #right-sidebar .buddy-list-section-container {
         margin-right: var(--width-simplebar-scroll-hover);
 
