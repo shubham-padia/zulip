@@ -5936,33 +5936,30 @@ input.settings_text_input:disabled {
 
 /* TEMPORARY: the floating design options panel holding both
    design-review pickers above (sidebar colour, table style). It
-   floats over the foot of the settings nav column, so it covers
-   neither the content's Save / Discard buttons nor the close
-   button, and it has its own fixed colours so it does not take on
-   the nav colour being previewed. It is a <details> element, so its
+   floats at the bottom right of the window, outside the settings
+   frame, with its own fixed colours so it does not take on the nav
+   colour being previewed. It is a <details> element, so its
    header collapses and expands it without JavaScript. The radios
    stay inside #settings_page for the :has() rules. Remove this
    block with the template block. */
+/* The open overlay's `translateY(0)` would make #settings_page the
+   containing block for the fixed panel and clip it; with no
+   transform, the panel floats in the viewport, outside the
+   settings frame. The slide-in transition still runs. */
+#settings_overlay_container.show #settings_page {
+    transform: none;
+}
+
 #settings_page {
-    /* Room under the last nav row, so every row can scroll clear of
-       the panel. 304px (open) / 48px (collapsed) at 16px/1em. */
-    &:has(.settings-design-temp[open]) .sidebar-list {
-        padding-bottom: 19em;
-    }
-
-    &:has(.settings-design-temp:not([open])) .sidebar-list {
-        padding-bottom: 3em;
-    }
-
     .settings-design-temp {
-        position: absolute;
-        /* 8px at 16px/1em */
-        right: 0.5em;
-        bottom: 0.5em;
-        left: 0.5em;
-        z-index: 2;
+        position: fixed;
+        /* 16px at 16px/1em */
+        right: 1em;
+        bottom: 1em;
+        z-index: 110;
+        width: 15em;
         box-sizing: border-box;
-        max-width: 20em;
+        max-width: calc(100vw - 2em);
         margin: 0;
         border: 1px solid var(--color-border-settings-overlay);
         border-radius: 10px;
