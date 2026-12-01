@@ -70,6 +70,15 @@ const SWITCHES: Switch[] = [
         ],
     },
     {
+        key: "chevron",
+        label: "Section toggle",
+        options: [
+            ["column", "Icon column"],
+            ["disc", "Disc"],
+            ["hover", "On hover"],
+        ],
+    },
+    {
         key: "sidebarfont",
         label: "Sidebar font",
         options: [

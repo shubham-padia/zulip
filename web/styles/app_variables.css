@@ -1293,6 +1293,15 @@
         hsl(0deg 0% 100% / 62%),
         hsl(228deg 30% 90% / 5%)
     );
+    /* The round button of the disc section toggle. */
+    --color-background-sidebar-section-disc: light-dark(
+        hsl(228deg 25% 40% / 8%),
+        hsl(228deg 30% 90% / 9%)
+    );
+    --color-background-sidebar-section-disc-hover: light-dark(
+        hsl(228deg 25% 40% / 14%),
+        hsl(228deg 30% 90% / 16%)
+    );
     /* Accent color of the keyboard focus ring, which every
        control shares. */
     --color-background-restyle-switcher: light-dark(

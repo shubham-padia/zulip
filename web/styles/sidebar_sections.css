@@ -106,7 +106,11 @@
     --font-size-sidebar-heading: 1.0625em; /* 17px at 16px/1em */
     --letter-spacing-sidebar-heading: -0.012em;
     --left-sidebar-sections-vertical-gutter: 0.75em; /* 12px at 16px/1em */
+}
 
+/* The card option's "on hover" section toggle shares the title
+   option's chevron after the title. */
+:root:is(.rs-sections-title, .rs-sections-card.rs-chevron-hover) #left-sidebar {
     /* The toggle keeps its column, so that the title stays lined up
        with the row icons, and stays focusable; the chevron after the
        title stands in for it. */
@@ -132,11 +136,14 @@
             position: absolute;
             right: 0.25em;
             top: 50%;
-            width: 0.75em;
-            height: 0.75em;
+            width: var(--size-sidebar-title-chevron, 0.75em);
+            height: var(--size-sidebar-title-chevron, 0.75em);
             translate: 0 -50%;
             rotate: 90deg;
-            background-color: var(--color-text-sidebar-secondary);
+            background-color: var(
+                --color-sidebar-title-chevron,
+                var(--color-text-sidebar-secondary)
+            );
             mask: url("../icons/heading-triangle-right.svg") center / contain
                 no-repeat;
             opacity: 0;
@@ -287,10 +294,8 @@
     }
 }
 
-/* The card option's section toggles are chevrons at the size and
-   stroke weight of the row icons, in their ink. A chevron pointing
-   down has its ink half a pixel below the middle of its box, which
-   puts it on the middle of the title's lowercase letters. */
+/* The card option's section toggles are chevrons in the ink of the
+   row icons. */
 :root.rs-sections-card #left-sidebar {
     --scale-sidebar-heading-icon: 1;
     --opacity-sidebar-heading-icon: 1;
@@ -301,9 +306,65 @@
         #toggle-direct-messages-section-icon,
         .stream-list-section-toggle
     ) {
-        font-size: var(--left-sidebar-icon-column-width);
         color: var(--color-icon-sidebar-row);
     }
+}
+
+/* Icon column: the chevron sits in the column of the row icons, at
+   the size and stroke weight of the icons, and the title starts
+   where the row names start. A chevron pointing down has its ink
+   half a pixel below the middle of its box, which puts it on the
+   middle of the title's lowercase letters. */
+:root.rs-sections-card.rs-chevron-column #left-sidebar {
+    :is(
+        #toggle-top-left-navigation-area-icon,
+        #toggle-direct-messages-section-icon,
+        .stream-list-section-toggle
+    ) {
+        font-size: var(--left-sidebar-icon-column-width);
+    }
+}
+
+/* Disc: the chevron sits in a small round button in the column of
+   the row icons, so that the toggle reads as a control of its own. */
+:root.rs-sections-card.rs-chevron-disc #left-sidebar {
+    :is(
+        #toggle-top-left-navigation-area-icon,
+        #toggle-direct-messages-section-icon,
+        .stream-list-section-toggle
+    ) {
+        display: grid;
+        place-items: center;
+        justify-self: center;
+        align-self: center;
+        width: 1.5em;
+        height: 1.5em;
+        font-size: 0.75em; /* 12px at 16px/1em */
+        border-radius: 50%;
+        background-color: var(--color-background-sidebar-section-disc);
+    }
+
+    :is(
+            #views-label-container,
+            #direct-messages-section-header,
+            .stream-list-subsection-header
+        ):hover
+        :is(
+            #toggle-top-left-navigation-area-icon,
+            #toggle-direct-messages-section-icon,
+            .stream-list-section-toggle
+        ) {
+        background-color: var(--color-background-sidebar-section-disc-hover);
+    }
+}
+
+/* On hover: no chevron at rest. The whole header is the toggle; the
+   chevron follows the title on hover, on keyboard focus and while
+   the section is collapsed, and the title starts at the left edge
+   of the row icons. */
+:root.rs-sections-card.rs-chevron-hover #left-sidebar {
+    --size-sidebar-title-chevron: 1em;
+    --color-sidebar-title-chevron: var(--color-icon-sidebar-row);
 }
 
 /* Divider: a hairline runs above each section after the first,
@@ -363,9 +424,14 @@
     }
 }
 
-/* The divider, icon and card options line every header up with
-   the rows below it, as the source sidebar option does. */
-:root:is(.rs-sections-divider, .rs-sections-icon, .rs-sections-card)
+/* The divider and icon options, and the card option's icon column
+   and disc toggles, line every header up with the rows below it, as
+   the source sidebar option does. */
+:root:is(
+        .rs-sections-divider,
+        .rs-sections-icon,
+        .rs-sections-card:is(.rs-chevron-column, .rs-chevron-disc)
+    )
     #left-sidebar {
     #views-label-container {
         grid-template-columns:
@@ -505,7 +571,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :root.rs-sections-title #left-sidebar .left-sidebar-title::after,
+    :root:is(.rs-sections-title, .rs-sections-card.rs-chevron-hover)
+        #left-sidebar
+        .left-sidebar-title::after,
     :root.rs-sections-icon
         #left-sidebar
         :is(
