@@ -338,6 +338,27 @@
         );
     }
 
+    /* The topics hang from their channel's icon: the guide line
+       runs down the middle of the icon, and the topic rows start
+       just right of it. So a topic name starts a step in from its
+       channel's name, and the line visibly leads up to the channel
+       that the topics belong to. */
+    #stream_filters {
+        ul.topic-list.topic-list-has-topics::before {
+            left: calc(
+                var(--left-sidebar-toggle-width-offset) +
+                    var(--left-sidebar-icon-column-width) / 2 - 0.5px
+            );
+        }
+
+        li.topic-list-item {
+            margin-left: calc(
+                var(--left-sidebar-toggle-width-offset) + 0.75 *
+                    var(--left-sidebar-icon-column-width)
+            );
+        }
+    }
+
     /* When the channel itself is the current view, its topics are
        not selected, so they keep the plain ink. Without this, they
        take the selected accent of the channel row above them, and
@@ -596,9 +617,8 @@
    one count column. Section toggles sit in the icon column and
    section titles in the name column, so the gutter that held the
    toggles shrinks to the inset of a row's icon from its highlight.
-   Topics indent under their channel's icon, long names stay on one
-   line, and the current channel shows its buttons only on hover, as
-   other channels do. */
+   Topic names stay on one line, and the current channel shows its
+   buttons only on hover, as other channels do. */
 :root.rs-sidebar-source {
     #left-sidebar-navigation-area,
     #left_sidebar_scroll_container,
@@ -660,28 +680,11 @@
         }
     }
 
-    /* The guide line runs down the middle of the channel's icon, and
-       the topics start just right of it. */
-    #stream_filters {
-        ul.topic-list.topic-list-has-topics::before {
-            left: calc(
-                var(--left-sidebar-toggle-width-offset) +
-                    var(--left-sidebar-icon-column-width) / 2 - 0.5px
-            );
-        }
-
-        li.topic-list-item {
-            margin-left: calc(
-                var(--left-sidebar-toggle-width-offset) + 0.75 *
-                    var(--left-sidebar-icon-column-width)
-            );
-        }
-
-        .sidebar-topic-name-inner {
-            display: block;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
+    /* Topic names stay on one line. */
+    #stream_filters .sidebar-topic-name-inner {
+        display: block;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
     #left-sidebar .conversation-partners-list {
