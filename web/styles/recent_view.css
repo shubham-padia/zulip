@@ -1005,9 +1005,32 @@
     height: var(--recent-topics-filters-height);
 }
 
+/* A round button with the same border, fill and height as the
+   filter chips beside it. */
 #recent_view_folder_filter_button {
-    font-size: 1.5625em; /* 25px at 16px/1em */
+    box-sizing: border-box;
+    /* Inherit the chips' font size, so that the height matches. */
+    font-size: inherit;
+    width: var(--recent-topics-filters-height);
+    height: var(--recent-topics-filters-height);
     padding: 0;
+    background-color: var(--color-background-recent-filters-chip);
+    border: 1px solid var(--color-border-recent-filters-chip);
+    border-radius: 99px;
+    clip-path: none;
+
+    .zulip-icon {
+        font-size: 1.2857em; /* 18px at 14px/1em */
+    }
+
+    &:hover {
+        background-color: var(--color-background-recent-filters-chip-hover);
+        border-color: var(--color-border-recent-filters-chip-hover);
+    }
+
+    &:active {
+        background-color: var(--color-background-recent-filters-chip-active);
+    }
 
     &:focus-visible {
         outline: var(--focus-ring-outline);
