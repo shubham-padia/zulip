@@ -23,6 +23,9 @@
     --feed-row-gap: 0px;
     --feed-first-row-gap: 0.3125em; /* 5px at 16px/1em */
     --feed-last-row-gap: 0.5em; /* 8px at 16px/1em */
+    /* How much of a group still shows under its sticky header when
+       the header starts to leave: about one header's height. */
+    --feed-sticky-header-lead: 2.125em; /* 34px at 16px/1em */
 
     #top-of-feed-gutter {
         height: var(--feed-group-gap);
@@ -53,6 +56,20 @@
             .message-header-contents {
                 margin-top: 0;
             }
+        }
+
+        /* A sticky header is pushed out once its margin box reaches
+           the end of its group. A bottom margin about as tall as the
+           header makes it leave while the tail of the group's last
+           message still shows under it, so it never sits stuck over
+           nothing. The first message's matching negative margin
+           cancels the header's, so nothing moves at rest. */
+        .recipient_row .message_header {
+            margin-bottom: var(--feed-sticky-header-lead);
+        }
+
+        .recipient_row .message_header + .message_row {
+            margin-top: calc(-1 * var(--feed-sticky-header-lead));
         }
 
         .message_row {
