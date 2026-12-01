@@ -143,77 +143,77 @@
                     {{/unless}}
                 </ul>
             </div>
-            {{!-- TEMPORARY: wrapper pinning both design-review switchers to the foot of the nav. --}}
-            <div class="settings-temp-switchers">
-                {{!-- TEMPORARY: settings nav background colour switcher for
-                     design review. The radios only drive CSS (via :has), the
-                     choice resets on reload, and the strings are deliberately
-                     untranslated. Remove this block and the matching
-                     .settings-nav-bg-temp rules once a colour is picked. --}}
-                <div class="settings-nav-bg-temp" role="radiogroup" aria-labelledby="settings-nav-bg-temp-label">
-                    <span class="settings-nav-bg-temp-label" id="settings-nav-bg-temp-label">Sidebar colour (temporary)</span>
-                    <div class="settings-nav-bg-temp-options">
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="A · App grey (current)">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-a" value="a" aria-label="A · App grey (current)" checked />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">A</span>
+        </div>
+        {{!-- TEMPORARY: floating design-review panel. Its radios only
+             drive CSS (via #settings_page:has(...)), the choice resets on
+             reload, and the strings are deliberately untranslated.
+             Remove this block, the .settings-design-temp rules and the
+             --color-*-temp-* variables once the options are picked. --}}
+        <details class="settings-design-temp" open>
+            <summary class="settings-design-temp-header">Design options (temporary)</summary>
+            <div class="settings-design-temp-body">
+                <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-nav-bg-temp-label">
+                    <span class="settings-design-temp-group-label" id="settings-nav-bg-temp-label">Sidebar colour</span>
+                    <div class="settings-design-temp-options">
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-a" value="a" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">App grey</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="B · Content white">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-b" value="b" aria-label="B · Content white" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">B</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-b" value="b" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">White</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="D · Compose lavender">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-d" value="d" aria-label="D · Compose lavender" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">D</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-d" value="d" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Compose lavender</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="E · Aurora">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-e" value="e" aria-label="E · Aurora" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">E</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-e" value="e" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Aurora</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="G · Soft purple">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-g" value="g" aria-label="G · Soft purple" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">G</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-g" value="g" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Soft purple</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="I · Mention lavender">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-i" value="i" aria-label="I · Mention lavender" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">I</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-i" value="i" />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Mention lavender</span>
                         </label>
-                        <label class="settings-nav-bg-temp-option tippy-zulip-tooltip" data-tippy-content="M · Lavender wash">
-                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-m" value="m" aria-label="M · Lavender wash" />
-                            <span class="settings-nav-bg-temp-swatch" aria-hidden="true"></span>
-                            <span class="settings-nav-bg-temp-letter" aria-hidden="true">M</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-nav-bg-temp" id="settings-nav-bg-temp-m" value="m" checked />
+                            <span class="settings-design-temp-swatch settings-nav-bg-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Lavender wash</span>
                         </label>
                     </div>
                 </div>
-                {{!-- TEMPORARY: settings table style switcher for design
-                     review. The radios only drive CSS (via :has), the choice
-                     resets on reload, and the strings are deliberately
-                     untranslated. Remove this block and the matching
-                     .settings-table-style-temp rules once a style is picked. --}}
-                <div class="settings-table-style-temp" role="radiogroup" aria-labelledby="settings-table-style-temp-label">
-                    <span class="settings-table-style-temp-label" id="settings-table-style-temp-label">Table style (temporary)</span>
-                    <div class="settings-table-style-temp-options">
-                        <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="1 · Card (current)">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-1" value="1" aria-label="1 · Card (current)" checked />
-                            <span class="settings-table-style-temp-chip" aria-hidden="true">1</span>
+                <div class="settings-design-temp-group" role="radiogroup" aria-labelledby="settings-table-style-temp-label">
+                    <span class="settings-design-temp-group-label" id="settings-table-style-temp-label">Table style</span>
+                    <div class="settings-design-temp-options">
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-1" value="1" />
+                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Card</span>
                         </label>
-                        <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="2 · Brand header">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-2" value="2" aria-label="2 · Brand header" />
-                            <span class="settings-table-style-temp-chip" aria-hidden="true">2</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-2" value="2" />
+                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Brand header</span>
                         </label>
-                        <label class="settings-table-style-temp-option tippy-zulip-tooltip" data-tippy-content="4 · Zebra soft">
-                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-4" value="4" aria-label="4 · Zebra soft" />
-                            <span class="settings-table-style-temp-chip" aria-hidden="true">4</span>
+                        <label class="settings-design-temp-option">
+                            <input type="radio" name="settings-table-style-temp" id="settings-table-style-temp-4" value="4" checked />
+                            <span class="settings-design-temp-swatch settings-table-style-temp-swatch" aria-hidden="true"></span>
+                            <span class="settings-design-temp-name">Soft zebra</span>
                         </label>
                     </div>
                 </div>
             </div>
-        </div>
+        </details>
     </div>
     <div class="content-wrapper right">
         <div class="settings-header">

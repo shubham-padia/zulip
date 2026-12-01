@@ -1791,8 +1791,8 @@
         hsl(229deg 8% 43%),
         hsl(229deg 8% 66%)
     );
-    /* TEMPORARY: settings table style switcher (see the
-       .settings-table-style-temp block at the end of settings.css).
+    /* TEMPORARY: settings table style options (see the table
+       style block near the end of settings.css).
        Remove these once a table style is picked; move the chosen
        style's colours into the tables block above.
        Style 4: the soft zebra tint for even rows, and the header's

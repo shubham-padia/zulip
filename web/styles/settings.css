@@ -2416,14 +2416,28 @@ label.preferences-radio-choice-label {
        as tall as the header, so the nav list below fits exactly. */
     --settings-overlay-subheader-height: var(--settings-overlay-header-height);
     --settings-overlay-frame-height: min(88vh, 51.25em);
-    /* Nav column colours. Option A of the TEMPORARY background
-       switcher (see .settings-nav-bg-temp below); the other
-       options override these. */
-    --settings-nav-background: var(--color-background);
+    /* Nav column colours: the "Lavender wash", Zulip's translucent
+       brand subtle tint fading out down the column over the app
+       grey (the final, colour layer). It is the default of the
+       TEMPORARY design options panel (see .settings-design-temp
+       below), whose other options override these. */
+    --settings-nav-background-wash:
+        linear-gradient(
+            180deg,
+            var(--color-background-brand-subtle-action-button) 0%,
+            transparent 75%
+        ),
+        var(--color-background);
+    --settings-nav-background: var(--settings-nav-background-wash);
     --settings-nav-row-hover: var(--color-background-navigation-item-hover);
-    --settings-nav-row-current: var(--color-background-active-narrow-filter);
+    /* On the tinted column the dark theme's opaque "active narrow"
+       chip would match the column, so the current row is raised on
+       a white (light) / translucent white (dark) layer. */
+    --settings-nav-row-current: var(
+        --color-background-settings-nav-current-row-raised
+    );
     --settings-nav-row-current-hover: var(
-        --color-background-hover-narrow-filter
+        --color-background-settings-nav-current-row-raised-hover
     );
     --settings-nav-row-current-ring: var(
         --color-outline-settings-nav-current-row
@@ -2431,17 +2445,10 @@ label.preferences-radio-choice-label {
     --settings-nav-row-current-shadow: var(
         --color-shadow-settings-nav-current-row
     );
-    /* A solid colour matching the foot of the nav background, for
-       surfaces pinned there; equals the background unless that is
-       a gradient. */
-    --settings-nav-background-end: var(--color-background);
     --settings-nav-text: var(--color-text-sidebar-row);
     --settings-nav-icon: var(--color-left-sidebar-navigation-icon);
     --settings-nav-muted: var(--color-text-settings-secondary);
     --settings-nav-divider: var(--color-border-settings-overlay);
-    --settings-nav-footer-divider: var(
-        --color-border-settings-subsection-divider
-    );
     --settings-nav-focus: var(--color-outline-settings-input-focus);
     --settings-nav-link: var(--color-text-url);
     --settings-nav-link-hover: var(--color-text-url-hover);
@@ -2465,7 +2472,6 @@ label.preferences-radio-choice-label {
     --settings-nav-tab-selected-ring: var(
         --color-outline-settings-nav-current-row
     );
-    --settings-nav-swatch-ring: var(--color-outline-settings-nav-bg-swatch);
     --settings-header-background: transparent;
 
     height: var(--settings-overlay-frame-height);
@@ -5714,17 +5720,17 @@ input.settings_text_input:disabled {
     color: var(--color-text-default);
 }
 
-/* TEMPORARY: settings nav background colour switcher for design
-   review (see settings_overlay.hbs). Seven radio swatches at the
-   foot of the nav list each pick the nav column's background (some
-   are gradients) and retune its row hover and current-row chip to
-   suit, plus a header tint for Aurora. A, B, D and I reuse existing
-   Zulip colour variables; G and M mix Zulip's brand purple into its
-   surfaces; E is a new gradient kept in the TEMPORARY
-   --color-settings-nav-temp-e-* variables. Remove this whole block,
-   the template block and those variables once an option is chosen,
-   moving the chosen option's values into the defaults in the
-   #settings_page block. */
+/* TEMPORARY: settings nav background colour options for design
+   review, picked in the floating design options panel (see
+   .settings-design-temp below). Lavender wash is the default in
+   the #settings_page block above; each other option overrides the
+   nav background and, where needed, the current-row chip. A, B, D
+   and I reuse existing Zulip colour variables, G mixes Zulip's
+   brand purple into the content surface, and E is a new gradient
+   kept in the TEMPORARY --color-settings-nav-temp-e-* variables.
+   Remove this whole block, the template block and those variables
+   once an option is chosen, moving the chosen option's values into
+   the defaults in the #settings_page block. */
 #settings_page {
     /* Each option's nav background, shared by the nav column and
        its swatch preview. */
@@ -5736,33 +5742,34 @@ input.settings_text_input:disabled {
         var(--color-settings-nav-temp-e-top) 0%,
         var(--color-settings-nav-temp-e-bottom) 100%
     );
-    /* G and M are brand purple mixed into Zulip's own surfaces, so
-       each theme gets a matching tint: a pale lavender in the light
-       theme and a purple-tinted dark surface in the dark theme (the
-       dark brand colour is a deep purple). */
+    /* Brand purple mixed into the content surface: a pale lavender
+       in the light theme and a purple-tinted dark surface in the
+       dark theme (the dark brand colour is a deep purple). */
     --settings-nav-temp-g: color-mix(
         in oklch,
         var(--color-background-brand-solid-action-button) 12%,
         var(--color-background-settings-overlay)
     );
     --settings-nav-temp-i: var(--color-background-direct-mention);
-    /* The translucent brand subtle tint fading out over the app
-       grey; the grey is the final (colour) background layer. */
-    --settings-nav-temp-m:
-        linear-gradient(
-            180deg,
-            var(--color-background-brand-subtle-action-button) 0%,
-            transparent 75%
-        ),
-        var(--color-background);
+    --settings-nav-temp-m: var(--settings-nav-background-wash);
 
-    /* B: the content surface (white / overlay grey), so the nav
-       and content read as one sheet split by the hairline. A white
-       chip would vanish, so the current row uses the brand subtle
-       tint instead of the raised chip. */
+    /* App grey: the app background, with the left sidebar's own
+       white "active narrow" chip for the current row. */
+    &:has(#settings-nav-bg-temp-a:checked) {
+        --settings-nav-background: var(--settings-nav-temp-a);
+        --settings-nav-row-current: var(
+            --color-background-active-narrow-filter
+        );
+        --settings-nav-row-current-hover: var(
+            --color-background-hover-narrow-filter
+        );
+    }
+
+    /* White: the content surface, so the nav and content read as
+       one sheet split by the hairline. A white chip would vanish,
+       so the current row uses the brand subtle tint instead. */
     &:has(#settings-nav-bg-temp-b:checked) {
         --settings-nav-background: var(--settings-nav-temp-b);
-        --settings-nav-background-end: var(--settings-nav-temp-b);
         --settings-nav-row-current: var(
             --color-background-brand-subtle-action-button
         );
@@ -5773,201 +5780,43 @@ input.settings_text_input:disabled {
         --settings-nav-row-current-shadow: transparent;
     }
 
-    /* D, E, G, I and M are tinted, so in the dark theme the opaque
-       "active narrow" chip would match the column; raise the
-       current row on a translucent white layer instead. */
-    &:has(
-            #settings-nav-bg-temp-d:checked,
-            #settings-nav-bg-temp-e:checked,
-            #settings-nav-bg-temp-g:checked,
-            #settings-nav-bg-temp-i:checked,
-            #settings-nav-bg-temp-m:checked
-        ) {
-        --settings-nav-row-current: var(
-            --color-background-settings-nav-current-row-raised
-        );
-        --settings-nav-row-current-hover: var(
-            --color-background-settings-nav-current-row-raised-hover
-        );
-    }
-
-    /* D: the compose box's lavender, a faint brand-family tint. */
+    /* Compose lavender: the compose box's background. */
     &:has(#settings-nav-bg-temp-d:checked) {
         --settings-nav-background: var(--settings-nav-temp-d);
-        --settings-nav-background-end: var(--settings-nav-temp-d);
     }
 
-    /* E, Aurora: lavender to soft teal, with a faint lavender
-       header strip. Brand accent. */
+    /* Aurora: lavender to soft teal, with a faint lavender header
+       strip. */
     &:has(#settings-nav-bg-temp-e:checked) {
         --settings-nav-background: var(--settings-nav-temp-e);
-        --settings-nav-background-end: var(--color-settings-nav-temp-e-bottom);
         --settings-header-background: var(--color-settings-nav-temp-e-header);
     }
 
-    /* G, Soft purple: a pale brand tint over the content surface
-       (see --settings-nav-temp-g), with normal text, the raised
-       chip and the brand accent. */
+    /* Soft purple: the pale brand tint above. */
     &:has(#settings-nav-bg-temp-g:checked) {
         --settings-nav-background: var(--settings-nav-temp-g);
-        --settings-nav-background-end: var(--settings-nav-temp-g);
     }
 
-    /* I, Mention lavender: the background of messages that
-       mention you (--color-background-direct-mention). Brand
-       accent, raised chip. */
+    /* Mention lavender: the background of messages that mention
+       you. */
     &:has(#settings-nav-bg-temp-i:checked) {
         --settings-nav-background: var(--settings-nav-temp-i);
-        --settings-nav-background-end: var(--settings-nav-temp-i);
     }
 
-    /* M, Lavender wash: the brand subtle tint fading into the app
-       grey down the column. Normal text, raised chip, brand
-       accent. */
-    &:has(#settings-nav-bg-temp-m:checked) {
-        --settings-nav-background: var(--settings-nav-temp-m);
-        --settings-nav-background-end: var(--color-background);
-    }
-
-    /* Both temporary switchers sit together, pinned to the foot of
-       the scrolling nav list. */
-    .settings-temp-switchers {
-        position: sticky;
-        bottom: 0;
-        z-index: 1;
-    }
-
-    .settings-nav-bg-temp {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375em; /* 6px at 16px/1em */
-        /* 8px 18px 10px at 16px/1em: the label lines up with the
-           nav row text inset. */
-        padding: 0.5em 1.125em 0.625em;
-        background-color: var(--settings-nav-background-end);
-        border-top: 1px solid var(--settings-nav-footer-divider);
-    }
-
-    .settings-nav-bg-temp-label {
-        font-size: 0.8125em; /* 13px at 16px/1em */
-        line-height: 1.2308;
-        font-weight: 500;
-        color: var(--settings-nav-muted);
-    }
-
-    .settings-nav-bg-temp-options {
-        display: grid;
-        /* Five per row where the nav is wide enough, fewer on
-           narrower navs, so no swatch is clipped. */
-        grid-template-columns: repeat(auto-fill, minmax(2.25em, 1fr));
-        row-gap: 0.5em; /* 8px at 16px/1em */
-        column-gap: 0.375em; /* 6px at 16px/1em */
-    }
-
-    .settings-nav-bg-temp-option {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 0.25em; /* 4px at 16px/1em */
-        margin: 0;
-        cursor: pointer;
-
-        & input[type="radio"] {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            margin: 0;
-            padding: 0;
-            opacity: 0;
-            appearance: none;
-            pointer-events: none;
-        }
-    }
-
-    .settings-nav-bg-temp-swatch {
-        box-sizing: border-box;
-        width: 1.25em; /* 20px at 16px/1em */
-        height: 1.25em;
-        border-radius: 50%;
-        box-shadow: inset 0 0 0 1px var(--settings-nav-swatch-ring);
-    }
-
-    .settings-nav-bg-temp-letter {
-        min-width: 0.6em;
-        font-size: 0.8125em; /* 13px at 16px/1em */
-        line-height: 1;
-        font-weight: 500;
-        color: var(--settings-nav-muted);
-    }
-
-    /* Each swatch previews its option's background (colour or
-       gradient) in the current theme. */
-    #settings-nav-bg-temp-a + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-a);
-    }
-
-    #settings-nav-bg-temp-b + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-b);
-    }
-
-    #settings-nav-bg-temp-d + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-d);
-    }
-
-    #settings-nav-bg-temp-e + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-e);
-    }
-
-    #settings-nav-bg-temp-g + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-g);
-    }
-
-    #settings-nav-bg-temp-i + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-i);
-    }
-
-    #settings-nav-bg-temp-m + .settings-nav-bg-temp-swatch {
-        background: var(--settings-nav-temp-m);
-    }
-
-    .settings-nav-bg-temp-option:hover .settings-nav-bg-temp-swatch {
-        box-shadow:
-            inset 0 0 0 1px var(--settings-nav-swatch-ring),
-            0 0 0 2px var(--settings-nav-background-end),
-            0 0 0 3px var(--settings-nav-swatch-ring);
-    }
-
-    /* The selected swatch gets an accent ring, set off from the
-       circle by a gap in the nav colour. */
-    .settings-nav-bg-temp-option input:checked + .settings-nav-bg-temp-swatch {
-        box-shadow:
-            inset 0 0 0 1px var(--settings-nav-swatch-ring),
-            0 0 0 2px var(--settings-nav-background-end),
-            0 0 0 4px var(--settings-nav-focus);
-    }
-
-    .settings-nav-bg-temp-option input:checked ~ .settings-nav-bg-temp-letter {
-        color: var(--settings-nav-row-current-text);
-    }
-
-    .settings-nav-bg-temp-option
-        input:focus-visible
-        + .settings-nav-bg-temp-swatch {
-        outline: 2px solid var(--settings-nav-focus);
-        outline-offset: 4px;
-    }
+    /* Lavender wash (M) is the default, so it needs no rule. */
 }
 
-/* TEMPORARY: settings table style switcher for design review (see
-   settings_overlay.hbs). Three chips under the nav colour switcher
-   each pick a look for every settings table card
-   (#settings_page .progressive-table-wrapper): header, rows,
-   borders and density change together. The ids keep the original
-   numbers 1, 2 and 4.
+/* TEMPORARY: settings table style options for design review,
+   picked in the floating design options panel (see
+   .settings-design-temp below). Each picks a look for every
+   settings table card (#settings_page .progressive-table-wrapper):
+   header, rows, borders and density change together. The ids keep
+   the original numbers 1, 2 and 4; Soft zebra (4) is checked by
+   default in the template.
    1 Card: the current look (the rules above; nothing here).
    2 Brand header: the header row on the soft brand tint of Zulip's
      subtle brand buttons, with brand header text.
-   4 Zebra soft: soft alternating rows instead of row hairlines, a
+   4 Soft zebra: soft alternating rows instead of row hairlines, a
      stronger header rule and roomier rows.
    The new colours are the TEMPORARY
    --color-*-settings-table-temp-* variables. Remove this whole
@@ -6063,101 +5912,6 @@ input.settings_text_input:disabled {
             }
         }
     }
-
-    /* The switcher, under the nav colour switcher at the foot of
-       the nav list. It is not sticky: the nav colour switcher
-       already pins itself to the foot, so this one shows when the
-       nav is scrolled to its end. It reuses the nav's own
-       variables so it follows every nav colour option. */
-    .settings-table-style-temp {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375em; /* 6px at 16px/1em */
-        /* 8px 18px 10px at 16px/1em, like the nav colour switcher. */
-        padding: 0.5em 1.125em 0.625em;
-        background-color: var(--settings-nav-background-end);
-        border-top: 1px solid var(--settings-nav-footer-divider);
-    }
-
-    .settings-table-style-temp-label {
-        font-size: 0.8125em; /* 13px at 16px/1em */
-        line-height: 1.2308;
-        font-weight: 500;
-        color: var(--settings-nav-muted);
-    }
-
-    .settings-table-style-temp-options {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25em; /* 4px at 16px/1em */
-    }
-
-    .settings-table-style-temp-option {
-        position: relative;
-        display: flex;
-        flex: 1 1 0;
-        min-width: 1.75em;
-        margin: 0;
-        cursor: pointer;
-
-        & input[type="radio"] {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            margin: 0;
-            padding: 0;
-            opacity: 0;
-            appearance: none;
-            pointer-events: none;
-        }
-    }
-
-    .settings-table-style-temp-chip {
-        display: flex;
-        flex: 1 1 auto;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        /* 24px at 13px/1em */
-        height: 1.8462em;
-        font-size: 0.8125em; /* 13px at 16px/1em */
-        line-height: 1;
-        font-weight: 600;
-        color: var(--settings-nav-muted);
-        border-radius: 6px;
-        box-shadow: inset 0 0 0 1px var(--settings-nav-swatch-ring);
-        transition:
-            background-color 0.1s ease-out,
-            color 0.1s ease-out;
-    }
-
-    .settings-table-style-temp-option:hover .settings-table-style-temp-chip {
-        color: var(--settings-nav-text);
-        background-color: var(--settings-nav-row-hover);
-    }
-
-    .settings-table-style-temp-option
-        input:checked
-        + .settings-table-style-temp-chip {
-        color: var(--settings-nav-row-current-text);
-        background-color: var(--settings-nav-row-current);
-        box-shadow:
-            inset 0 0 0 1px var(--settings-nav-row-current-ring),
-            0 1px 2px var(--settings-nav-row-current-shadow);
-    }
-
-    .settings-table-style-temp-option
-        input:focus-visible
-        + .settings-table-style-temp-chip {
-        outline: 2px solid var(--settings-nav-focus);
-        outline-offset: 2px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .settings-table-style-temp-chip {
-            transition: none;
-        }
-    }
 }
 
 /* On narrow overlays the table styles keep the 8px side padding
@@ -6177,5 +5931,242 @@ input.settings_text_input:disabled {
                 padding: 0.6667em 0.5333em;
             }
         }
+    }
+}
+
+/* TEMPORARY: the floating design options panel holding both
+   design-review pickers above (sidebar colour, table style). It
+   floats over the foot of the settings nav column, so it covers
+   neither the content's Save / Discard buttons nor the close
+   button, and it has its own fixed colours so it does not take on
+   the nav colour being previewed. It is a <details> element, so its
+   header collapses and expands it without JavaScript. The radios
+   stay inside #settings_page for the :has() rules. Remove this
+   block with the template block. */
+#settings_page {
+    /* Room under the last nav row, so every row can scroll clear of
+       the panel. 304px (open) / 48px (collapsed) at 16px/1em. */
+    &:has(.settings-design-temp[open]) .sidebar-list {
+        padding-bottom: 19em;
+    }
+
+    &:has(.settings-design-temp:not([open])) .sidebar-list {
+        padding-bottom: 3em;
+    }
+
+    .settings-design-temp {
+        position: absolute;
+        /* 8px at 16px/1em */
+        right: 0.5em;
+        bottom: 0.5em;
+        left: 0.5em;
+        z-index: 2;
+        box-sizing: border-box;
+        max-width: 20em;
+        margin: 0;
+        border: 1px solid var(--color-border-settings-overlay);
+        border-radius: 10px;
+        background-color: var(--color-background-settings-overlay);
+        color: var(--color-text-default);
+        box-shadow:
+            0 1px 2px var(--color-shadow-settings-overlay-contact),
+            0 8px 24px -6px var(--color-shadow-settings-overlay);
+    }
+
+    .settings-design-temp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5em;
+        /* 7px 12px at 13px/1em */
+        padding: 0.5385em 0.9231em;
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1.3846;
+        font-weight: 600;
+        list-style: none;
+        border-radius: 9px;
+        cursor: pointer;
+        user-select: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        /* A small chevron: up when collapsed (the panel opens
+           upwards), down when open. */
+        &::after {
+            content: "";
+            flex: none;
+            width: 0.4615em; /* 6px at 13px/1em */
+            height: 0.4615em;
+            margin-top: 0.2308em;
+            border-right: 1.5px solid var(--color-text-settings-secondary);
+            border-bottom: 1.5px solid var(--color-text-settings-secondary);
+            transform: rotate(-135deg);
+        }
+
+        &:hover {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-outline-settings-input-focus);
+            outline-offset: -2px;
+        }
+    }
+
+    .settings-design-temp[open] > .settings-design-temp-header {
+        border-radius: 9px 9px 0 0;
+        border-bottom: 1px solid var(--color-border-settings-subsection-divider);
+
+        &::after {
+            margin-top: -0.2308em;
+            transform: rotate(45deg);
+        }
+    }
+
+    .settings-design-temp-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em; /* 8px at 16px/1em */
+        /* 8px 6px at 16px/1em */
+        padding: 0.5em 0.375em;
+    }
+
+    .settings-design-temp-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125em; /* 2px at 16px/1em */
+    }
+
+    .settings-design-temp-group-label {
+        /* 0 8px 2px at 12px/1em, the option text inset. */
+        padding: 0 0.6667em 0.1667em;
+        font-size: 0.75em; /* 12px at 16px/1em */
+        line-height: 1.3333;
+        font-weight: 600;
+        color: var(--color-text-settings-secondary);
+    }
+
+    .settings-design-temp-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    /* Compact rows: a small swatch and the option's name. */
+    .settings-design-temp-option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.4615em; /* 6px at 13px/1em */
+        margin: 0;
+        /* 24px rows: 3px 8px at 13px/1em around an 18px line */
+        padding: 0.2308em 0.6154em;
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        line-height: 1.3846;
+        font-weight: 400;
+        color: var(--color-text-default);
+        border-radius: 6px;
+        cursor: pointer;
+
+        & input[type="radio"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: 0;
+            padding: 0;
+            opacity: 0;
+            appearance: none;
+            pointer-events: none;
+        }
+
+        &:hover {
+            background-color: var(--color-background-navigation-item-hover);
+        }
+
+        &:has(input:checked) {
+            font-weight: 500;
+            color: var(--color-text-brand-subtle-action-button);
+            background-color: var(
+                --color-background-brand-subtle-action-button
+            );
+        }
+
+        &:has(input:focus-visible) {
+            outline: 2px solid var(--color-outline-settings-input-focus);
+            outline-offset: -2px;
+        }
+    }
+
+    .settings-design-temp-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .settings-design-temp-swatch {
+        flex: none;
+        box-sizing: border-box;
+        width: 0.9231em; /* 12px at 13px/1em */
+        height: 0.9231em;
+        border-radius: 50%;
+        background-color: var(--color-background-settings-overlay);
+        box-shadow: inset 0 0 0 1px var(--color-outline-settings-nav-bg-swatch);
+    }
+
+    /* Sidebar colour swatches preview each option's background
+       (colour or gradient) in the current theme. */
+    #settings-nav-bg-temp-a + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-a);
+    }
+
+    #settings-nav-bg-temp-b + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-b);
+    }
+
+    #settings-nav-bg-temp-d + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-d);
+    }
+
+    #settings-nav-bg-temp-e + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-e);
+    }
+
+    #settings-nav-bg-temp-g + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-g);
+    }
+
+    #settings-nav-bg-temp-i + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-i);
+    }
+
+    #settings-nav-bg-temp-m + .settings-nav-bg-temp-swatch {
+        background: var(--settings-nav-temp-m);
+    }
+
+    /* Table style swatches are tiny table cards: plain (Card), a
+       brand top band (Brand header) or stripes (Soft zebra). */
+    .settings-table-style-temp-swatch {
+        border-radius: 3px;
+    }
+
+    #settings-table-style-temp-2 + .settings-table-style-temp-swatch {
+        background:
+            linear-gradient(
+                180deg,
+                var(--color-background-brand-subtle-action-button-active) 40%,
+                transparent 40%
+            ),
+            var(--color-background-settings-overlay);
+    }
+
+    #settings-table-style-temp-4 + .settings-table-style-temp-swatch {
+        background: repeating-linear-gradient(
+            180deg,
+            var(--color-background-settings-overlay) 0 2px,
+            var(--color-border-settings-table) 2px 4px
+        );
     }
 }
