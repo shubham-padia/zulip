@@ -14,6 +14,7 @@ import * as information_density from "./information_density.ts";
 import * as overlays from "./overlays.ts";
 import {page_params} from "./page_params.ts";
 import * as people from "./people.ts";
+import * as scroll_util from "./scroll_util.ts";
 import * as settings_bots from "./settings_bots.ts";
 import * as settings_config from "./settings_config.ts";
 import * as settings_data from "./settings_data.ts";
@@ -24,6 +25,7 @@ import * as settings_toggle from "./settings_toggle.ts";
 import {current_user, realm} from "./state_data.ts";
 import * as timerender from "./timerender.ts";
 import {user_settings} from "./user_settings.ts";
+import * as util from "./util.ts";
 
 function get_parsed_date_of_joining(): string {
     const user_date_joined = people.get_by_user_id(current_user.user_id).date_joined;
@@ -222,4 +224,14 @@ export function initialize(): void {
             settings_data.user_can_invite_users_by_email(),
     });
     $("#settings_overlay_container").append($(rendered_settings_overlay));
+
+    // The pane header shows its divider only while the section is
+    // scrolled, since the header and the section share a background.
+    const $settings_content_scroll_element = scroll_util.get_scroll_element($("#settings_content"));
+    $settings_content_scroll_element.on("scroll", () => {
+        $("#settings_page .content-wrapper .settings-header").toggleClass(
+            "content-scrolled",
+            util.the($settings_content_scroll_element).scrollTop > 0,
+        );
+    });
 }
