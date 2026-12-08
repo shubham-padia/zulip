@@ -406,12 +406,6 @@ export let update_existing_reaction = (
     const local_id = get_local_reaction_id(clean_reaction_object);
     const $reaction = find_reaction(message.id, local_id);
 
-    const new_label = generate_title(
-        clean_reaction_object.emoji_name,
-        clean_reaction_object.user_ids,
-    );
-    $reaction.attr("aria-label", new_label);
-
     if (acting_user_id === current_user.user_id) {
         $reaction.addClass("reacted");
     }
@@ -548,11 +542,6 @@ export let remove_reaction_from_view = (
     // The emoji still has reactions from other users, so we need to update
     // the title/count and, if the user is the current user, turn off the
     // "reacted" class.
-    const new_label = generate_title(
-        clean_reaction_object.emoji_name,
-        clean_reaction_object.user_ids,
-    );
-    $reaction.attr("aria-label", new_label);
     if (user_id === current_user.user_id) {
         $reaction.removeClass("reacted");
     }
